@@ -1,4 +1,4 @@
-﻿"""AI and ML package for School Ops Copilot.
+"""AI and ML package for School Ops Copilot.
 
 Provides PII redaction, deterministic scoring, explanation building,
 draft generation, triage, mock delivery, and effort metrics.

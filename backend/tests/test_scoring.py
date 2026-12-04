@@ -1,4 +1,4 @@
-﻿"""Tests for deterministic scoring."""
+"""Tests for deterministic scoring."""
 
 from app.ai.scoring import (
     compute_attendance_metrics,

@@ -1,4 +1,4 @@
-﻿"""Version 1 of the public API."""
+"""Version 1 of the public API."""
 
 from fastapi import APIRouter
 

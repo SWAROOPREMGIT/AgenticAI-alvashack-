@@ -1,4 +1,4 @@
-﻿"""Convenience builders that shape AI outputs for Task 1 integration.
+"""Convenience builders that shape AI outputs for Task 1 integration.
 
 These functions do not write to the database. They return dicts that match the
 contract's suggestion/evidence/explanation expectations.

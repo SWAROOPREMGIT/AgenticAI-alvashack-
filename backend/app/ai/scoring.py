@@ -1,4 +1,4 @@
-﻿"""Deterministic scoring for attendance risk and substitution ranking."""
+"""Deterministic scoring for attendance risk and substitution ranking."""
 
 from __future__ import annotations
 
