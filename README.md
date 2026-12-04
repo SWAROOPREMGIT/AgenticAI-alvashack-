@@ -70,11 +70,35 @@ cd backend
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
+python -m app.seed
 pytest
 uvicorn app.main:app --reload
 ```
 
-Health check: <http://localhost:8000/health>
+`python -m app.seed` drops and rebuilds the SQLite database with the synthetic
+demo school and refreshes the CSV fixtures in `data/`. Every seeded account uses
+the password `demo-password`:
+
+| Email | Role |
+|---|---|
+| `admin@example.edu` | admin |
+| `coordinator@example.edu` | coordinator |
+| `counselor@example.edu` | counselor |
+| `teacher@example.edu` | teacher |
+
+The teacher account has TOTP two-factor authentication enabled. Add this
+demo-only secret to Google Authenticator (or any TOTP app) to sign in:
+
+```text
+JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP
+```
+
+The same secret is used by the automated tests. It is synthetic demo data and
+must never be reused outside the demo. If you lose it, an administrator can
+reset the device with `POST /api/v1/admin/users/{user_id}/2fa/reset`.
+
+Health check: <http://localhost:8000/health>. Interactive API documentation:
+<http://localhost:8000/docs>.
 
 ### Frontend
 
@@ -91,6 +115,34 @@ The app runs at <http://localhost:3000>.
 Copy `.env.example` to `.env` in the repository root or in `backend/`. The
 backend defaults to an offline mock LLM provider, so no API key is required for
 development or demonstration. Never commit real credentials.
+
+## API status
+
+Task 1 (backend platform) implements:
+
+- `POST /api/v1/auth/login`, `GET /api/v1/auth/me`
+- Two-factor authentication: `GET /api/v1/auth/2fa/status`,
+  `POST /api/v1/auth/2fa/enroll`, `POST /api/v1/auth/2fa/confirm`,
+  `POST /api/v1/auth/2fa/verify`, `POST /api/v1/auth/2fa/disable`
+- `GET /api/v1/approvals`, detail, approve, edit, reject, execute
+- `GET /api/v1/attendance/records`, `POST /api/v1/attendance/import`
+- `GET /api/v1/timetable/slots`, `POST /api/v1/timetable/import`
+- `GET /api/v1/resources/rooms`
+- `GET /api/v1/audit`
+- `GET/POST/PATCH /api/v1/admin/users`, `POST /api/v1/admin/users/{id}/2fa/reset`,
+  `GET /api/v1/admin/imports`, `POST /api/v1/admin/seed` (development only)
+- `GET /health`
+
+When 2FA is required, `POST /auth/login` returns `mfa_required: true` with a
+short-lived `mfa_token` instead of an access token. `enrollment_required` tells
+the client to call `/2fa/enroll` and `/2fa/confirm`; otherwise it calls
+`/2fa/verify`. Access tokens and MFA challenge tokens are not interchangeable.
+
+The intelligence endpoints in `docs/api-contract.md` — attendance warnings,
+substitution ranking, clash detection, parent drafts and query triage, and the
+daily digest — belong to Tasks 2 and 3 and are not implemented yet. The
+platform stores their data and exposes the approval and audit workflow they
+will use.
 
 ## Quality checks
 

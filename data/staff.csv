@@ -1,0 +1,9 @@
+staff_external_id,name,email,subjects,max_weekly_load
+STF-001,Teacher 001,staff001@example.edu,Mathematics,30
+STF-002,Teacher 002,staff002@example.edu,Science,30
+STF-003,Teacher 003,staff003@example.edu,English,30
+STF-004,Teacher 004,staff004@example.edu,Kannada,30
+STF-005,Teacher 005,staff005@example.edu,Hindi,30
+STF-006,Teacher 006,staff006@example.edu,Social Science,30
+STF-007,Teacher 007,staff007@example.edu,Computer Science,30
+STF-008,Teacher 008,staff008@example.edu,Physical Education,30

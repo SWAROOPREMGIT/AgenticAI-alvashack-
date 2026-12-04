@@ -1,0 +1,7 @@
+room_external_id,name,capacity,resources
+RM-08A,Room 8A,36,projector
+RM-08B,Room 8B,36,projector
+RM-09A,Room 9A,38,projector
+RM-COMP,Computer Lab,30,computers
+RM-LAB,Science Lab,30,lab benches
+RM-LIB,Library,40,library

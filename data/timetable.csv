@@ -1,0 +1,91 @@
+class_external_id,subject,staff_external_id,room_external_id,day,start_time,end_time
+CLS-09A,Kannada,STF-004,RM-09A,Friday,11:40,12:25
+CLS-08A,Hindi,STF-005,RM-08A,Monday,13:15,14:00
+CLS-09A,English,STF-003,RM-09A,Thursday,11:40,12:25
+CLS-09A,Social Science,STF-006,RM-09A,Monday,09:50,10:35
+CLS-08A,Kannada,STF-004,RM-08A,Tuesday,10:50,11:35
+CLS-08A,Social Science,STF-006,RM-08A,Tuesday,13:15,14:00
+CLS-09A,Mathematics,STF-001,RM-09A,Friday,09:00,09:45
+CLS-09A,English,STF-003,RM-09A,Wednesday,13:15,14:00
+CLS-08B,Science,STF-002,RM-08B,Thursday,13:15,14:00
+CLS-08A,English,STF-003,RM-08A,Wednesday,09:00,09:45
+CLS-08B,Hindi,STF-005,RM-08B,Tuesday,09:50,10:35
+CLS-09A,Science,STF-002,RM-09A,Wednesday,11:40,12:25
+CLS-08A,Kannada,STF-004,RM-08A,Thursday,09:00,09:45
+CLS-08A,Social Science,STF-006,RM-08A,Friday,09:50,10:35
+CLS-08B,Kannada,STF-004,RM-08B,Monday,09:50,10:35
+CLS-08A,Social Science,STF-006,RM-08A,Monday,14:05,14:50
+CLS-09A,Computer Science,STF-007,RM-09A,Wednesday,09:00,09:45
+CLS-08A,Science,STF-002,RM-08A,Tuesday,09:00,09:45
+CLS-09A,Physical Education,STF-008,RM-09A,Monday,11:40,12:25
+CLS-08B,Physical Education,STF-008,RM-08B,Thursday,10:50,11:35
+CLS-09A,Kannada,STF-004,RM-09A,Thursday,13:15,14:00
+CLS-08B,Kannada,STF-004,RM-08B,Friday,14:05,14:50
+CLS-08B,Computer Science,STF-007,RM-08B,Monday,13:15,14:00
+CLS-08B,Physical Education,STF-008,RM-08B,Monday,14:05,14:50
+CLS-08B,Hindi,STF-005,RM-08B,Monday,10:50,11:35
+CLS-09A,Social Science,STF-006,RM-09A,Friday,14:05,14:50
+CLS-09A,Science,STF-002,RM-09A,Thursday,10:50,11:35
+CLS-09A,Computer Science,STF-007,RM-09A,Tuesday,09:50,10:35
+CLS-08B,Science,STF-002,RM-08B,Friday,11:40,12:25
+CLS-09A,Hindi,STF-005,RM-09A,Friday,13:15,14:00
+CLS-09A,Physical Education,STF-008,RM-09A,Tuesday,10:50,11:35
+CLS-08A,Kannada,STF-004,RM-08A,Monday,11:40,12:25
+CLS-08A,Science,STF-002,RM-08A,Monday,09:50,10:35
+CLS-09A,Science,STF-002,RM-09A,Friday,09:50,10:35
+CLS-08B,Physical Education,STF-008,RM-08B,Tuesday,13:15,14:00
+CLS-08A,Science,STF-002,RM-08A,Friday,14:05,14:50
+CLS-08A,Computer Science,STF-007,RM-08A,Wednesday,13:15,14:00
+CLS-08B,Physical Education,STF-008,RM-08B,Wednesday,11:40,12:25
+CLS-08A,Computer Science,STF-007,RM-08A,Friday,10:50,11:35
+CLS-08A,Computer Science,STF-007,RM-08A,Thursday,11:40,12:25
+CLS-08A,Physical Education,STF-008,RM-08A,Thursday,13:15,14:00
+CLS-09A,Hindi,STF-005,RM-09A,Thursday,14:05,14:50
+CLS-08B,Computer Science,STF-007,RM-08B,Thursday,09:50,10:35
+CLS-08A,Mathematics,STF-001,RM-08A,Thursday,14:05,14:50
+CLS-08B,Social Science,STF-006,RM-08B,Thursday,09:00,09:45
+CLS-08A,Physical Education,STF-008,RM-08A,Friday,11:40,12:25
+CLS-08A,English,STF-003,RM-08A,Tuesday,09:50,10:35
+CLS-08B,Computer Science,STF-007,RM-08B,Tuesday,11:40,12:25
+CLS-08A,Social Science,STF-006,RM-08A,Wednesday,11:40,12:25
+CLS-08B,Mathematics,STF-001,RM-08B,Wednesday,13:15,14:00
+CLS-09A,English,STF-003,RM-09A,Tuesday,14:05,14:50
+CLS-08A,Hindi,STF-005,RM-08A,Friday,09:00,09:45
+CLS-08B,Physical Education,STF-008,RM-08B,Friday,09:50,10:35
+CLS-09A,Science,STF-002,RM-09A,Tuesday,13:15,14:00
+CLS-08B,Computer Science,STF-007,RM-08B,Wednesday,10:50,11:35
+CLS-09A,Mathematics,STF-001,RM-09A,Monday,13:15,14:00
+CLS-09A,Mathematics,STF-001,RM-09A,Tuesday,11:40,12:25
+CLS-08A,Physical Education,STF-008,RM-08A,Wednesday,14:05,14:50
+CLS-09A,Physical Education,STF-008,RM-09A,Thursday,09:00,09:45
+CLS-09A,Mathematics,STF-001,RM-09A,Wednesday,10:50,11:35
+CLS-09A,Computer Science,STF-007,RM-09A,Monday,10:50,11:35
+CLS-08B,Social Science,STF-006,RM-08B,Wednesday,09:50,10:35
+CLS-08A,English,STF-003,RM-08A,Monday,10:50,11:35
+CLS-09A,Social Science,STF-006,RM-09A,Tuesday,09:00,09:45
+CLS-08B,English,STF-003,RM-08B,Thursday,14:05,14:50
+CLS-08B,Social Science,STF-006,RM-08B,Monday,11:40,12:25
+CLS-09A,Kannada,STF-004,RM-09A,Wednesday,14:05,14:50
+CLS-08B,Computer Science,STF-007,RM-08B,Friday,09:00,09:45
+CLS-08B,Kannada,STF-004,RM-08B,Tuesday,09:00,09:45
+CLS-09A,Physical Education,STF-008,RM-09A,Wednesday,09:50,10:35
+CLS-08A,Kannada,STF-004,RM-08A,Wednesday,09:50,10:35
+CLS-08B,Mathematics,STF-001,RM-08B,Thursday,11:40,12:25
+CLS-08B,Mathematics,STF-001,RM-08B,Tuesday,14:05,14:50
+CLS-08A,Computer Science,STF-007,RM-08A,Tuesday,14:05,14:50
+CLS-08A,Hindi,STF-005,RM-08A,Wednesday,10:50,11:35
+CLS-08B,Hindi,STF-005,RM-08B,Wednesday,09:00,09:45
+CLS-08A,Social Science,STF-006,RM-08A,Thursday,10:50,11:35
+CLS-08B,Social Science,STF-006,RM-08B,Tuesday,10:50,11:35
+CLS-09A,English,STF-003,RM-09A,Friday,10:50,11:35
+CLS-08B,English,STF-003,RM-08B,Friday,13:15,14:00
+CLS-08B,Mathematics,STF-001,RM-08B,Friday,10:50,11:35
+CLS-08B,Science,STF-002,RM-08B,Wednesday,14:05,14:50
+CLS-08A,Hindi,STF-005,RM-08A,Tuesday,11:40,12:25
+CLS-09A,Hindi,STF-005,RM-09A,Monday,09:00,09:45
+CLS-08A,Mathematics,STF-001,RM-08A,Friday,13:15,14:00
+CLS-08B,English,STF-003,RM-08A,Monday,09:00,09:45
+CLS-09A,Mathematics,STF-001,RM-09A,Thursday,09:50,10:35
+CLS-08A,Hindi,STF-005,RM-08A,Thursday,09:50,10:35
+CLS-09A,Science,STF-002,RM-09A,Monday,14:05,14:50
+CLS-08A,Mathematics,STF-001,RM-08A,Monday,09:00,09:45
