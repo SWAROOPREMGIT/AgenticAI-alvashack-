@@ -85,3 +85,7 @@ Every seeded account uses the password `demo-password`.
 
 These credentials are for local development only. Never reuse them in a
 deployment.
+
+The teacher account has TOTP two-factor authentication enabled. The demo secret
+is `JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP`; add it to Google Authenticator or any
+TOTP app. It is synthetic demo data, not a secret for a real account.

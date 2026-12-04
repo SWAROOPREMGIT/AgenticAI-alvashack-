@@ -31,10 +31,13 @@ from app.models import (
     TimetableSlot,
     User,
 )
-from app.services import audit
+from app.services import audit, two_factor
 
 DEMO_REFERENCE_DATE = date(2026, 12, 4)
 DEMO_PASSWORD = "demo-password"
+#: Fixed TOTP secret for the seeded teacher account so the demo and the test
+#: suite can generate valid codes. Synthetic demo data only. 160-bit base32.
+DEMO_TOTP_SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
 HISTORY_SCHOOL_DAYS = 30
 WARNING_WINDOW_DAYS = 15
 ATTENDANCE_THRESHOLD = 0.25
@@ -159,6 +162,14 @@ def _seed_users(db: Session) -> dict[str, User]:
             role=role,
             is_active=True,
         )
+        if role == "teacher":
+            # The demo teacher is pre-enrolled so 2FA can be demonstrated and
+            # tested without a manual setup step. Other roles opt in later.
+            user.two_factor_required = True
+            user.totp_enabled = True
+            user.totp_secret_encrypted = two_factor.encrypt_secret(DEMO_TOTP_SECRET)
+            user.totp_confirmed_at = utcnow()
+            user.recovery_code_hashes = []
         db.add(user)
         users[role] = user
     db.flush()

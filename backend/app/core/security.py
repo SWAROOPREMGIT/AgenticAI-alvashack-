@@ -18,7 +18,6 @@ from app.db.session import get_db
 from app.models.user import User
 
 _PASSWORD_ALGORITHM = "pbkdf2_sha256"
-_PASSWORD_ITERATIONS = 600_000
 _SALT_BYTES = 16
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -28,12 +27,13 @@ def hash_password(password: str) -> str:
     """Hash a password with PBKDF2-HMAC-SHA256 and a random salt."""
     if not password:
         raise ValueError("Password must not be empty.")
+    iterations = settings.password_iterations
     salt = secrets.token_bytes(_SALT_BYTES)
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, _PASSWORD_ITERATIONS)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations)
     return "$".join(
         (
             _PASSWORD_ALGORITHM,
-            str(_PASSWORD_ITERATIONS),
+            str(iterations),
             base64.b64encode(salt).decode("ascii"),
             base64.b64encode(digest).decode("ascii"),
         )
@@ -61,6 +61,7 @@ def create_access_token(subject: str, role: str) -> tuple[str, int]:
     payload = {
         "sub": subject,
         "role": role,
+        "purpose": "access",
         "iat": issued_at,
         "exp": issued_at + timedelta(seconds=expires_in),
     }
@@ -68,28 +69,65 @@ def create_access_token(subject: str, role: str) -> tuple[str, int]:
     return token, expires_in
 
 
-def decode_access_token(token: str) -> dict[str, Any]:
-    """Decode and validate a token, raising a 401 error when invalid."""
+def create_mfa_token(subject: str) -> tuple[str, int]:
+    """Create a short-lived token that proves a password but grants no access."""
+    expires_in = settings.mfa_token_expire_minutes * 60
+    issued_at = datetime.now(UTC)
+    payload = {
+        "sub": subject,
+        "purpose": "mfa",
+        "iat": issued_at,
+        "exp": issued_at + timedelta(seconds=expires_in),
+    }
+    token = jwt.encode(payload, settings.secret_key, algorithm=settings.jwt_algorithm)
+    return token, expires_in
+
+
+def _decode_token(token: str, *, expected_purpose: str, expired_message: str) -> dict[str, Any]:
     try:
         payload = jwt.decode(
             token,
             settings.secret_key,
             algorithms=[settings.jwt_algorithm],
-            options={"require": ["exp", "sub"]},
+            options={"require": ["exp", "sub", "purpose"]},
         )
     except jwt.ExpiredSignatureError as exc:
         raise ApiError(
             status.HTTP_401_UNAUTHORIZED,
             "unauthorized",
-            "The access token has expired.",
+            expired_message,
         ) from exc
     except jwt.InvalidTokenError as exc:
         raise ApiError(
             status.HTTP_401_UNAUTHORIZED,
             "unauthorized",
-            "The access token is invalid.",
+            "The token is invalid.",
         ) from exc
+    if payload.get("purpose") != expected_purpose:
+        raise ApiError(
+            status.HTTP_401_UNAUTHORIZED,
+            "unauthorized",
+            "The token is invalid.",
+        )
     return payload
+
+
+def decode_access_token(token: str) -> dict[str, Any]:
+    """Decode and validate an access token, raising a 401 error when invalid."""
+    return _decode_token(
+        token,
+        expected_purpose="access",
+        expired_message="The access token has expired.",
+    )
+
+
+def decode_mfa_token(token: str) -> dict[str, Any]:
+    """Decode a short-lived MFA challenge token."""
+    return _decode_token(
+        token,
+        expected_purpose="mfa",
+        expired_message="The two-factor challenge has expired. Sign in again.",
+    )
 
 
 def get_current_user(

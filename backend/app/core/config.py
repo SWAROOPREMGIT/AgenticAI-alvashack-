@@ -35,6 +35,17 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60
     seed_endpoint_enabled: bool = True
 
+    # Password hashing. The iteration count is stored in each hash, so it can be
+    # raised later without invalidating existing passwords. Tests lower it.
+    password_iterations: int = 600_000
+
+    # Two-factor authentication (TOTP).
+    totp_issuer: str = "School Ops Copilot"
+    mfa_token_expire_minutes: int = 5
+    totp_max_failed_attempts: int = 5
+    totp_lockout_minutes: int = 5
+    recovery_code_count: int = 8
+
     @property
     def is_development(self) -> bool:
         """Return True when the application runs in development mode."""

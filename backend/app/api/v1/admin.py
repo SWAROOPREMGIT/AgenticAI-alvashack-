@@ -13,11 +13,11 @@ from app.core.security import hash_password, require_roles
 from app.db.session import get_db
 from app.models.imports import ImportBatch
 from app.models.user import User
-from app.schemas.admin import UserCreate, UserRead, UserUpdate
+from app.schemas.admin import TwoFactorResetResponse, UserCreate, UserRead, UserUpdate
 from app.schemas.attendance import ImportBatchRead
 from app.schemas.imports import ImportList
 from app.seed import seed_database
-from app.services import audit
+from app.services import audit, two_factor
 from app.services.pagination import paginate
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -53,6 +53,7 @@ def create_user(
         password_hash=hash_password(payload.password),
         role=payload.role.value,
         is_active=True,
+        two_factor_required=payload.two_factor_required,
     )
     db.add(user)
     db.flush()
@@ -62,7 +63,11 @@ def create_user(
         entity_type="user",
         entity_id=user.id,
         action="created",
-        after={"email": user.email, "role": user.role},
+        after={
+            "email": user.email,
+            "role": user.role,
+            "two_factor_required": user.two_factor_required,
+        },
     )
     db.commit()
     return UserRead.model_validate(user)
@@ -80,7 +85,11 @@ def update_user(
     if user is None:
         raise ApiError(status.HTTP_404_NOT_FOUND, "not_found", "User not found.")
 
-    before = {"role": user.role, "is_active": user.is_active}
+    before = {
+        "role": user.role,
+        "is_active": user.is_active,
+        "two_factor_required": user.two_factor_required,
+    }
     if payload.role is not None:
         user.role = payload.role.value
     if payload.is_active is not None:
@@ -91,8 +100,14 @@ def update_user(
                 "An administrator cannot deactivate their own account.",
             )
         user.is_active = payload.is_active
+    if payload.two_factor_required is not None:
+        user.two_factor_required = payload.two_factor_required
 
-    after = {"role": user.role, "is_active": user.is_active}
+    after = {
+        "role": user.role,
+        "is_active": user.is_active,
+        "two_factor_required": user.two_factor_required,
+    }
     audit.record(
         db,
         actor=admin,
@@ -104,6 +119,36 @@ def update_user(
     )
     db.commit()
     return UserRead.model_validate(user)
+
+
+@router.post("/users/{user_id}/2fa/reset", response_model=TwoFactorResetResponse)
+def reset_user_two_factor(
+    user_id: str,
+    admin: AdminUser,
+    db: Annotated[Session, Depends(get_db)],
+) -> TwoFactorResetResponse:
+    """Clear a user's TOTP device so they can enroll again."""
+    user = db.get(User, user_id)
+    if user is None:
+        raise ApiError(status.HTTP_404_NOT_FOUND, "not_found", "User not found.")
+
+    before = user.two_factor_snapshot()
+    two_factor.reset_user(user)
+    audit.record(
+        db,
+        actor=admin,
+        entity_type="user",
+        entity_id=user.id,
+        action="two_factor_reset",
+        before=before,
+        after=user.two_factor_snapshot(),
+    )
+    db.commit()
+    return TwoFactorResetResponse(
+        user_id=user.id,
+        totp_enabled=user.totp_enabled,
+        two_factor_required=user.two_factor_required,
+    )
 
 
 @router.get("/imports", response_model=ImportList)

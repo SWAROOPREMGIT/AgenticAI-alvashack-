@@ -16,6 +16,8 @@ class UserRead(BaseModel):
     email: str
     role: str
     is_active: bool
+    two_factor_required: bool
+    totp_enabled: bool
     created_at: UtcTimestamp
 
 
@@ -26,6 +28,7 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=200)
     role: Role
+    two_factor_required: bool = False
 
 
 class UserUpdate(BaseModel):
@@ -33,3 +36,12 @@ class UserUpdate(BaseModel):
 
     role: Role | None = None
     is_active: bool | None = None
+    two_factor_required: bool | None = None
+
+
+class TwoFactorResetResponse(BaseModel):
+    """Result of an administrator clearing a user's 2FA device."""
+
+    user_id: str
+    totp_enabled: bool
+    two_factor_required: bool
