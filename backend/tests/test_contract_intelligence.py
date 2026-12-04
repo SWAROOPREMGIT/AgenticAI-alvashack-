@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.school import Staff, Student
+from app.models.school import Room, Staff, Student
 from app.models.timetable import TimetableSlot
 
 
@@ -214,3 +214,115 @@ def test_daily_digest_returns_ranked_today_and_preview(
     assert len(body["today"][0]["reasons"]) >= 1
     assert len(body["today"]) <= 10
     assert len(body["preview"]) <= 5
+
+
+def test_ai_suggestion_edit_and_reject_approval_flows_and_404_paths(
+    client: TestClient,
+    db_session: Session,
+    tokens: dict[str, dict[str, str]],
+) -> None:
+    student = db_session.scalar(select(Student).where(Student.external_id == "STU-08A01"))
+    assert student is not None
+
+    # Create two parent drafts: edit+send one, reject the other.
+    d1 = client.post(
+        "/api/v1/parents/drafts",
+        headers=tokens["counselor"],
+        json={"student_id": student.id, "language": "hi", "intent": "attendance_follow_up"},
+    ).json()
+    edited = client.post(
+        f"/api/v1/approvals/{d1['suggestion_id']}/edit",
+        headers=tokens["counselor"],
+        json={"payload": {"body": "Edited approved parent note."}, "note": "Shortened"},
+    )
+    assert edited.status_code == 200, edited.text
+    assert edited.json()["status"] == "edited"
+    assert edited.json()["original_payload"]["language"] == "hi"
+    sent_edited = client.post(
+        f"/api/v1/parents/drafts/{d1['id']}/send",
+        headers=tokens["counselor"],
+    )
+    assert sent_edited.status_code == 200, sent_edited.text
+    assert sent_edited.json()["review_status"] == "sent"
+
+    d2 = client.post(
+        "/api/v1/parents/drafts",
+        headers=tokens["counselor"],
+        json={"student_id": student.id, "language": "en", "intent": "general_update"},
+    ).json()
+    rejected = client.post(
+        f"/api/v1/approvals/{d2['suggestion_id']}/reject",
+        headers=tokens["counselor"],
+        json={"reason": "Guardian already called."},
+    )
+    assert rejected.status_code == 200
+    assert rejected.json()["status"] == "rejected"
+    assert (
+        client.post(
+            f"/api/v1/parents/drafts/{d2['id']}/send",
+            headers=tokens["counselor"],
+        ).status_code
+        == 409
+    )
+
+    # RBAC and 404 negative paths across contract endpoints.
+    assert client.get(f"/api/v1/parents/drafts/{d2['id']}", headers=tokens["teacher"]).status_code == 403  # noqa: E501
+    assert client.get("/api/v1/parents/queries", headers=tokens["teacher"]).status_code == 403
+    assert client.get("/api/v1/parents/drafts/drf_missing", headers=tokens["counselor"]).status_code == 404  # noqa: E501
+    assert (
+        client.get(
+            f"/api/v1/attendance/warnings/{d2['suggestion_id']}",
+            headers=tokens["counselor"],
+        ).status_code
+        == 404
+    )
+    assert (
+        client.get("/api/v1/substitutions/slot_missing/candidates", headers=tokens["coordinator"]).status_code  # noqa: E501
+        == 404
+    )
+    assert (
+        client.post(
+            "/api/v1/resources/clashes/clash_missing/suggest",
+            headers=tokens["coordinator"],
+        ).status_code
+        == 404
+    )
+
+
+def test_staff_double_booking_clash_is_detected_and_suggested(
+    client: TestClient,
+    db_session: Session,
+    tokens: dict[str, dict[str, str]],
+) -> None:
+    slots = list(db_session.scalars(select(TimetableSlot).where(TimetableSlot.day == "Tuesday")))
+    assert len(slots) >= 2
+    free_room = Room(
+        external_id="RM-TEST",
+        name="Test Room",
+        capacity=40,
+        resources=["projector"],
+    )
+    db_session.add(free_room)
+    db_session.flush()
+    overlapping = TimetableSlot(
+        class_id=slots[1].class_id,
+        subject="Mathematics",
+        staff_id=slots[0].staff_id,
+        room_id=free_room.id,
+        day=slots[0].day,
+        start_time=slots[0].start_time,
+        end_time=slots[0].end_time,
+    )
+    db_session.add(overlapping)
+    db_session.commit()
+
+    clashes = client.get("/api/v1/resources/clashes?day=Tuesday", headers=tokens["coordinator"])
+    assert clashes.status_code == 200, clashes.text
+    staff_clashes = [item for item in clashes.json()["items"] if item["kind"] == "staff"]
+    assert staff_clashes
+    sug = client.post(
+        f"/api/v1/resources/clashes/{staff_clashes[0]['id']}/suggest",
+        headers=tokens["coordinator"],
+    )
+    assert sug.status_code == 201, sug.text
+    assert sug.json()["type"] == "resource_clash"

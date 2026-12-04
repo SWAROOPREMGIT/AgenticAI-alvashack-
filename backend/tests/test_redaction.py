@@ -1,4 +1,4 @@
-﻿"""Tests for PII redaction pipeline."""
+"""Tests for PII redaction pipeline."""
 
 from app.ai.redaction import RedactionPipeline
 
@@ -44,3 +44,15 @@ def test_redact_empty_string() -> None:
     assert result.redacted_text == ""
     assert result.applied is False
     assert result.token_map == {}
+
+
+def test_redact_address_and_case_insensitive_known_names() -> None:
+    pipeline = RedactionPipeline()
+    text = "Visit anita rao at 124 MG Road regarding STU-08A01."
+    result = pipeline.redact(text, known_names=["Anita Rao"])
+
+    assert "anita rao" not in result.redacted_text.lower()
+    assert "124 MG Road" not in result.redacted_text
+    assert "STU-08A01" not in result.redacted_text
+    assert set(result.categories) == {"ADDRESS", "ID", "NAME"}
+    assert RedactionPipeline.contains_raw_pii("hi anita rao", ["Anita Rao"]) == ["Anita Rao"]

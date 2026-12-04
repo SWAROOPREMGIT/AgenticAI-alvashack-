@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -39,10 +39,20 @@ from app.models.attendance import AttendanceRecord
 from app.models.school import Staff, Student
 from app.models.timetable import TimetableSlot
 from app.models.user import User
+from app.services import approvals as approval_service
 from app.services import audit
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 _mock_channel = MockSendChannel()
+
+CLINICAL_READ_ROLES = (Role.ADMIN.value, Role.COORDINATOR.value, Role.COUNSELOR.value)
+OPS_ROLES = (Role.ADMIN.value, Role.COORDINATOR.value)
+ALL_STAFF_ROLES = (
+    Role.ADMIN.value,
+    Role.COORDINATOR.value,
+    Role.COUNSELOR.value,
+    Role.TEACHER.value,
+)
 
 
 class RedactRequest(BaseModel):
@@ -93,6 +103,7 @@ class MockSendRequest(BaseModel):
     recipient_ref: str | None = None
     subject: str | None = None
     language: str | None = None
+    suggestion_id: str | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -150,7 +161,10 @@ def _draft_for_warning(
 
 
 @router.post("/redact")
-def redact(request: RedactRequest) -> dict[str, Any]:
+def redact(
+    request: RedactRequest,
+    user: Annotated[User, Depends(require_roles(*ALL_STAFF_ROLES))],
+) -> dict[str, Any]:
     result = RedactionPipeline().redact(request.text, known_names=request.known_names)
     return {
         "redacted_text": result.redacted_text,
@@ -161,7 +175,10 @@ def redact(request: RedactRequest) -> dict[str, Any]:
 
 
 @router.post("/attendance-warning/evaluate")
-def evaluate_attendance_warning(request: AttendanceEvaluateRequest) -> dict[str, Any]:
+def evaluate_attendance_warning(
+    request: AttendanceEvaluateRequest,
+    user: Annotated[User, Depends(require_roles(*CLINICAL_READ_ROLES))],
+) -> dict[str, Any]:
     suggestion = build_attendance_warning_suggestion(
         student_ref=request.student_ref,
         class_ref=request.class_ref,
@@ -268,7 +285,10 @@ def evaluate_and_create_attendance_warning(
 
 
 @router.post("/substitutions/rank")
-def rank_substitution(request: SubstitutionRankRequest) -> dict[str, Any]:
+def rank_substitution(
+    request: SubstitutionRankRequest,
+    user: Annotated[User, Depends(require_roles(*OPS_ROLES))],
+) -> dict[str, Any]:
     return {
         "suggestion": build_substitution_suggestion(
             slot=request.slot,
@@ -335,7 +355,10 @@ def suggest_and_create_substitution(
 
 
 @router.post("/parent-message/draft")
-def parent_message_draft(request: ParentDraftRequest) -> dict[str, Any]:
+def parent_message_draft(
+    request: ParentDraftRequest,
+    user: Annotated[User, Depends(require_roles(*CLINICAL_READ_ROLES))],
+) -> dict[str, Any]:
     provider = get_provider() if request.use_provider else None
     return {
         "draft": draft_parent_message(
@@ -349,7 +372,10 @@ def parent_message_draft(request: ParentDraftRequest) -> dict[str, Any]:
 
 
 @router.post("/parent-query/triage")
-def parent_query_triage(request: TriageRequest) -> dict[str, Any]:
+def parent_query_triage(
+    request: TriageRequest,
+    user: Annotated[User, Depends(require_roles(*ALL_STAFF_ROLES))],
+) -> dict[str, Any]:
     return {
         "triage": triage_parent_query(
             text=request.text,
@@ -361,7 +387,10 @@ def parent_query_triage(request: TriageRequest) -> dict[str, Any]:
 
 
 @router.post("/parent-teacher/communicate")
-def parent_teacher_communicate(request: ParentTeacherCommunicationRequest) -> dict[str, Any]:
+def parent_teacher_communicate(
+    request: ParentTeacherCommunicationRequest,
+    user: Annotated[User, Depends(require_roles(*ALL_STAFF_ROLES))],
+) -> dict[str, Any]:
     provider = get_provider() if request.use_provider else None
     return build_parent_teacher_communication(
         message_text=request.message_text,
@@ -514,20 +543,46 @@ def parent_teacher_communicate_and_create(
     }
 
 
-@router.post("/mock-send")
-def mock_send(request: MockSendRequest) -> dict[str, Any]:
-    return {
-        "message": _mock_channel.send(
-            body=request.body,
-            channel=request.channel,
-            recipient_ref=request.recipient_ref,
-            subject=request.subject,
-            language=request.language,
-            metadata=request.metadata,
+@router.post("/mock-send", deprecated=True)
+def mock_send(
+    request: MockSendRequest,
+    response: Response,
+    user: Annotated[User, Depends(require_roles(*CLINICAL_READ_ROLES))],
+    db: Annotated[Session, Depends(get_db)],
+) -> dict[str, Any]:
+    """Deprecated mock send route; requires an approved or edited suggestion."""
+    response.headers["Deprecation"] = "true"
+    response.headers["Link"] = '</api/v1/parents/drafts/{id}/send>; rel="successor-version"'
+    if not request.suggestion_id:
+        raise ApiError(
+            status.HTTP_409_CONFLICT,
+            "invalid_transition",
+            "Direct mock-send is deprecated; provide an approved suggestion_id or use "
+            "/api/v1/approvals/{id}/execute.",
         )
+
+    suggestion = approval_service.get_suggestion(db, request.suggestion_id)
+    execution, event = approval_service.execute(db, suggestion, user)
+    message = _mock_channel.send(
+        body=request.body,
+        channel=request.channel,
+        recipient_ref=request.recipient_ref,
+        subject=request.subject,
+        language=request.language,
+        metadata={**request.metadata, "suggestion_id": suggestion.id, "execution_id": execution.id},
+    )
+    db.commit()
+    return {
+        "deprecated": True,
+        "execution_id": execution.id,
+        "audit_event_id": event.id,
+        "message": message,
     }
 
 
 @router.post("/effort/estimate")
-def effort_estimate(request: EffortRequest) -> dict[str, Any]:
+def effort_estimate(
+    request: EffortRequest,
+    user: Annotated[User, Depends(require_roles(*CLINICAL_READ_ROLES))],
+) -> dict[str, Any]:
     return {"metrics": estimate_effort(request.items)}

@@ -1,4 +1,4 @@
-﻿"""PII redaction pipeline.
+"""PII redaction pipeline.
 
 Detects and tokenizes sensitive values before any provider call, then restores
 tokens in local responses. The redaction map stays local and is never sent to
@@ -94,7 +94,7 @@ class RedactionPipeline:
             name = name.strip()
             if len(name) < 2:
                 continue
-            pattern = re.compile(rf"\b{re.escape(name)}\b")
+            pattern = re.compile(rf"\b{re.escape(name)}\b", re.IGNORECASE)
             if pattern.search(redacted):
                 redacted = pattern.sub(_token("NAME", name), redacted)
 
@@ -135,7 +135,8 @@ class RedactionPipeline:
         Useful for leak tests and runtime guards.
         """
         leaks: list[str] = []
+        lowered = text.lower()
         for value in values:
-            if value and value in text:
+            if value and value.lower() in lowered:
                 leaks.append(value)
         return leaks

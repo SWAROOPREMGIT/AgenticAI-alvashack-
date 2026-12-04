@@ -1,9 +1,9 @@
-﻿"""Leak-prevention tests.
+"""Leak-prevention tests.
 
 These tests verify that raw PII is not present in provider-bound payloads.
 """
 
-from app.ai.communication import draft_parent_message
+from app.ai.communication import draft_parent_message, triage_parent_query
 from app.ai.redaction import RedactionPipeline
 
 
@@ -64,3 +64,26 @@ def test_draft_parent_message_does_not_send_raw_names_to_provider() -> None:
     assert "Anita Rao" not in draft["body"]
     assert "Ravi Kumar" not in draft["body"]
     assert draft["redaction"]["applied"] is True
+
+
+def test_triage_and_attendance_note_redaction_prevent_pii_leaks() -> None:
+    raw_note = (
+        "Parent anita rao called from +91 98765 43210; "
+        "student Ravi Kumar at 45 Main Street (anita.rao@example.com)."
+    )
+    triaged = triage_parent_query(
+        text=raw_note,
+        known_names=["Anita Rao", "Ravi Kumar"],
+    )
+    redacted_text = triaged["redacted_text"]
+    for raw_pii in (
+        "Anita Rao",
+        "anita rao",
+        "Ravi Kumar",
+        "+91 98765 43210",
+        "45 Main Street",
+        "anita.rao@example.com",
+    ):
+        assert raw_pii not in redacted_text
+        assert raw_pii not in triaged["explanation"]
+        assert raw_pii not in triaged["rationale"]
