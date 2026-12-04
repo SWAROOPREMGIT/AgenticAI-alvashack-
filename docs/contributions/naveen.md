@@ -10,6 +10,7 @@ audit log, REST APIs, synthetic data, deployment.
 | Date | Task | Branch | Commit | Tests and results | Notes |
 |---|---|---|---|---|---|
 | 2026-12-04 | Task 1 — platform spine | `feature/task-1-platform` | `583fe55` | `ruff check .` passed; `ruff format --check .` passed; `pytest` 48 passed | Schema, auth, RBAC, approval engine, audit, CSV import, seed, tests |
+| 2026-12-05 | Task 1 — TOTP two-factor auth | `feature/task-1-2fa` | `5fd341b` | `ruff check .` passed; `ruff format --check .` passed; `pytest` 65 passed | TOTP 2FA enrollment, verification, recovery codes, lockout, admin reset |
 
 ### What was implemented
 
@@ -86,9 +87,34 @@ audit log, REST APIs, synthetic data, deployment.
 
 **Tests (`backend/tests/`)**
 
-- 48 tests: auth, deactivated accounts, 401/403 paths, role matrix, approval
-  transitions, audit immutability, CSV rejection and atomicity, timetable
-  overlaps, import history, error envelope, pagination bounds, seed endpoint.
+- 48 platform tests: auth, deactivated accounts, 401/403 paths, role matrix,
+  approval transitions, audit immutability, CSV rejection and atomicity,
+  timetable overlaps, import history, error envelope, pagination bounds, seed
+  endpoint.
+- 17 two-factor authentication tests (`test_2fa.py`): MFA challenge flow,
+  TOTP verification, replay rejection, enrollment QR/recovery codes, one-time
+  recovery consumption, password + code disable, lockout persistence on verify
+  and confirm, admin 2FA reset + audit event, admin RBAC enforcement, admin
+  `two_factor_required` create/update, and token purpose separation.
+
+**Two-factor authentication (`app/services/two_factor.py`, `app/api/v1/auth.py`, `app/api/v1/admin.py`)**
+
+- Fernet-encrypted TOTP secrets at rest (key derived from `SECRET_KEY`),
+  30-second window with single-use step tracking to prevent replay.
+- Short-lived `mfa` challenge tokens (`purpose` claim checked on decode so
+  access tokens and MFA tokens are not interchangeable).
+- `GET /api/v1/auth/2fa/status`, `POST /api/v1/auth/2fa/enroll` (returns
+  `otpauth://` URI + PNG QR data URI), `POST /api/v1/auth/2fa/confirm`
+  (generates 8 one-time SHA-256 hashed recovery codes),
+  `POST /api/v1/auth/2fa/verify`, and `POST /api/v1/auth/2fa/disable`.
+- Lockout after 5 failed attempts (`429 too_many_attempts`) across verify,
+  confirm, and disable.
+- Admin device reset (`POST /api/v1/admin/users/{id}/2fa/reset`) and optional
+  `two_factor_required` flag on `POST/PATCH /api/v1/admin/users`, all
+  recorded in the audit log (`two_factor_enrolled`, `two_factor_disabled`,
+  `two_factor_reset`).
+- Seeded `teacher@example.edu` account pre-enrolled with synthetic demo secret
+  `JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP`.
 
 ## Commands and actual results
 
@@ -98,10 +124,10 @@ cd backend
 # All checks passed!
 
 .\.venv\Scripts\python -m ruff format --check .
-# 54 files already formatted
+# 56 files already formatted
 
 .\.venv\Scripts\python -m pytest
-# 48 passed
+# 65 passed, 1 warning
 
 .\.venv\Scripts\python -m app.seed
 # Seeded synthetic demo dataset:
@@ -123,10 +149,10 @@ Files outside `backend/app/` that this task changed, with the reason:
 
 | File | Change | Why |
 |---|---|---|
-| `backend/pyproject.toml` | Added `pyjwt`, `python-multipart`, `email-validator` | JWT auth, CSV upload parsing, email validation |
-| `.env.example` | Added `SECRET_KEY` (commented) and `ACCESS_TOKEN_EXPIRE_MINUTES` | Required by the new auth layer |
-| `README.md` | Added the seed step, demo accounts, and API status | Task 1 run instructions |
-| `data/README.md` | Documented the generated files, formats, validation, and atomicity | Task 1 data contract |
+| `backend/pyproject.toml` | Added `pyjwt`, `python-multipart`, `email-validator`, `pyotp`, `qrcode[pil]`, `cryptography` | JWT auth, CSV upload parsing, email validation, TOTP 2FA & QR rendering |
+| `.env.example` | Added `SECRET_KEY`, `ACCESS_TOKEN_EXPIRE_MINUTES`, and TOTP 2FA settings | Required by auth and TOTP 2FA layers |
+| `README.md` | Added the seed step, demo accounts, demo TOTP secret, 2FA endpoints, and API status | Task 1 run instructions |
+| `data/README.md` | Documented generated files, formats, validation, atomicity, and demo teacher TOTP secret | Task 1 data contract |
 | `data/*.csv` | Generated fixtures | Reproducible demo data |
 
 These are root/documentation changes, so they need acknowledgement from the
@@ -166,6 +192,10 @@ import, and the platform REST endpoints.
    tables. It is development-only and config-gated, but the team should confirm
    it is acceptable for the demo.
 5. **Musti** remains deferred and unconfigured per `AGENTS.md` section 13.
+6. **Two-factor authentication endpoints and login fields.** `POST /auth/login`
+   adds `mfa_required`, `mfa_token`, and `enrollment_required` alongside the
+   `/auth/2fa/*` and `/admin/users/{id}/2fa/reset` routes. `docs/api-contract.md`
+   will be updated once Premswaroop and Dhaatri review the shape.
 
 **Known limitations:**
 
