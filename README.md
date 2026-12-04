@@ -70,11 +70,24 @@ cd backend
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
+python -m app.seed
 pytest
 uvicorn app.main:app --reload
 ```
 
-Health check: <http://localhost:8000/health>
+`python -m app.seed` drops and rebuilds the SQLite database with the synthetic
+demo school and refreshes the CSV fixtures in `data/`. Every seeded account uses
+the password `demo-password`:
+
+| Email | Role |
+|---|---|
+| `admin@example.edu` | admin |
+| `coordinator@example.edu` | coordinator |
+| `counselor@example.edu` | counselor |
+| `teacher@example.edu` | teacher |
+
+Health check: <http://localhost:8000/health>. Interactive API documentation:
+<http://localhost:8000/docs>.
 
 ### Frontend
 
@@ -91,6 +104,26 @@ The app runs at <http://localhost:3000>.
 Copy `.env.example` to `.env` in the repository root or in `backend/`. The
 backend defaults to an offline mock LLM provider, so no API key is required for
 development or demonstration. Never commit real credentials.
+
+## API status
+
+Task 1 (backend platform) implements:
+
+- `POST /api/v1/auth/login`, `GET /api/v1/auth/me`
+- `GET /api/v1/approvals`, detail, approve, edit, reject, execute
+- `GET /api/v1/attendance/records`, `POST /api/v1/attendance/import`
+- `GET /api/v1/timetable/slots`, `POST /api/v1/timetable/import`
+- `GET /api/v1/resources/rooms`
+- `GET /api/v1/audit`
+- `GET/POST/PATCH /api/v1/admin/users`, `GET /api/v1/admin/imports`,
+  `POST /api/v1/admin/seed` (development only)
+- `GET /health`
+
+The intelligence endpoints in `docs/api-contract.md` — attendance warnings,
+substitution ranking, clash detection, parent drafts and query triage, and the
+daily digest — belong to Tasks 2 and 3 and are not implemented yet. The
+platform stores their data and exposes the approval and audit workflow they
+will use.
 
 ## Quality checks
 
