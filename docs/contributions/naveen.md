@@ -9,7 +9,7 @@ audit log, REST APIs, synthetic data, deployment.
 
 | Date | Task | Branch | Commit | Tests and results | Notes |
 |---|---|---|---|---|---|
-| 2026-12-04 | Task 1 — platform spine | `feature/task-1-platform` | see `git log` on this branch | `ruff check .` passed; `ruff format --check .` passed; `pytest` 48 passed | Schema, auth, RBAC, approval engine, audit, CSV import, seed, tests |
+| 2026-12-04 | Task 1 — platform spine | `feature/task-1-platform` | `583fe55` | `ruff check .` passed; `ruff format --check .` passed; `pytest` 48 passed | Schema, auth, RBAC, approval engine, audit, CSV import, seed, tests |
 
 ### What was implemented
 
