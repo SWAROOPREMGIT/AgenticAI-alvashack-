@@ -1,4 +1,4 @@
-﻿"""Parent communication drafting and query triage.
+"""Parent communication drafting and query triage.
 
 Drafts use safe templates and redaction-aware context. Triage is deterministic
 and rule-based for the demo (no raw PII sent to providers).
@@ -370,6 +370,7 @@ def triage_parent_query(
         "confidence": confidence,
         "escalation": escalation,
         "suggested_response_body": suggested_response_body,
+        "redacted_text": redacted.redacted_text,
         "redaction": {
             "applied": redacted.applied,
             "categories": redacted.categories,

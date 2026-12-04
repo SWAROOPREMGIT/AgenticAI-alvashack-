@@ -1,4 +1,4 @@
-﻿"""FastAPI router for AI services (mountable by Task 1 platform).
+"""FastAPI router for AI services (mountable by Task 1 platform).
 
 Includes stateless AI utilities and DB-backed endpoints that create approval
 workflow suggestions (human approval required; mock-send only via approvals).
@@ -118,6 +118,21 @@ class ParentTeacherCreateRequest(BaseModel):
     use_provider: bool = False
 
 
+def _normalize_translation_review_status(value: str | None) -> str:
+    return "reviewed" if value == "reviewed" else "unreviewed"
+
+
+def _is_subject_qualified(staff_subjects: list[str], target_subject: str) -> bool:
+    target = target_subject.strip().lower()
+    if not target:
+        return False
+    for subject in staff_subjects:
+        candidate = subject.strip().lower()
+        if candidate and (candidate == target or target in candidate or candidate in target):
+            return True
+    return False
+
+
 def _load_student(db: Session, student_id: str) -> Student:
     student = db.get(Student, student_id)
     if student is None:
@@ -182,6 +197,12 @@ def evaluate_and_create_attendance_warning(
     db: Annotated[Session, Depends(get_db)],
 ) -> dict[str, Any]:
     """Evaluate attendance and create a pending suggestion (no auto-send)."""
+    if request.date_from > request.date_to:
+        raise ApiError(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            "validation_error",
+            "date_from must be on or before date_to.",
+        )
     student = _load_student(db, request.student_id)
     records = list(
         db.scalars(
@@ -235,7 +256,9 @@ def evaluate_and_create_attendance_warning(
             body=draft_payload["body"],
             send_status="draft",
             redaction_applied=bool(draft_payload.get("redaction", {}).get("applied")),
-            translation_review_status=draft_payload.get("translation_status", "approved"),
+            translation_review_status=_normalize_translation_review_status(
+                draft_payload.get("translation_status")
+            ),
         )
         db.add(draft)
 
@@ -287,41 +310,35 @@ def suggest_and_create_substitution(
     if absent_staff is None:
         raise ApiError(status.HTTP_404_NOT_FOUND, "not_found", "Absent staff member not found.")
 
-    # simple candidate set: all other staff
+    # Candidate set: all other staff with exact overlap check against slot window.
     staff_members = list(db.scalars(select(Staff).where(Staff.id != absent_staff.id)))
-    slot_staff_ids = {
+    busy_staff_ids = {
         s.staff_id
         for s in db.scalars(
             select(TimetableSlot).where(
                 TimetableSlot.day == slot.day,
-                TimetableSlot.start_time == slot.start_time,
-                TimetableSlot.end_time == slot.end_time,
+                TimetableSlot.start_time < slot.end_time,
+                TimetableSlot.end_time > slot.start_time,
             )
         )
     }
     candidates = []
     for st in staff_members:
         weekly = len(list(db.scalars(select(TimetableSlot).where(TimetableSlot.staff_id == st.id))))
-        day_load = len(
-            list(
-                db.scalars(
-                    select(TimetableSlot).where(
-                        TimetableSlot.staff_id == st.id, TimetableSlot.day == slot.day
-                    )
-                )
-            )
-        )
+        is_free = st.id not in busy_staff_ids
+        staff_subjects = list(st.subjects or [])
         candidates.append(
             {
                 "staff_ref": st.external_id,
-                "name": st.name,
-                "subjects": st.subjects or [],
-                "free_period": st.id not in slot_staff_ids,
+                "staff_name": st.name,
+                "subjects": staff_subjects,
+                "is_free": is_free,
+                "is_absent": False,
                 "on_leave": False,
-                "weekly_load": weekly,
-                "max_weekly_load": st.max_weekly_load,
-                "room_conflict": False,
-                "current_load_for_day": day_load,
+                "subject_qualified": _is_subject_qualified(staff_subjects, slot.subject),
+                "approved_general_substitute": False,
+                "current_weekly_periods": weekly,
+                "creates_clash": not is_free,
             }
         )
 
@@ -349,6 +366,7 @@ def suggest_and_create_substitution(
         created_by_id=user.id,
     )
     db.add(suggestion)
+    db.flush()
     audit.record(
         db,
         actor=user,
@@ -430,7 +448,7 @@ def parent_teacher_communicate_and_create(
     No auto-send. Draft is stored for staff review/approval.
     """
     known_names: list[str] = []
-    context = dict(request.intent and {} or {})
+    context: dict[str, Any] = {}
     student = None
     if request.student_id:
         student = _load_student(db, request.student_id)
@@ -509,7 +527,9 @@ def parent_teacher_communicate_and_create(
         body=draft_payload.get("body", ""),
         send_status="draft",
         redaction_applied=bool((draft_payload.get("redaction") or {}).get("applied")),
-        translation_review_status=draft_payload.get("translation_status", "approved"),
+        translation_review_status=_normalize_translation_review_status(
+            draft_payload.get("translation_status")
+        ),
     )
     db.add(draft)
 
