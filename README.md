@@ -1,1 +1,128 @@
-# AgenticAI-alvashack-
+# Smart School Management and Intervention Assistant
+
+Working product name: **School Ops Copilot**.
+
+Schools coordinate attendance, timetables, substitutions, parent communication,
+resources, and student support through disconnected registers and messaging
+groups. That fragmentation consumes staff time and lets students who need
+support slip through.
+
+School Ops Copilot turns that fragmented work into clear, reviewable actions.
+It detects issues, drafts a proposal, and requires a staff member to approve,
+edit, or reject every item before anything is sent or changed. Each proposal
+carries an explanation of why it was suggested, and every decision is written
+to an audit log.
+
+## Objectives
+
+- Reduce administrative effort for coordinators, counselors, and teachers.
+- Surface students who need support earlier, with actionable interventions.
+- Keep humans accountable: no outbound message or schedule change without a
+  recorded human decision.
+- Protect privacy: synthetic data only, role-based access, and PII redaction
+  before any LLM call.
+
+## Planned capabilities
+
+| Capability | Description |
+|---|---|
+| Approval Inbox | Approve, edit, or reject suggestions with a "why was this suggested" explanation. |
+| Attendance early warnings | Risk flags with counselor intervention suggestions. |
+| Substitution ranking | Rank candidates by free period, subject match, and workload fairness. |
+| Parent communication | Drafts in English, Kannada, and Hindi, plus parent-query triage. |
+| Clashes and digest | Room/resource clash detection and a ranked daily digest. |
+| Governance | Role-based access, append-only audit log, and PII redaction. |
+
+## Architecture
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Frontend | Next.js, React, TypeScript, Tailwind CSS | Approval Inbox, digest, clash and audit views. |
+| Backend | FastAPI, SQLAlchemy 2, Pydantic v2 | Domain logic, approval workflow, RBAC, audit, REST API. |
+| Database | SQLite by default, Postgres-compatible models | Persistent storage for development and demos. |
+| AI layer | Provider interface with offline mock default | Drafting, explanations, triage, ranking helpers. |
+| Data | Synthetic CSV files | Attendance, timetable, staff, room, and student fixtures. |
+
+Detailed design: [docs/architecture.md](docs/architecture.md). The proposed API
+surface is in [docs/api-contract.md](docs/api-contract.md), and the privacy
+baseline is in [docs/privacy.md](docs/privacy.md).
+
+## Repository layout
+
+```text
+backend/      FastAPI application, domain logic, tests
+frontend/     Next.js application
+data/         Synthetic CSV inputs and format notes
+docs/         Architecture, API contract, privacy, contribution logs
+reports/      Final per-member reports (generated at project completion)
+AGENTS.md     Instructions for coding agents working in this repository
+task-split.md Four-person workstream plan and acceptance criteria
+```
+
+## Quick start
+
+Requirements: Python 3.11 or newer, Node.js 20 or newer, npm.
+
+### Backend
+
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+pytest
+uvicorn app.main:app --reload
+```
+
+Health check: <http://localhost:8000/health>
+
+### Frontend
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+The app runs at <http://localhost:3000>.
+
+### Configuration
+
+Copy `.env.example` to `.env` in the repository root or in `backend/`. The
+backend defaults to an offline mock LLM provider, so no API key is required for
+development or demonstration. Never commit real credentials.
+
+## Quality checks
+
+```powershell
+# Backend
+cd backend
+ruff check .
+pytest
+
+# Frontend
+cd frontend
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Team and workstreams
+
+| Member | Workstream |
+|---|---|
+| Naveen | Backend and platform |
+| Premswaroop | AI and ML |
+| Dhaatri | Frontend and UX |
+| Lahari | Product, content, and governance |
+
+Responsibilities, dependencies, and acceptance criteria are defined in
+[task-split.md](task-split.md). Contribution logs live in
+[docs/contributions/](docs/contributions/).
+
+## Project status
+
+The initial scaffold and documentation are committed to `main`. Feature work
+is developed on separate `feature/task-*` branches and is not merged without
+explicit authorization. No commits are pushed to the remote unless the team
+authorizes it.
