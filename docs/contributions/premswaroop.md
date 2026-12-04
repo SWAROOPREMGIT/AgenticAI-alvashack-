@@ -16,14 +16,17 @@ leak tests, mock send channel, effort metrics.
 | 2026-12-05 | Phase 6 integration: mounted `ai_router` into `backend/app/api/v1/__init__.py` and added DB-backed approval-creating endpoints (`evaluate-and-create`, `suggest-and-create`, `communicate-and-create`) in `backend/app/ai/router.py`. | `feature/task-2-phase6-integration` | `5125a0c` | Verified in Phase 7 below. | Wired AI builders into Task 1 models, shared `Suggestion`/`MessageDraft` approval workflow, and append-only audit log. |
 | 2026-12-05 | Phase 7 verification & fixes: fixed `MessageDraft.translation_review_status` constraint mapping (`unreviewed`/`reviewed`), added missing `db.flush()` before `audit.record()` in `suggest_and_create_substitution`, aligned substitution candidate payload fields (`is_free`, `subject_qualified`, `current_weekly_periods`, `creates_clash`, `staff_name`) and time-window overlap check with `scoring.py`, returned `redacted_text` from `triage_parent_query`, and added DB-backed integration tests (`backend/tests/test_ai_integration.py`) covering RBAC, approval execution, and provider leak checks. | `feature/task-2-phase6-integration` | Phase 7 verification commit | `.\.venv\Scripts\python.exe -m ruff check .` passed (`All checks passed!`); `.\.venv\Scripts\python.exe -m pytest` passed (`103 passed, 1 warning`; `StarletteDeprecationWarning` on `httpx`/`testclient`). Frontend: `npm run lint` and `npm run typecheck` passed; `npm run build` failed on Node `v20.18.0` (`require(esm)` in `@tailwindcss/node` requires Node `^20.19.0 \|\| ^22.13.0 \|\| >=24`). | Local `backend/.venv` pinned `opentelemetry-api==1.45.3` (`<1.46.0`) to resolve `fastapi==0.165.1` `get_logger()` `TypeError`. |
 
+| 2026-12-05 | Completed remaining Task 2 intelligence & contract endpoints (`docs/api-contract.md` §§6–10): added deterministic room/staff clash detection + ranked resolution options (`detect_resource_clashes`, `build_resource_clash_suggestion`) and daily digest ranking (`rank_daily_digest`) in `scoring.py`/`service.py`; extracted shared DB-to-AI helpers (`db_helpers.py`); added `contract_router.py` implementing `GET /attendance/warnings`, `GET /attendance/warnings/{id}`, `GET /substitutions/{slot_id}/candidates`, `POST /substitutions/{slot_id}/suggest`, `GET /resources/clashes`, `POST /resources/clashes/{id}/suggest`, `POST/GET /parents/drafts`, `POST /parents/drafts/{id}/send`, `POST/GET /parents/queries`, and `GET /digest` mounted in `backend/app/api/v1/__init__.py`; added unit + contract integration tests (`test_scoring.py`, `test_contract_intelligence.py`). | `feature/task-2-phase6-integration` | Contract completion commit | `.\.venv\Scripts\python.exe -m ruff check .` passed (`All checks passed!`); `.\.venv\Scripts\python.exe -m pytest` passed (`110 passed, 1 warning`). | All Workstream 2 deliverables and documented intelligence endpoints now implemented and tested; KN/HI draft review handoff to Lahari remains marked `unreviewed`. |
+
 ## Shared work
 
 The initial repository scaffold, architecture notes, API contract draft, and
 documentation structure were created as a shared team baseline before task work
 began. They are not attributed to this member individually.
 
-Wiring `ai_router` into `backend/app/api/v1/__init__.py` crosses into Task 1's
-router index and should be acknowledged by Naveen during branch integration.
+Wiring `ai_router` and `ai_contract_router` into `backend/app/api/v1/__init__.py`
+crosses into Task 1's router index and should be acknowledged by Naveen during
+branch integration.
 
 ## Remaining work
 

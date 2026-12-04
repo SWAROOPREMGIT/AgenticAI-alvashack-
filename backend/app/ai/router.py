@@ -15,6 +15,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.ai.communication import draft_parent_message, triage_parent_query
+from app.ai.db_helpers import (
+    build_substitution_candidates,
+    load_student,
+    normalize_translation_review_status,
+    slot_to_ai_dict,
+)
 from app.ai.metrics import estimate_effort
 from app.ai.mock_channel import MockSendChannel
 from app.ai.provider import get_provider
@@ -118,28 +124,6 @@ class ParentTeacherCreateRequest(BaseModel):
     use_provider: bool = False
 
 
-def _normalize_translation_review_status(value: str | None) -> str:
-    return "reviewed" if value == "reviewed" else "unreviewed"
-
-
-def _is_subject_qualified(staff_subjects: list[str], target_subject: str) -> bool:
-    target = target_subject.strip().lower()
-    if not target:
-        return False
-    for subject in staff_subjects:
-        candidate = subject.strip().lower()
-        if candidate and (candidate == target or target in candidate or candidate in target):
-            return True
-    return False
-
-
-def _load_student(db: Session, student_id: str) -> Student:
-    student = db.get(Student, student_id)
-    if student is None:
-        raise ApiError(status.HTTP_404_NOT_FOUND, "not_found", "Student not found.")
-    return student
-
-
 def _attendance_payload(record: AttendanceRecord) -> dict[str, Any]:
     return {"date": record.date.isoformat(), "status": record.status, "note": record.note}
 
@@ -203,7 +187,7 @@ def evaluate_and_create_attendance_warning(
             "validation_error",
             "date_from must be on or before date_to.",
         )
-    student = _load_student(db, request.student_id)
+    student = load_student(db, request.student_id)
     records = list(
         db.scalars(
             select(AttendanceRecord)
@@ -256,7 +240,7 @@ def evaluate_and_create_attendance_warning(
             body=draft_payload["body"],
             send_status="draft",
             redaction_applied=bool(draft_payload.get("redaction", {}).get("applied")),
-            translation_review_status=_normalize_translation_review_status(
+            translation_review_status=normalize_translation_review_status(
                 draft_payload.get("translation_status")
             ),
         )
@@ -310,48 +294,10 @@ def suggest_and_create_substitution(
     if absent_staff is None:
         raise ApiError(status.HTTP_404_NOT_FOUND, "not_found", "Absent staff member not found.")
 
-    # Candidate set: all other staff with exact overlap check against slot window.
-    staff_members = list(db.scalars(select(Staff).where(Staff.id != absent_staff.id)))
-    busy_staff_ids = {
-        s.staff_id
-        for s in db.scalars(
-            select(TimetableSlot).where(
-                TimetableSlot.day == slot.day,
-                TimetableSlot.start_time < slot.end_time,
-                TimetableSlot.end_time > slot.start_time,
-            )
-        )
-    }
-    candidates = []
-    for st in staff_members:
-        weekly = len(list(db.scalars(select(TimetableSlot).where(TimetableSlot.staff_id == st.id))))
-        is_free = st.id not in busy_staff_ids
-        staff_subjects = list(st.subjects or [])
-        candidates.append(
-            {
-                "staff_ref": st.external_id,
-                "staff_name": st.name,
-                "subjects": staff_subjects,
-                "is_free": is_free,
-                "is_absent": False,
-                "on_leave": False,
-                "subject_qualified": _is_subject_qualified(staff_subjects, slot.subject),
-                "approved_general_substitute": False,
-                "current_weekly_periods": weekly,
-                "creates_clash": not is_free,
-            }
-        )
+    candidates, _ = build_substitution_candidates(db, slot, absent_staff.id)
 
     built = build_substitution_suggestion(
-        slot={
-            "slot_ref": slot.id,
-            "class_ref": slot.class_id,
-            "subject": slot.subject,
-            "day": slot.day,
-            "start_time": slot.start_time,
-            "end_time": slot.end_time,
-            "room_ref": slot.room_id,
-        },
+        slot=slot_to_ai_dict(slot),
         absent_staff_ref=absent_staff.external_id,
         candidates=candidates,
     )
@@ -451,7 +397,7 @@ def parent_teacher_communicate_and_create(
     context: dict[str, Any] = {}
     student = None
     if request.student_id:
-        student = _load_student(db, request.student_id)
+        student = load_student(db, request.student_id)
         known_names = [student.name, student.guardian_name]
         context = {
             "student_name": student.name,
@@ -527,7 +473,7 @@ def parent_teacher_communicate_and_create(
         body=draft_payload.get("body", ""),
         send_status="draft",
         redaction_applied=bool((draft_payload.get("redaction") or {}).get("applied")),
-        translation_review_status=_normalize_translation_review_status(
+        translation_review_status=normalize_translation_review_status(
             draft_payload.get("translation_status")
         ),
     )

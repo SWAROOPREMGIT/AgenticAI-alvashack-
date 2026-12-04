@@ -434,3 +434,361 @@ def _tradeoffs(subject_match: float, projected: int, cap: int) -> list[str]:
     if projected >= cap - 2:
         notes.append("near_weekly_load_cap")
     return notes
+
+
+# ---------------------------------------------------------------------------
+# Resource & staff clash detection (rules-and-thresholds.md §5)
+# ---------------------------------------------------------------------------
+
+
+def _time_to_minutes(hhmm: str) -> int:
+    parts = hhmm.strip().split(":")
+    if len(parts) != 2:
+        return 0
+    return int(parts[0]) * 60 + int(parts[1])
+
+
+def _clash_severity(
+    *,
+    day: str,
+    start_time: str,
+    affected_classes: int,
+    today_weekday: str | None,
+    tomorrow_weekday: str | None,
+    reference_time: str,
+) -> str:
+    is_today = bool(today_weekday and day.lower() == today_weekday.lower())
+    is_tomorrow = bool(tomorrow_weekday and day.lower() == tomorrow_weekday.lower())
+    if is_today:
+        delta = _time_to_minutes(start_time) - _time_to_minutes(reference_time)
+        if 0 <= delta <= 240:
+            return "critical"
+    if is_today or is_tomorrow or affected_classes >= 2:
+        return "high"
+    return "medium"
+
+
+def _build_clash_resolutions(
+    *,
+    kind: str,
+    conflicting_slots: list[dict[str, Any]],
+    all_slots: list[dict[str, Any]],
+    rooms: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    options: list[dict[str, Any]] = []
+    target_slot = conflicting_slots[-1]
+    day = str(target_slot.get("day", ""))
+    start = str(target_slot.get("start_time", ""))
+    end = str(target_slot.get("end_time", ""))
+
+    # 1. Move to a free suitable room in the same period.
+    if kind == "room":
+        busy_rooms = {
+            str(s.get("room_id") or s.get("room_ref") or "")
+            for s in all_slots
+            if str(s.get("day", "")) == day
+            and str(s.get("start_time", "")) < end
+            and str(s.get("end_time", "")) > start
+        }
+        min_cap = int(target_slot.get("class_size") or 0)
+        free_rooms = [
+            r
+            for r in rooms
+            if str(r.get("id") or r.get("external_id") or "") not in busy_rooms
+            and int(r.get("capacity") or 0) >= min_cap
+        ]
+        free_rooms.sort(key=lambda r: (int(r.get("capacity") or 0), str(r.get("external_id", ""))))
+        if free_rooms:
+            chosen = free_rooms[0]
+            room_label = chosen.get("name") or chosen.get("external_id") or "free room"
+            options.append(
+                {
+                    "rank": len(options) + 1,
+                    "action": "move_to_free_room",
+                    "title": f"Move {target_slot.get('class_name', 'class')} to {room_label}",
+                    "target_slot_id": target_slot.get("id"),
+                    "suggested_room_id": chosen.get("id"),
+                    "suggested_room_ref": chosen.get("external_id"),
+                    "impact": (
+                        f"Keeps period {start}-{end} on {day} unchanged for students and staff."
+                    ),
+                }
+            )
+
+    # 2. Move the lesson to another free period the same day.
+    options.append(
+        {
+            "rank": len(options) + 1,
+            "action": "move_to_free_period",
+            "title": (
+                f"Reschedule {target_slot.get('class_name', 'lesson')} "
+                f"to a free period on {day}"
+            ),
+            "target_slot_id": target_slot.get("id"),
+            "impact": "Avoids room/staff overlap by shifting one class period on the same day.",
+        }
+    )
+
+    # 3. Reassign an eligible staff member (primarily for staff clashes).
+    if kind == "staff":
+        options.append(
+            {
+                "rank": len(options) + 1,
+                "action": "reassign_staff",
+                "title": f"Reassign {target_slot.get('subject', 'lesson')} to an eligible teacher",
+                "target_slot_id": target_slot.get("id"),
+                "impact": "Preserves room and timetable slot timing with substitute coverage.",
+            }
+        )
+
+    # 4. Merge or cancel with coordinator approval.
+    options.append(
+        {
+            "rank": len(options) + 1,
+            "action": "merge_or_cancel",
+            "title": "Merge sessions or cancel with coordinator approval",
+            "target_slot_id": target_slot.get("id"),
+            "impact": "Highest disruption; requires explicit coordinator confirmation.",
+        }
+    )
+    return options
+
+
+def detect_resource_clashes(
+    slots: list[dict[str, Any]],
+    *,
+    rooms: list[dict[str, Any]] | None = None,
+    today_weekday: str | None = None,
+    tomorrow_weekday: str | None = None,
+    reference_time: str = "08:00",
+) -> list[dict[str, Any]]:
+    """Detect overlapping room and staff bookings deterministically.
+
+    Overlap rule: ``start < other.end AND end > other.start`` on the same day.
+    Back-to-back periods are not clashes.
+    """
+    rooms = rooms or []
+    clashes: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    ordered = sorted(
+        slots,
+        key=lambda s: (
+            str(s.get("day", "")),
+            str(s.get("start_time", "")),
+            str(s.get("end_time", "")),
+            str(s.get("id", "")),
+        ),
+    )
+
+    for kind, key_field, label_field in (
+        ("room", "room_id", "room_name"),
+        ("staff", "staff_id", "staff_name"),
+    ):
+        for i, first in enumerate(ordered):
+            entity_id = str(first.get(key_field) or "")
+            if not entity_id:
+                continue
+            day = str(first.get("day", ""))
+            s1, e1 = str(first.get("start_time", "")), str(first.get("end_time", ""))
+            for second in ordered[i + 1 :]:
+                if str(second.get("day", "")) != day:
+                    continue
+                if str(second.get(key_field) or "") != entity_id:
+                    continue
+                s2, e2 = str(second.get("start_time", "")), str(second.get("end_time", ""))
+                if s1 < e2 and e1 > s2:
+                    overlap_start = max(s1, s2)
+                    overlap_end = min(e1, e2)
+                    entity_ref = str(
+                        first.get("room_ref" if kind == "room" else "staff_ref") or entity_id
+                    )
+                    clash_id = (
+                        f"clash_{kind}_{entity_ref}_{day}_"
+                        f"{overlap_start.replace(':', '')}_{overlap_end.replace(':', '')}"
+                    )
+                    if clash_id in seen_ids:
+                        continue
+                    seen_ids.add(clash_id)
+                    pair = [first, second]
+                    class_refs = sorted(
+                        {
+                            str(item.get("class_ref") or item.get("class_name") or "")
+                            for item in pair
+                            if item.get("class_ref") or item.get("class_name")
+                        }
+                    )
+                    severity = _clash_severity(
+                        day=day,
+                        start_time=overlap_start,
+                        affected_classes=len(class_refs),
+                        today_weekday=today_weekday,
+                        tomorrow_weekday=tomorrow_weekday,
+                        reference_time=reference_time,
+                    )
+                    entity_label = str(first.get(label_field) or entity_ref)
+                    options = _build_clash_resolutions(
+                        kind=kind,
+                        conflicting_slots=pair,
+                        all_slots=ordered,
+                        rooms=rooms,
+                    )
+                    clashes.append(
+                        {
+                            "id": clash_id,
+                            "kind": kind,
+                            "severity": severity,
+                            "entity_id": entity_id,
+                            "entity_ref": entity_ref,
+                            "entity_name": entity_label,
+                            "day": day,
+                            "start_time": overlap_start,
+                            "end_time": overlap_end,
+                            "class_refs": class_refs,
+                            "slot_ids": [first.get("id"), second.get("id")],
+                            "slots": pair,
+                            "recommended_option": options[0] if options else None,
+                            "resolution_options": options,
+                            "title": f"{entity_label} double-booked at {overlap_start}",
+                        }
+                    )
+
+    severity_order = {"critical": 0, "high": 1, "medium": 2}
+    clashes.sort(
+        key=lambda c: (
+            severity_order.get(c["severity"], 9),
+            c["day"],
+            c["start_time"],
+            c["id"],
+        )
+    )
+    return clashes
+
+
+# ---------------------------------------------------------------------------
+# Daily digest ranking (rules-and-thresholds.md §4)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class DigestWeights:
+    urgency: float = 0.35
+    impact: float = 0.25
+    time_sensitivity: float = 0.20
+    confidence: float = 0.10
+    effort: float = 0.10
+    today_limit: int = 10
+    preview_limit: int = 5
+
+
+DEFAULT_DIGEST_WEIGHTS = DigestWeights()
+
+
+def rank_daily_digest(
+    items: list[dict[str, Any]],
+    *,
+    weights: DigestWeights = DEFAULT_DIGEST_WEIGHTS,
+) -> dict[str, list[dict[str, Any]]]:
+    """Compute ranked ``today`` and ``preview`` daily digest lists deterministically.
+
+    Input items may specify ``scope`` (``"today"`` or ``"preview"``), ``status``,
+    ``type``, ``entity_id``, ``title``, ``linked_id``, ``urgency``, ``impact``,
+    ``time_sensitivity``, ``confidence``, ``effort``, ``reasons``, ``due_time``,
+    and ``created_at``.
+    """
+    deduped: dict[tuple[str, str], dict[str, Any]] = {}
+    for raw in items:
+        if raw.get("status") and raw.get("status") != "pending":
+            continue
+        urgency = clamp(float(raw.get("urgency", 0.5)))
+        impact = clamp(float(raw.get("impact", 0.4)))
+        time_sensitivity = clamp(float(raw.get("time_sensitivity", 0.4)))
+        confidence = clamp(float(raw.get("confidence", 0.7)))
+        effort = clamp(float(raw.get("effort", 0.7)))
+        score = round_score(
+            100
+            * (
+                weights.urgency * urgency
+                + weights.impact * impact
+                + weights.time_sensitivity * time_sensitivity
+                + weights.confidence * confidence
+                + weights.effort * effort
+            )
+        )
+        reasons = [str(r) for r in (raw.get("reasons") or []) if str(r).strip()][:2]
+        if not reasons:
+            reasons = ["pending staff review", "evidence attached"]
+        scope = "preview" if raw.get("scope") == "preview" else "today"
+        item_type = str(raw.get("type", "digest_item"))
+        entity_id = str(raw.get("entity_id") or raw.get("linked_id") or raw.get("id") or "")
+        entry = {
+            "scope": scope,
+            "type": item_type,
+            "entity_id": entity_id,
+            "title": str(raw.get("title", "Pending operational item")),
+            "score": score,
+            "components": {
+                "urgency": round(urgency, 4),
+                "impact": round(impact, 4),
+                "time_sensitivity": round(time_sensitivity, 4),
+                "confidence": round(confidence, 4),
+                "effort": round(effort, 4),
+            },
+            "reasons": reasons,
+            "linked_id": raw.get("linked_id"),
+            "_due_time": str(raw.get("due_time") or "23:59"),
+            "_created_at": str(raw.get("created_at") or ""),
+            "_id": str(raw.get("id") or raw.get("linked_id") or entity_id),
+        }
+        dedupe_key = (item_type, entity_id)
+        existing = deduped.get(dedupe_key)
+        if existing is None or (
+            entry["score"] > existing["score"]
+            or (entry["score"] == existing["score"] and entry["scope"] == "today")
+        ):
+            deduped[dedupe_key] = entry
+
+    def _sort_key(entry: dict[str, Any]) -> tuple[Any, ...]:
+        return (
+            -entry["score"],
+            -entry["components"]["urgency"],
+            entry["_due_time"],
+            entry["_created_at"],
+            entry["_id"],
+        )
+
+    today_candidates = sorted(
+        [e for e in deduped.values() if e["scope"] == "today"], key=_sort_key
+    )[: weights.today_limit]
+    today_keys = {(e["type"], e["entity_id"]) for e in today_candidates}
+
+    preview_candidates = sorted(
+        [
+            e
+            for e in deduped.values()
+            if e["scope"] == "preview" and (e["type"], e["entity_id"]) not in today_keys
+        ],
+        key=_sort_key,
+    )[: weights.preview_limit]
+
+    def _finalize(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        result: list[dict[str, Any]] = []
+        for rank, item in enumerate(entries, start=1):
+            result.append(
+                {
+                    "scope": item["scope"],
+                    "rank": rank,
+                    "type": item["type"],
+                    "title": item["title"],
+                    "score": item["score"],
+                    "components": item["components"],
+                    "reasons": item["reasons"],
+                    "linked_id": item["linked_id"],
+                }
+            )
+        return result
+
+    return {
+        "today": _finalize(today_candidates),
+        "preview": _finalize(preview_candidates),
+    }

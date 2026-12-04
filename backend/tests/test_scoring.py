@@ -2,6 +2,8 @@
 
 from app.ai.scoring import (
     compute_attendance_metrics,
+    detect_resource_clashes,
+    rank_daily_digest,
     rank_substitution_candidates,
     score_attendance_risk,
     suggest_attendance_interventions,
@@ -157,3 +159,136 @@ def test_substitution_no_candidate() -> None:
     assert result["recommended_staff_ref"] is None
     assert result["no_candidate_reason"] == "no_eligible_candidate"
     assert result["candidates"] == []
+
+
+def test_detect_resource_clashes_ignores_back_to_back_and_ranks_resolutions() -> None:
+    slots = [
+        {
+            "id": "slot_1",
+            "day": "Monday",
+            "start_time": "09:00",
+            "end_time": "09:45",
+            "room_id": "rm_1",
+            "room_ref": "RM-08A",
+            "room_name": "Room 8A",
+            "staff_id": "stf_1",
+            "staff_ref": "STF-001",
+            "staff_name": "Teacher 001",
+            "class_ref": "CLS-08A",
+            "class_name": "Grade 8A",
+            "subject": "Mathematics",
+        },
+        {
+            "id": "slot_2",
+            "day": "Monday",
+            "start_time": "09:00",
+            "end_time": "09:45",
+            "room_id": "rm_1",
+            "room_ref": "RM-08A",
+            "room_name": "Room 8A",
+            "staff_id": "stf_2",
+            "staff_ref": "STF-002",
+            "staff_name": "Teacher 002",
+            "class_ref": "CLS-08B",
+            "class_name": "Grade 8B",
+            "subject": "Science",
+        },
+        {
+            "id": "slot_3_back_to_back",
+            "day": "Monday",
+            "start_time": "09:45",
+            "end_time": "10:30",
+            "room_id": "rm_1",
+            "room_ref": "RM-08A",
+            "room_name": "Room 8A",
+            "staff_id": "stf_1",
+            "staff_ref": "STF-001",
+            "staff_name": "Teacher 001",
+            "class_ref": "CLS-08A",
+            "class_name": "Grade 8A",
+            "subject": "Mathematics",
+        },
+    ]
+    rooms = [
+        {"id": "rm_1", "external_id": "RM-08A", "name": "Room 8A", "capacity": 36},
+        {"id": "rm_2", "external_id": "RM-LIB", "name": "Library", "capacity": 40},
+    ]
+    clashes = detect_resource_clashes(
+        slots,
+        rooms=rooms,
+        today_weekday="Monday",
+        reference_time="08:00",
+    )
+    assert len(clashes) == 1
+    clash = clashes[0]
+    assert clash["kind"] == "room"
+    assert clash["severity"] == "critical"
+    assert clash["recommended_option"]["action"] == "move_to_free_room"
+    assert clash["recommended_option"]["suggested_room_ref"] == "RM-LIB"
+
+
+def test_rank_daily_digest_dedupes_filters_pending_and_caps_groups() -> None:
+    items = [
+        {
+            "id": "decided_1",
+            "type": "attendance_warning",
+            "entity_id": "stu_decided",
+            "status": "approved",
+            "scope": "today",
+            "urgency": 1.0,
+        },
+        {
+            "id": "today_low",
+            "type": "attendance_warning",
+            "entity_id": "stu_1",
+            "status": "pending",
+            "scope": "today",
+            "urgency": 0.4,
+            "impact": 0.2,
+            "time_sensitivity": 0.4,
+            "confidence": 1.0,
+            "effort": 0.7,
+            "reasons": ["Watch attendance"],
+        },
+        {
+            "id": "today_high",
+            "type": "resource_clash",
+            "entity_id": "clash_1",
+            "status": "pending",
+            "scope": "today",
+            "urgency": 1.0,
+            "impact": 0.8,
+            "time_sensitivity": 1.0,
+            "confidence": 1.0,
+            "effort": 0.7,
+            "reasons": ["Affects 2 classes", "Starts within 2 hours"],
+        },
+        {
+            "id": "dup_in_preview",
+            "type": "resource_clash",
+            "entity_id": "clash_1",
+            "status": "pending",
+            "scope": "preview",
+            "urgency": 0.5,
+        },
+        {
+            "id": "preview_only",
+            "type": "substitution",
+            "entity_id": "slot_9",
+            "status": "pending",
+            "scope": "preview",
+            "urgency": 0.85,
+            "impact": 0.4,
+            "time_sensitivity": 0.7,
+            "confidence": 0.9,
+            "effort": 0.7,
+            "reasons": ["Uncovered lesson", "Needed tomorrow"],
+        },
+    ]
+    digest = rank_daily_digest(items)
+    assert [item["type"] for item in digest["today"]] == ["resource_clash", "attendance_warning"]
+    assert digest["today"][0]["rank"] == 1
+    assert digest["today"][1]["rank"] == 2
+    assert len(digest["preview"]) == 1
+    assert digest["preview"][0]["type"] == "substitution"
+    assert digest["preview"][0]["rank"] == 1

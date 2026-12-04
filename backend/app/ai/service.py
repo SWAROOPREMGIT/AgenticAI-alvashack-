@@ -12,6 +12,8 @@ from app.ai.communication import draft_parent_message, triage_parent_query
 from app.ai.explanations import build_explanation
 from app.ai.scoring import (
     compute_attendance_metrics,
+    detect_resource_clashes,
+    rank_daily_digest,
     rank_substitution_candidates,
     score_attendance_risk,
     suggest_attendance_interventions,
@@ -176,3 +178,59 @@ def build_parent_teacher_communication(
             "human_approval_required": True,
         },
     }
+
+
+def build_resource_clash_suggestion(clash: dict[str, Any]) -> dict[str, Any]:
+    """Build a resource_clash suggestion payload from a detected clash."""
+    recommended = clash.get("recommended_option") or {}
+    evidence = {
+        "clash_id": clash.get("id"),
+        "kind": clash.get("kind"),
+        "severity": clash.get("severity"),
+        "room": clash.get("entity_name"),
+        "resource": clash.get("entity_name"),
+        "entity_ref": clash.get("entity_ref"),
+        "day": clash.get("day"),
+        "start": clash.get("start_time"),
+        "end": clash.get("end_time"),
+        "class_refs": clash.get("class_refs", []),
+        "slot_ids": clash.get("slot_ids", []),
+        "recommended_option": recommended,
+        "resolution_options": clash.get("resolution_options", []),
+    }
+    explanation = build_explanation("resource_clash", evidence)
+    return {
+        "type": "resource_clash",
+        "status": "pending",
+        "title": clash.get("title") or "Resource booking clash detected",
+        "summary": (
+            f"{clash.get('severity', 'medium').capitalize()} {clash.get('kind', 'room')} clash "
+            f"on {clash.get('day')} {clash.get('start_time')}-{clash.get('end_time')}; "
+            f"recommended: {recommended.get('title', 'manual coordinator review')}."
+        ),
+        "explanation": explanation,
+        "evidence": evidence,
+        "priority": clash.get("severity", "medium"),
+        "confidence": 1.0 if recommended else 0.7,
+        "assigned_role": "coordinator",
+        "payload": {
+            "clash_id": clash.get("id"),
+            "kind": clash.get("kind"),
+            "day": clash.get("day"),
+            "start_time": clash.get("start_time"),
+            "end_time": clash.get("end_time"),
+            "slot_ids": clash.get("slot_ids", []),
+            "recommended_option": recommended,
+            "resolution_options": clash.get("resolution_options", []),
+        },
+    }
+
+
+__all__ = [
+    "build_attendance_warning_suggestion",
+    "build_parent_teacher_communication",
+    "build_resource_clash_suggestion",
+    "build_substitution_suggestion",
+    "detect_resource_clashes",
+    "rank_daily_digest",
+]
