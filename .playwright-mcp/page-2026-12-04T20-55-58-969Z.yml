@@ -1,0 +1,202 @@
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e2]:
+    - link "Skip to main content" [ref=f21e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f21e4]:
+      - generic [ref=f21e5]:
+        - generic [ref=f21e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f21e7]
+          - link "SO School Ops Copilot" [ref=f21e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f21e10]: SO
+            - generic [ref=f21e11]: School Ops Copilot
+        - generic [ref=f21e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f21e15]
+          - button "Open profile menu" [ref=f21e21]
+    - main [ref=f21e26]:
+      - generic [ref=f21e27]:
+        - region "Get Started with Smart School Management & Intervention" [ref=f21e28]:
+          - generic [ref=f21e29]:
+            - generic [ref=f21e30]:
+              - generic [ref=f21e31]:
+                - generic [ref=f21e32]: School Ops Copilot
+                - generic [ref=f21e33]: Human Approval Required
+                - generic [ref=f21e34]: PII Redacted Before AI
+              - heading "Get Started with Smart School Management & Intervention" [level=1] [ref=f21e35]
+              - paragraph [ref=f21e36]: One unified workspace for Parents, Students, Teachers, and School Operations Staff. Every attendance warning, timetable substitution, room clash fix, and parent draft includes a clear “Why was this suggested?” explanation and waits for human approval.
+              - generic [ref=f21e37]:
+                - link "Get Started · Sign In" [ref=f21e38] [cursor=pointer]:
+                  - /url: /login
+                - link "Open Approval Inbox (5 pending)" [ref=f21e39] [cursor=pointer]:
+                  - /url: /inbox
+                - link "Profile" [ref=f21e40] [cursor=pointer]:
+                  - /url: /profile
+            - generic [ref=f21e41]:
+              - paragraph [ref=f21e42]: Live Operations Snapshot
+              - generic [ref=f21e43]:
+                - generic [ref=f21e44]:
+                  - paragraph [ref=f21e45]: Pending Approvals
+                  - paragraph [ref=f21e46]: "5"
+                - generic [ref=f21e47]:
+                  - paragraph [ref=f21e48]: Est. Admin Time Saved
+                  - paragraph [ref=f21e49]: 6m
+                - generic [ref=f21e50]:
+                  - paragraph [ref=f21e51]: Active Notices
+                  - paragraph [ref=f21e52]: "3"
+                - generic [ref=f21e53]:
+                  - paragraph [ref=f21e54]: Calendar & Tasks
+                  - paragraph [ref=f21e55]: "9"
+              - generic [ref=f21e56]:
+                - generic [ref=f21e57]:
+                  - generic [ref=f21e58]: Top Daily Digest Item (#1)
+                  - generic [ref=f21e59]: Score 92
+                - paragraph [ref=f21e60]: Room 12 (Science Lab) double-booked at 10:00
+                - paragraph [ref=f21e61]: Starts within 2 hours in Science Lab
+        - region "Role Portals & Verification" [ref=f21e62]:
+          - generic [ref=f21e63]:
+            - generic [ref=f21e64]:
+              - heading "Role Portals & Verification" [level=2] [ref=f21e65]
+              - paragraph [ref=f21e66]: Dedicated Gmail login with Two-Step Verification for Teachers and Parents, plus Student and Operations staff views.
+            - link "Sign in with Gmail & Password →" [ref=f21e67] [cursor=pointer]:
+              - /url: /login
+          - generic [ref=f21e68]:
+            - generic [ref=f21e69]:
+              - generic [ref=f21e70]:
+                - generic [ref=f21e71]:
+                  - generic [ref=f21e72]: Parent
+                  - generic [ref=f21e73]: 2-Step Verification
+                - heading "Parent Portal & AI Teacher Chat" [level=3] [ref=f21e74]
+                - paragraph [ref=f21e75]: Sign in with Gmail + 2FA to communicate with teachers using PII-redacted trilingual AI assistance (EN/KN/HI) and track child progress.
+              - link "Open Parent Portal" [ref=f21e76] [cursor=pointer]:
+                - /url: /parent
+            - generic [ref=f21e77]:
+              - generic [ref=f21e78]:
+                - generic [ref=f21e79]:
+                  - generic [ref=f21e80]: Student
+                  - generic [ref=f21e81]: Gmail Login
+                - heading "Student Profile & Exam Scores" [level=3] [ref=f21e82]
+                - paragraph [ref=f21e83]: Inspect student profile, timetable, assignments, and itemized scores across Internal, External Paper, and Lab Exam marks.
+              - link "Open Student Portal" [ref=f21e84] [cursor=pointer]:
+                - /url: /student
+            - generic [ref=f21e85]:
+              - generic [ref=f21e86]:
+                - generic [ref=f21e87]:
+                  - generic [ref=f21e88]: Teacher
+                  - generic [ref=f21e89]: 2-Step Verification
+                - heading "Teacher Workbench" [level=3] [ref=f21e90]
+                - paragraph [ref=f21e91]: Data entry, ranked teacher substitution, internal/external/lab scores, notices, remarks, assignments, and attendance marking.
+              - link "Open Teacher Workbench" [ref=f21e92] [cursor=pointer]:
+                - /url: /teacher
+            - generic [ref=f21e93]:
+              - generic [ref=f21e94]:
+                - generic [ref=f21e95]:
+                  - generic [ref=f21e96]: Human Oversight
+                  - generic [ref=f21e97]: Audit Trail
+                - heading "Approval Inbox & Operations" [level=3] [ref=f21e98]
+                - paragraph [ref=f21e99]: Review every AI proposal with evidence “Why” panel, daily digest, room clashes, attendance warnings, and audit log.
+              - link "Review Proposals" [ref=f21e100] [cursor=pointer]:
+                - /url: /inbox
+        - region "School Sections (Quick Access)" [ref=f21e101]:
+          - generic [ref=f21e103]:
+            - heading "School Sections (Quick Access)" [level=2] [ref=f21e104]
+            - paragraph [ref=f21e105]: Also accessible anytime from the three-bar (☰) and three-dots (⋮) menus in the header.
+          - generic [ref=f21e106]:
+            - link "Announcements Open → Notice Board Pinned exam schedules, PTM notices, and operational updates." [ref=f21e107] [cursor=pointer]:
+              - /url: /notices
+              - generic [ref=f21e108]:
+                - generic [ref=f21e109]: Announcements
+                - generic [ref=f21e110]: Open →
+              - heading "Notice Board" [level=3] [ref=f21e111]
+              - paragraph [ref=f21e112]: Pinned exam schedules, PTM notices, and operational updates.
+            - link "Schedule Open → Class Timetable Period-wise lessons, room assignments, and cover indicators." [ref=f21e113] [cursor=pointer]:
+              - /url: /timetable
+              - generic [ref=f21e114]:
+                - generic [ref=f21e115]: Schedule
+                - generic [ref=f21e116]: Open →
+              - heading "Class Timetable" [level=3] [ref=f21e117]
+              - paragraph [ref=f21e118]: Period-wise lessons, room assignments, and cover indicators.
+            - link "Feedback Open → Remark Constructive teacher and counselor remarks per student." [ref=f21e119] [cursor=pointer]:
+              - /url: /remarks
+              - generic [ref=f21e120]:
+                - generic [ref=f21e121]: Feedback
+                - generic [ref=f21e122]: Open →
+              - heading "Remark" [level=3] [ref=f21e123]
+              - paragraph [ref=f21e124]: Constructive teacher and counselor remarks per student.
+            - link "Timeline Open → New Calendar Upcoming exams, lab practicals, PTMs, and school holidays." [ref=f21e125] [cursor=pointer]:
+              - /url: /calendar
+              - generic [ref=f21e126]:
+                - generic [ref=f21e127]: Timeline
+                - generic [ref=f21e128]: Open →
+              - heading "New Calendar" [level=3] [ref=f21e129]
+              - paragraph [ref=f21e130]: Upcoming exams, lab practicals, PTMs, and school holidays.
+            - link "Assessments Open → Score Internal assessment, external paper, and lab exam breakdowns." [ref=f21e131] [cursor=pointer]:
+              - /url: /scores
+              - generic [ref=f21e132]:
+                - generic [ref=f21e133]: Assessments
+                - generic [ref=f21e134]: Open →
+              - heading "Score" [level=3] [ref=f21e135]
+              - paragraph [ref=f21e136]: Internal assessment, external paper, and lab exam breakdowns.
+            - link "Wellbeing Open → Attendance Daily register plus deterministic attendance early warnings." [ref=f21e137] [cursor=pointer]:
+              - /url: /attendance
+              - generic [ref=f21e138]:
+                - generic [ref=f21e139]: Wellbeing
+                - generic [ref=f21e140]: Open →
+              - heading "Attendance" [level=3] [ref=f21e141]
+              - paragraph [ref=f21e142]: Daily register plus deterministic attendance early warnings.
+            - link "Coursework Open → Assignment Active homework, lab submissions, and due-date tracking." [ref=f21e143] [cursor=pointer]:
+              - /url: /assignments
+              - generic [ref=f21e144]:
+                - generic [ref=f21e145]: Coursework
+                - generic [ref=f21e146]: Open →
+              - heading "Assignment" [level=3] [ref=f21e147]
+              - paragraph [ref=f21e148]: Active homework, lab submissions, and due-date tracking.
+        - generic [ref=f21e149]:
+          - generic [ref=f21e150]:
+            - generic [ref=f21e151]:
+              - heading "Notice Board Preview" [level=2] [ref=f21e152]
+              - link "View all notices →" [ref=f21e153] [cursor=pointer]:
+                - /url: /notices
+            - list [ref=f21e154]:
+              - listitem [ref=f21e155]:
+                - generic [ref=f21e156]:
+                  - generic [ref=f21e157]: Term 2 Unit Assessment & Lab Practical Schedule
+                  - generic [ref=f21e158]: Exam
+                - paragraph [ref=f21e159]: Internal assessments run 14–18 December, followed by Science & Computer Lab practicals on 21–22 December. External paper timetables are published in the Calendar.
+              - listitem [ref=f21e160]:
+                - generic [ref=f21e161]:
+                  - generic [ref=f21e162]: Room 12 Maintenance & Annex B Reallocation Notice
+                  - generic [ref=f21e163]: Operations
+                - paragraph [ref=f21e164]: "Pending coordinator approval: Grade 9B Physics Practical at 10:15 moves to Lab Annex B to resolve the Room 12 overlap."
+              - listitem [ref=f21e165]:
+                - generic [ref=f21e166]:
+                  - generic [ref=f21e167]: Parent-Teacher Support Meeting (PTM) Window
+                  - generic [ref=f21e168]: Events
+                - paragraph [ref=f21e169]: Parents may request 15-minute slots for Saturday 12 December via the Parent AI Communication desk. All slots are confirmed by class teachers.
+          - generic [ref=f21e170]:
+            - generic [ref=f21e171]:
+              - heading "New Calendar Highlights" [level=2] [ref=f21e172]
+              - link "Open full calendar →" [ref=f21e173] [cursor=pointer]:
+                - /url: /calendar
+            - list [ref=f21e174]:
+              - listitem [ref=f21e175]:
+                - generic [ref=f21e176]:
+                  - paragraph [ref=f21e177]: Science Fair Prototype Checkpoint
+                  - paragraph [ref=f21e178]: Auditorium Hall · Grade 8 and Grade 9 teams submit working models and lab notebooks.
+                - generic [ref=f21e179]: 2026-12-07
+              - listitem [ref=f21e180]:
+                - generic [ref=f21e181]:
+                  - paragraph [ref=f21e182]: "Mathematics Assignment #4 Due"
+                  - paragraph [ref=f21e183]: Room 204 / Portal · Linear equations & graphing worksheet submission.
+                - generic [ref=f21e184]: 2026-12-09
+              - listitem [ref=f21e185]:
+                - generic [ref=f21e186]:
+                  - paragraph [ref=f21e187]: Parent-Teacher Support Meeting (PTM)
+                  - paragraph [ref=f21e188]: Homeroom Blocks · Pre-booked 15-minute review slots with teachers and counselor.
+                - generic [ref=f21e189]: 2026-12-12
+    - contentinfo [ref=f21e190]:
+      - generic [ref=f21e191]:
+        - paragraph [ref=f21e192]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f21e193]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f21e196]:
+    - generic [ref=f21e197]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f21e200]

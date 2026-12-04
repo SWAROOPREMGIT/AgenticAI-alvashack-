@@ -1,0 +1,90 @@
+- generic [active] [ref=f98e1]:
+  - generic [ref=f98e2]:
+    - link "Skip to main content" [ref=f98e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f98e4]:
+      - generic [ref=f98e5]:
+        - generic [ref=f98e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f98e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f98e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f98e10]: SO
+            - generic [ref=f98e11]:
+              - generic [ref=f98e12]: School Ops Copilot
+              - generic [ref=f98e13]: Human-in-the-Loop School Assistant
+        - navigation "Primary navigation" [ref=f98e14]:
+          - link "Get Started" [ref=f98e15] [cursor=pointer]:
+            - /url: /
+          - link "Sign In" [ref=f98e16] [cursor=pointer]:
+            - /url: /login
+        - generic [ref=f98e17]:
+          - generic [ref=f98e18]: Synthetic Demo
+          - button "More school modules and operations (three-dots menu)" [ref=f98e21]
+          - button "Open profile menu" [ref=f98e27]:
+            - generic [ref=f98e32]: Profile
+    - main [ref=f98e33]:
+      - generic [ref=f98e34]:
+        - generic [ref=f98e36]:
+          - generic [ref=f98e37]: Internal · External Paper · Lab Exam
+          - heading "Score Breakdown" [level=1] [ref=f98e38]
+          - paragraph [ref=f98e39]: Subject-wise academic marks for Aarav Sharma (Grade 8A) separated into Internal, External Paper, and Lab Exam evaluations.
+        - generic [ref=f98e40]:
+          - generic [ref=f98e41]:
+            - paragraph [ref=f98e42]: Internal Assessment Total
+            - paragraph [ref=f98e43]: 87 / 100
+          - generic [ref=f98e44]:
+            - paragraph [ref=f98e45]: External Paper Total
+            - paragraph [ref=f98e46]: 192 / 240
+          - generic [ref=f98e47]:
+            - paragraph [ref=f98e48]: Lab Exam Total
+            - paragraph [ref=f98e49]: 54 / 60
+        - table [ref=f98e51]:
+          - rowgroup [ref=f98e52]:
+            - row [ref=f98e53]:
+              - columnheader "Subject" [ref=f98e54]
+              - columnheader "Term" [ref=f98e55]
+              - columnheader "Internal" [ref=f98e56]
+              - columnheader "External Paper" [ref=f98e57]
+              - columnheader "Lab Exam" [ref=f98e58]
+              - columnheader "Combined Total" [ref=f98e59]
+              - columnheader "Teacher Note" [ref=f98e60]
+          - rowgroup [ref=f98e61]:
+            - row [ref=f98e62]:
+              - cell "Mathematics" [ref=f98e63]
+              - cell "Term 1 (2026)" [ref=f98e64]
+              - cell "22 / 25" [ref=f98e65]
+              - cell "48 / 60" [ref=f98e66]
+              - cell "14 / 15" [ref=f98e67]
+              - cell "84 / 100" [ref=f98e68]
+              - cell "Strong geometry lab score; focus on algebraic word problems." [ref=f98e70]
+            - row [ref=f98e71]:
+              - cell "Science (Physics & Chemistry)" [ref=f98e72]
+              - cell "Term 1 (2026)" [ref=f98e73]
+              - cell "20 / 25" [ref=f98e74]
+              - cell "45 / 60" [ref=f98e75]
+              - cell "13 / 15" [ref=f98e76]
+              - cell "78 / 100" [ref=f98e77]
+              - cell "Clear titration lab observation record." [ref=f98e79]
+            - row [ref=f98e80]:
+              - cell "Computer Science" [ref=f98e81]
+              - cell "Term 1 (2026)" [ref=f98e82]
+              - cell "24 / 25" [ref=f98e83]
+              - cell "52 / 60" [ref=f98e84]
+              - cell "15 / 15" [ref=f98e85]
+              - cell "91 / 100" [ref=f98e86]
+              - cell "Excellent Python logic and clean lab practical execution." [ref=f98e88]
+            - row [ref=f98e89]:
+              - cell "English" [ref=f98e90]
+              - cell "Term 1 (2026)" [ref=f98e91]
+              - cell "21 / 25" [ref=f98e92]
+              - cell "47 / 60" [ref=f98e93]
+              - cell "12 / 15" [ref=f98e94]
+              - cell "80 / 100" [ref=f98e95]
+              - cell "Good comprehension; oral lab speaking is confident." [ref=f98e97]
+    - contentinfo [ref=f98e98]:
+      - generic [ref=f98e99]:
+        - paragraph [ref=f98e100]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f98e101]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f98e104]:
+    - generic [ref=f98e105]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f98e108]

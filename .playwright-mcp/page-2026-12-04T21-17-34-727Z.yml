@@ -1,0 +1,159 @@
+- generic [ref=f152e1]:
+  - generic [ref=f152e2]:
+    - link "Skip to main content" [ref=f152e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f152e4]:
+      - generic [ref=f152e5]:
+        - generic [ref=f152e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f152e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f152e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f152e10]: SO
+            - generic [ref=f152e11]:
+              - generic [ref=f152e12]: School Ops Copilot
+              - generic [ref=f152e13]: Human-in-the-Loop School Assistant
+        - navigation "Primary navigation" [ref=f152e14]:
+          - link "Approval Inbox3" [active] [ref=f152e210] [cursor=pointer]:
+            - /url: /inbox
+          - link "Daily Digest" [ref=f152e54] [cursor=pointer]:
+            - /url: /digest
+          - link "Clashes" [ref=f152e55] [cursor=pointer]:
+            - /url: /clashes
+          - link "Attendance" [ref=f152e56] [cursor=pointer]:
+            - /url: /attendance
+          - link "Parent Comms" [ref=f152e57] [cursor=pointer]:
+            - /url: /parents
+          - link "Audit Log" [ref=f152e58] [cursor=pointer]:
+            - /url: /audit
+        - generic [ref=f152e17]:
+          - generic [ref=f152e18]:
+            - generic [ref=f152e19]: API Live
+            - button "Sync" [ref=f152e59]
+          - button "More school modules and operations (three-dots menu)" [ref=f152e21]
+          - button "Open profile menu" [ref=f152e27]:
+            - generic [ref=f152e32]: Demo Counselor
+    - main [ref=f152e33]:
+      - generic [ref=f152e212]:
+        - generic [ref=f152e213]:
+          - generic [ref=f152e214]:
+            - generic [ref=f152e215]: Human Oversight Queue
+            - heading "Approval Inbox" [level=1] [ref=f152e216]
+            - paragraph [ref=f152e217]:
+              - text: Every AI-detected issue waits here in
+              - code [ref=f152e218]: pending
+              - text: until a staff member inspects the evidence and approves, edits, or rejects it.
+          - generic [ref=f152e219]: 4 matching items
+        - generic [ref=f152e221]:
+          - generic [ref=f152e222]:
+            - generic [ref=f152e223]: Search proposals
+            - searchbox "Search proposals" [ref=f152e224]
+          - generic [ref=f152e225]:
+            - generic [ref=f152e226]: Status
+            - combobox "Status" [ref=f152e227]:
+              - option "All statuses" [selected]
+              - option "Pending"
+              - option "Approved"
+              - option "Edited"
+              - option "Rejected"
+              - option "Executed"
+          - generic [ref=f152e228]:
+            - generic [ref=f152e229]: Proposal type
+            - combobox "Proposal type" [ref=f152e230]:
+              - option "All types" [selected]
+              - option "Attendance warning"
+              - option "Substitution"
+              - option "Resource clash"
+              - option "Parent message"
+              - option "Parent query triage"
+          - generic [ref=f152e231]:
+            - generic [ref=f152e232]: Priority
+            - combobox "Priority" [ref=f152e233]:
+              - option "All priorities" [selected]
+              - option "Critical"
+              - option "High"
+              - option "Medium"
+              - option "Low"
+        - generic [ref=f152e234]:
+          - generic [ref=f152e235]:
+            - 'button "critical pending resource clash Resolve clash: Room 12 (Science Lab) (10:00–11:00) Move Grade 9B Physics Practical to Lab Annex B Assigned: coordinator 04 Dec, 09:17 pm UTC" [pressed] [ref=f152e236]':
+              - generic [ref=f152e237]:
+                - generic [ref=f152e238]:
+                  - generic [ref=f152e239]: critical
+                  - generic [ref=f152e240]: pending
+                - generic [ref=f152e241]: resource clash
+              - 'heading "Resolve clash: Room 12 (Science Lab) (10:00–11:00)" [level=2] [ref=f152e242]'
+              - paragraph [ref=f152e243]: Move Grade 9B Physics Practical to Lab Annex B
+              - generic [ref=f152e244]:
+                - generic [ref=f152e245]: "Assigned: coordinator"
+                - generic [ref=f152e246]: 04 Dec, 09:17 pm UTC
+            - 'button "medium executed attendance warning Attendance risk: Grade 8A - Student 08A-02 3 absences in the last 15 school days. Assigned: counselor 04 Dec, 08:34 pm UTC" [ref=f152e247]':
+              - generic [ref=f152e248]:
+                - generic [ref=f152e249]:
+                  - generic [ref=f152e250]: medium
+                  - generic [ref=f152e251]: executed
+                - generic [ref=f152e252]: attendance warning
+              - 'heading "Attendance risk: Grade 8A - Student 08A-02" [level=2] [ref=f152e253]'
+              - paragraph [ref=f152e254]: 3 absences in the last 15 school days.
+              - generic [ref=f152e255]:
+                - generic [ref=f152e256]: "Assigned: counselor"
+                - generic [ref=f152e257]: 04 Dec, 08:34 pm UTC
+            - 'button "medium pending parent message Parent message draft: Student 08A-01 Attendance follow-up message in English, Kannada, and Hindi. Assigned: counselor 04 Dec, 08:34 pm UTC" [ref=f152e258]':
+              - generic [ref=f152e259]:
+                - generic [ref=f152e260]:
+                  - generic [ref=f152e261]: medium
+                  - generic [ref=f152e262]: pending
+                - generic [ref=f152e263]: parent message
+              - 'heading "Parent message draft: Student 08A-01" [level=2] [ref=f152e264]'
+              - paragraph [ref=f152e265]: Attendance follow-up message in English, Kannada, and Hindi.
+              - generic [ref=f152e266]:
+                - generic [ref=f152e267]: "Assigned: counselor"
+                - generic [ref=f152e268]: 04 Dec, 08:34 pm UTC
+            - 'button "medium pending attendance warning Attendance risk: Grade 8A - Student 08A-01 5 absences in the last 15 school days. Assigned: counselor 04 Dec, 08:34 pm UTC" [ref=f152e269]':
+              - generic [ref=f152e270]:
+                - generic [ref=f152e271]:
+                  - generic [ref=f152e272]: medium
+                  - generic [ref=f152e273]: pending
+                - generic [ref=f152e274]: attendance warning
+              - 'heading "Attendance risk: Grade 8A - Student 08A-01" [level=2] [ref=f152e275]'
+              - paragraph [ref=f152e276]: 5 absences in the last 15 school days.
+              - generic [ref=f152e277]:
+                - generic [ref=f152e278]: "Assigned: counselor"
+                - generic [ref=f152e279]: 04 Dec, 08:34 pm UTC
+          - generic [ref=f152e281]:
+            - generic [ref=f152e282]:
+              - generic [ref=f152e283]:
+                - generic [ref=f152e284]:
+                  - generic [ref=f152e285]: PENDING
+                  - generic [ref=f152e286]: "Priority: critical"
+                  - generic [ref=f152e287]: Confidence 94%
+                  - generic [ref=f152e288]: PII Redacted (mock)
+                - 'heading "Resolve clash: Room 12 (Science Lab) (10:00–11:00)" [level=2] [ref=f152e289]'
+                - paragraph [ref=f152e290]: Move Grade 9B Physics Practical to Lab Annex B
+              - generic [ref=f152e291]: sug_clash_mx9hisjm_rmd3 · v1
+            - region "Why was this suggested" [ref=f152e292]:
+              - heading "Why was this suggested?" [level=3] [ref=f152e293]
+              - paragraph [ref=f152e294]: Room 12 (Science Lab) has overlapping slots on 2026-12-04. Zero lost minutes; Grade 9B moves one floor down; staff unchanged.
+            - region "Structured evidence" [ref=f152e295]:
+              - heading "Evidence & Signals" [level=3] [ref=f152e296]
+              - generic [ref=f152e297]: "{ \"clash_id\": \"clash_01\", \"affected_students\": 62, \"option_selected\": \"move_room_annex_b\" }"
+            - region "Proposed action payload" [ref=f152e298]:
+              - heading "Proposed Action" [level=3] [ref=f152e299]
+              - generic [ref=f152e300]: Lab Annex B is free 10:15–11:00 and seats 36 students.
+            - paragraph [ref=f152e302]: "Read-only review. Your role (counselor) can review this resource clash suggestion, but decisions are limited to: admin or coordinator."
+            - generic [ref=f152e303]:
+              - generic [ref=f152e304]:
+                - heading "Item Audit Context (1)" [level=3] [ref=f152e305]
+                - link "Full audit log →" [ref=f152e306] [cursor=pointer]:
+                  - /url: /audit
+              - list [ref=f152e307]:
+                - listitem [ref=f152e308]:
+                  - generic [ref=f152e309]: Demo Counselor (counselor) → created
+                  - generic [ref=f152e310]: 04 Dec, 09:17 pm UTC
+    - contentinfo [ref=f152e39]:
+      - generic [ref=f152e40]:
+        - paragraph [ref=f152e41]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f152e42]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f152e45]:
+    - generic [ref=f152e46]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f152e49]
+  - alert [ref=f152e145]: Approval Inbox

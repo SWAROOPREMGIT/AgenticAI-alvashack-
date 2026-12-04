@@ -1,0 +1,190 @@
+- generic [ref=f147e1]:
+  - generic [ref=f147e2]:
+    - link "Skip to main content" [ref=f147e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f147e4]:
+      - generic [ref=f147e5]:
+        - generic [ref=f147e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f147e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f147e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f147e10]: SO
+            - generic [ref=f147e11]:
+              - generic [ref=f147e12]: School Ops Copilot
+              - generic [ref=f147e13]: Human-in-the-Loop School Assistant
+        - navigation "Primary navigation" [ref=f147e14]:
+          - link "Teacher Workbench" [ref=f147e15] [cursor=pointer]:
+            - /url: /teacher
+          - link "Approval Inbox5" [ref=f147e16] [cursor=pointer]:
+            - /url: /inbox
+          - link "Daily Digest" [ref=f147e17] [cursor=pointer]:
+            - /url: /digest
+          - link "Attendance" [ref=f147e18] [cursor=pointer]:
+            - /url: /attendance
+          - link "Parent Comms" [ref=f147e19] [cursor=pointer]:
+            - /url: /parents
+        - generic [ref=f147e20]:
+          - generic [ref=f147e21]: Synthetic Demo
+          - button "More school modules and operations (three-dots menu)" [ref=f147e24]
+          - generic [ref=f147e29]:
+            - button "Open profile menu" [expanded] [active] [ref=f147e30]:
+              - generic [ref=f147e35]: Kavitha Menon
+            - menu "User profile and account menu" [ref=f147e170]:
+              - generic [ref=f147e171]:
+                - generic [ref=f147e172]:
+                  - paragraph [ref=f147e173]: Kavitha Menon (Teacher)
+                  - paragraph [ref=f147e174]: teacher.kavitha.demo@gmail.com
+                  - generic [ref=f147e175]:
+                    - generic [ref=f147e176]: TEACHER
+                    - generic [ref=f147e177]: 2FA Verified
+                - generic [ref=f147e178]:
+                  - link "View Profile" [ref=f147e179] [cursor=pointer]:
+                    - /url: /profile
+                  - link "Teacher Data & Substitution Desk" [ref=f147e180] [cursor=pointer]:
+                    - /url: /teacher
+                  - button "Reset Synthetic Demo Data" [ref=f147e181]
+                  - button "Sign Out / Switch Account" [ref=f147e182]
+    - main [ref=f147e36]:
+      - generic [ref=f147e37]:
+        - generic [ref=f147e38]:
+          - generic [ref=f147e39]:
+            - generic [ref=f147e40]: Human Oversight Queue
+            - heading "Approval Inbox" [level=1] [ref=f147e41]
+            - paragraph [ref=f147e42]:
+              - text: Every AI-detected issue waits here in
+              - code [ref=f147e43]: pending
+              - text: until a staff member inspects the evidence and approves, edits, or rejects it.
+          - generic [ref=f147e44]: 6 matching items
+        - generic [ref=f147e46]:
+          - generic [ref=f147e47]:
+            - generic [ref=f147e48]: Search proposals
+            - searchbox "Search proposals" [ref=f147e49]
+          - generic [ref=f147e50]:
+            - generic [ref=f147e51]: Status
+            - combobox "Status" [ref=f147e52]:
+              - option "All statuses" [selected]
+              - option "Pending"
+              - option "Approved"
+              - option "Edited"
+              - option "Rejected"
+              - option "Executed"
+          - generic [ref=f147e53]:
+            - generic [ref=f147e54]: Proposal type
+            - combobox "Proposal type" [ref=f147e55]:
+              - option "All types" [selected]
+              - option "Attendance warning"
+              - option "Substitution"
+              - option "Resource clash"
+              - option "Parent message"
+              - option "Parent query triage"
+          - generic [ref=f147e56]:
+            - generic [ref=f147e57]: Priority
+            - combobox "Priority" [ref=f147e58]:
+              - option "All priorities" [selected]
+              - option "Critical"
+              - option "High"
+              - option "Medium"
+              - option "Low"
+        - generic [ref=f147e59]:
+          - generic [ref=f147e60]:
+            - 'button "critical pending resource clash Room 12 (Science Lab) double-booked at 10:00 Grade 8A Chemistry Lab and Grade 9B Physics Practical overlap in Room 12 from 10:00 to 10:45. Assigned: coordinator 04 Dec, 07:50 am UTC" [pressed] [ref=f147e61]':
+              - generic [ref=f147e62]:
+                - generic [ref=f147e63]:
+                  - generic [ref=f147e64]: critical
+                  - generic [ref=f147e65]: pending
+                - generic [ref=f147e66]: resource clash
+              - heading "Room 12 (Science Lab) double-booked at 10:00" [level=2] [ref=f147e67]
+              - paragraph [ref=f147e68]: Grade 8A Chemistry Lab and Grade 9B Physics Practical overlap in Room 12 from 10:00 to 10:45.
+              - generic [ref=f147e69]:
+                - generic [ref=f147e70]: "Assigned: coordinator"
+                - generic [ref=f147e71]: 04 Dec, 07:50 am UTC
+            - 'button "high pending substitution Substitution needed: Grade 8A Mathematics (11:00–11:45) Assigned teacher is on approved leave. Top candidate Kavitha Menon (score 91) is free and teaches Mathematics. Assigned: coordinator 04 Dec, 08:05 am UTC" [ref=f147e72]':
+              - generic [ref=f147e73]:
+                - generic [ref=f147e74]:
+                  - generic [ref=f147e75]: high
+                  - generic [ref=f147e76]: pending
+                - generic [ref=f147e77]: substitution
+              - 'heading "Substitution needed: Grade 8A Mathematics (11:00–11:45)" [level=2] [ref=f147e78]'
+              - paragraph [ref=f147e79]: Assigned teacher is on approved leave. Top candidate Kavitha Menon (score 91) is free and teaches Mathematics.
+              - generic [ref=f147e80]:
+                - generic [ref=f147e81]: "Assigned: coordinator"
+                - generic [ref=f147e82]: 04 Dec, 08:05 am UTC
+            - 'button "high pending attendance warning Attendance warning: Grade 8A - Aarav Sharma (Elevated) Absent on 4 of 15 school days (26.7%) with 2 consecutive absences and +20% worsening trend. Assigned: counselor 04 Dec, 08:15 am UTC" [ref=f147e83]':
+              - generic [ref=f147e84]:
+                - generic [ref=f147e85]:
+                  - generic [ref=f147e86]: high
+                  - generic [ref=f147e87]: pending
+                - generic [ref=f147e88]: attendance warning
+              - 'heading "Attendance warning: Grade 8A - Aarav Sharma (Elevated)" [level=2] [ref=f147e89]'
+              - paragraph [ref=f147e90]: Absent on 4 of 15 school days (26.7%) with 2 consecutive absences and +20% worsening trend.
+              - generic [ref=f147e91]:
+                - generic [ref=f147e92]: "Assigned: counselor"
+                - generic [ref=f147e93]: 04 Dec, 08:15 am UTC
+            - 'button "medium pending parent message Parent communication draft (Kannada): Attendance follow-up Supportive Kannada draft for Grade 8A guardian following elevated attendance warning. Assigned: counselor 04 Dec, 08:20 am UTC" [ref=f147e94]':
+              - generic [ref=f147e95]:
+                - generic [ref=f147e96]:
+                  - generic [ref=f147e97]: medium
+                  - generic [ref=f147e98]: pending
+                - generic [ref=f147e99]: parent message
+              - 'heading "Parent communication draft (Kannada): Attendance follow-up" [level=2] [ref=f147e100]'
+              - paragraph [ref=f147e101]: Supportive Kannada draft for Grade 8A guardian following elevated attendance warning.
+              - generic [ref=f147e102]:
+                - generic [ref=f147e103]: "Assigned: counselor"
+                - generic [ref=f147e104]: 04 Dec, 08:20 am UTC
+            - 'button "high pending parent query triage Parent query triage: Bus route #4 delay & pickup safety (P1) Classified as TRANSPORT (confidence 0.91); suggests routing to Coordinator with same-day SLA. Assigned: coordinator 04 Dec, 08:35 am UTC" [ref=f147e105]':
+              - generic [ref=f147e106]:
+                - generic [ref=f147e107]:
+                  - generic [ref=f147e108]: high
+                  - generic [ref=f147e109]: pending
+                - generic [ref=f147e110]: parent query triage
+              - 'heading "Parent query triage: Bus route #4 delay & pickup safety (P1)" [level=2] [ref=f147e111]'
+              - paragraph [ref=f147e112]: Classified as TRANSPORT (confidence 0.91); suggests routing to Coordinator with same-day SLA.
+              - generic [ref=f147e113]:
+                - generic [ref=f147e114]: "Assigned: coordinator"
+                - generic [ref=f147e115]: 04 Dec, 08:35 am UTC
+            - 'button "medium approved attendance warning Attendance warning: Grade 9B - Diya Nair (Watch) All 3 recent absences are excused medical leave; capped at watch level per policy. Assigned: counselor 03 Dec, 11:10 am UTC" [ref=f147e116]':
+              - generic [ref=f147e117]:
+                - generic [ref=f147e118]:
+                  - generic [ref=f147e119]: medium
+                  - generic [ref=f147e120]: approved
+                - generic [ref=f147e121]: attendance warning
+              - 'heading "Attendance warning: Grade 9B - Diya Nair (Watch)" [level=2] [ref=f147e122]'
+              - paragraph [ref=f147e123]: All 3 recent absences are excused medical leave; capped at watch level per policy.
+              - generic [ref=f147e124]:
+                - generic [ref=f147e125]: "Assigned: counselor"
+                - generic [ref=f147e126]: 03 Dec, 11:10 am UTC
+          - generic [ref=f147e128]:
+            - generic [ref=f147e129]:
+              - generic [ref=f147e130]:
+                - generic [ref=f147e131]:
+                  - generic [ref=f147e132]: PENDING
+                  - generic [ref=f147e133]: "Priority: critical"
+                  - generic [ref=f147e134]: Confidence 96%
+                  - generic [ref=f147e135]: PII Redacted (mock)
+                - heading "Room 12 (Science Lab) double-booked at 10:00" [level=2] [ref=f147e136]
+                - paragraph [ref=f147e137]: Grade 8A Chemistry Lab and Grade 9B Physics Practical overlap in Room 12 from 10:00 to 10:45.
+              - generic [ref=f147e138]: sug_clash_01 · v1
+            - region "Why was this suggested" [ref=f147e139]:
+              - heading "Why was this suggested?" [level=3] [ref=f147e140]
+              - paragraph [ref=f147e141]: Room 12 is assigned to both Grade 8A (10:00–10:45) and Grade 9B (10:15–11:00) today. Moving Grade 9B Physics Practical to free Lab Annex B keeps both lessons on schedule with zero lost teaching minutes.
+            - region "Structured evidence" [ref=f147e142]:
+              - heading "Evidence & Signals" [level=3] [ref=f147e143]
+              - generic [ref=f147e144]: "{ \"overlaps\": [ { \"slot_ref\": \"slot_8a_chem\", \"class_ref\": \"Grade 8A\", \"start\": \"10:00\", \"end\": \"10:45\" }, { \"slot_ref\": \"slot_9b_phys\", \"class_ref\": \"Grade 9B\", \"start\": \"10:15\", \"end\": \"11:00\" } ], \"severity_reason\": \"Starts within 2 hours and affects 62 students across two grades.\", \"free_room_check\": true, \"recommended_room\": \"Lab Annex B (capacity 36, equipment match)\" }"
+            - region "Proposed action payload" [ref=f147e145]:
+              - heading "Proposed Action" [level=3] [ref=f147e146]
+              - generic [ref=f147e147]: Move Grade 9B Physics Practical (10:15–11:00) from Room 12 to free Lab Annex B.
+            - paragraph [ref=f147e149]: Read-only review. Teachers can inspect their assigned suggestions, but only a coordinator, counselor, or admin can approve, edit, or reject them.
+            - generic [ref=f147e150]:
+              - generic [ref=f147e151]:
+                - heading "Item Audit Context (0)" [level=3] [ref=f147e152]
+                - link "Full audit log →" [ref=f147e153] [cursor=pointer]:
+                  - /url: /audit
+              - paragraph [ref=f147e154]: No decision audit events recorded for this item yet.
+    - contentinfo [ref=f147e155]:
+      - generic [ref=f147e156]:
+        - paragraph [ref=f147e157]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f147e158]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f147e161]:
+    - generic [ref=f147e162]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f147e165]
+  - alert [ref=f147e169]

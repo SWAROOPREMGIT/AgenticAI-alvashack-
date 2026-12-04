@@ -1,0 +1,132 @@
+- generic [active] [ref=f128e1]:
+  - generic [ref=f128e2]:
+    - link "Skip to main content" [ref=f128e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f128e4]:
+      - generic [ref=f128e5]:
+        - generic [ref=f128e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f128e7]
+          - link "SO School Ops Copilot" [ref=f128e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f128e10]: SO
+            - generic [ref=f128e11]: School Ops Copilot
+        - generic [ref=f128e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f128e15]
+          - button "Open profile menu" [ref=f128e21]
+    - main [ref=f128e26]:
+      - generic [ref=f128e27]:
+        - generic [ref=f128e28]:
+          - generic [ref=f128e29]:
+            - generic [ref=f128e30]:
+              - generic [ref=f128e31]: Parent Portal
+              - generic [ref=f128e32]: 2FA Enabled for Parent Login
+            - heading "Parent Hub & AI Communication with Teacher" [level=1] [ref=f128e33]
+            - paragraph [ref=f128e34]: Communicate with Kavitha Menon in English, Kannada, or Hindi. PII is tokenized before AI assistance, and the teacher approves every reply.
+          - link "Sign in as Parent (Gmail + 2FA)" [ref=f128e35] [cursor=pointer]:
+            - /url: /login
+        - generic [ref=f128e36]:
+          - generic [ref=f128e38]:
+            - generic [ref=f128e39]:
+              - generic [ref=f128e40]:
+                - heading "AI Communication with Teacher" [level=2] [ref=f128e41]
+                - paragraph [ref=f128e42]: "Homeroom Teacher: Kavitha Menon · Student: Aarav Sharma (Grade 8A)"
+              - generic [ref=f128e43]: PII Redacted · Human Review
+            - generic [ref=f128e44]:
+              - generic [ref=f128e45]:
+                - generic [ref=f128e46]:
+                  - generic [ref=f128e47]: Meera Sharma (Parent)
+                  - generic [ref=f128e48]:
+                    - generic [ref=f128e49]: EN
+                    - generic [ref=f128e50]: ATTENDANCE
+                    - generic [ref=f128e51]: approved by teacher
+                - paragraph [ref=f128e52]: Namaskara Kavitha ma'am, Aarav missed Thursday and today due to bus timing confusion. Can we get this week's Mathematics worksheet?
+                - paragraph [ref=f128e53]: "Redacted AI payload: Namaskara [PERSON_1] ma'am, [PERSON_2] missed Thursday and today due to bus timing confusion. Can we get this week's Mathematics worksheet?"
+                - paragraph [ref=f128e54]: 04 Dec, 01:42 pm
+              - generic [ref=f128e55]:
+                - generic [ref=f128e56]:
+                  - generic [ref=f128e57]: AI Draft (Approved by Kavitha Menon)
+                  - generic [ref=f128e58]:
+                    - generic [ref=f128e59]: EN
+                    - generic [ref=f128e60]: ATTENDANCE
+                    - generic [ref=f128e61]: sent mock
+                - paragraph [ref=f128e62]: "Dear Meera Sharma, thank you for letting us know. We have shared Mathematics Assignment #4 in the Assignments section and logged the bus delay note for the transport coordinator."
+                - paragraph [ref=f128e63]: "Redacted AI payload: Dear [PERSON_1], thank you for letting us know. We have shared Mathematics Assignment #4 in the Assignments section and logged the bus delay note for the transport coordinator."
+                - paragraph [ref=f128e64]: 04 Dec, 01:48 pm
+            - generic [ref=f128e65]:
+              - generic [ref=f128e66]:
+                - generic [ref=f128e67]:
+                  - generic [ref=f128e68]: Preferred Language
+                  - combobox "Preferred Language" [ref=f128e69]:
+                    - option "English (EN)" [selected]
+                    - option "Kannada (KN)"
+                    - option "Hindi (HI)"
+                - generic [ref=f128e70]:
+                  - generic [ref=f128e71]: Topic / Query Category
+                  - combobox "Topic / Query Category" [ref=f128e72]:
+                    - option "ACADEMIC" [selected]
+                    - option "ATTENDANCE"
+                    - option "TRANSPORT"
+                    - option "FEES"
+                    - option "HEALTH_SAFETY"
+                    - option "BEHAVIOUR"
+                    - option "EVENTS"
+                    - option "GENERAL"
+              - generic [ref=f128e73]:
+                - generic [ref=f128e74]: Write message to teacher (names, phone numbers, and IDs are automatically redacted before AI triage)
+                - textbox "Write message to teacher (names, phone numbers, and IDs are automatically redacted before AI triage)" [ref=f128e75]:
+                  - /placeholder: "Example: Please share Aarav's Mathematics internal test feedback or call +91 98765 43210."
+              - button "Send to Teacher with AI Triage" [ref=f128e76]
+          - generic [ref=f128e77]:
+            - generic [ref=f128e78]:
+              - heading "Child Overview · Aarav Sharma" [level=2] [ref=f128e79]
+              - generic [ref=f128e80]:
+                - generic [ref=f128e81]:
+                  - paragraph [ref=f128e82]: Class & Roll
+                  - paragraph [ref=f128e83]: Grade 8A · 8A-14
+                - generic [ref=f128e84]:
+                  - paragraph [ref=f128e85]: Attendance Rate
+                  - paragraph [ref=f128e86]: 84.5%
+              - generic [ref=f128e87]:
+                - link "Scores (4 subjects)" [ref=f128e88] [cursor=pointer]:
+                  - /url: /scores
+                - link "Attendance" [ref=f128e89] [cursor=pointer]:
+                  - /url: /attendance
+                - link "Class Timetable" [ref=f128e90] [cursor=pointer]:
+                  - /url: /timetable
+                - link "New Calendar" [ref=f128e91] [cursor=pointer]:
+                  - /url: /calendar
+            - generic [ref=f128e92]:
+              - generic [ref=f128e93]:
+                - heading "Recent Teacher Remarks" [level=2] [ref=f128e94]
+                - link "All remarks →" [ref=f128e95] [cursor=pointer]:
+                  - /url: /remarks
+              - list [ref=f128e96]:
+                - listitem [ref=f128e97]:
+                  - generic [ref=f128e98]:
+                    - generic [ref=f128e99]: Kavitha Menon
+                    - generic [ref=f128e100]: Academic
+                  - paragraph [ref=f128e101]: Showed strong problem-solving in linear equations lab; recommended extra practice sheets to catch up on missed Tuesday session.
+                - listitem [ref=f128e102]:
+                  - generic [ref=f128e103]:
+                    - generic [ref=f128e104]: Suresh Kulkarni
+                    - generic [ref=f128e105]: Support
+                  - paragraph [ref=f128e106]: Peer study group pairing suggested with afternoon Math Lab.
+            - generic [ref=f128e107]:
+              - generic [ref=f128e108]:
+                - heading "Latest Notices" [level=2] [ref=f128e109]
+                - link "Notice Board →" [ref=f128e110] [cursor=pointer]:
+                  - /url: /notices
+              - list [ref=f128e111]:
+                - listitem [ref=f128e112]:
+                  - paragraph [ref=f128e113]: Term 2 Unit Assessment & Lab Practical Schedule
+                  - paragraph [ref=f128e114]: Internal assessments run 14–18 December, followed by Science & Computer Lab practicals on 21–22 December. External paper timetables are published in the Calendar.
+                - listitem [ref=f128e115]:
+                  - paragraph [ref=f128e116]: Room 12 Maintenance & Annex B Reallocation Notice
+                  - paragraph [ref=f128e117]: "Pending coordinator approval: Grade 9B Physics Practical at 10:15 moves to Lab Annex B to resolve the Room 12 overlap."
+    - contentinfo [ref=f128e118]:
+      - generic [ref=f128e119]:
+        - paragraph [ref=f128e120]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f128e121]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f128e124]:
+    - generic [ref=f128e125]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f128e128]

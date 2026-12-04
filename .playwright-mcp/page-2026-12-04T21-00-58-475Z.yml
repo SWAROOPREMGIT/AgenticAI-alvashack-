@@ -1,0 +1,76 @@
+- generic [active] [ref=f89e1]:
+  - generic [ref=f89e2]:
+    - link "Skip to main content" [ref=f89e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f89e4]:
+      - generic [ref=f89e5]:
+        - generic [ref=f89e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f89e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f89e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f89e10]: SO
+            - generic [ref=f89e11]:
+              - generic [ref=f89e12]: School Ops Copilot
+              - generic [ref=f89e13]: Human-in-the-Loop School Assistant
+        - navigation "Primary navigation" [ref=f89e14]:
+          - link "Get Started" [ref=f89e15] [cursor=pointer]:
+            - /url: /
+          - link "Sign In" [ref=f89e16] [cursor=pointer]:
+            - /url: /login
+        - generic [ref=f89e17]:
+          - generic [ref=f89e18]: Synthetic Demo
+          - button "More school modules and operations (three-dots menu)" [ref=f89e21]
+          - button "Open profile menu" [ref=f89e27]:
+            - generic [ref=f89e32]: Profile
+    - main [ref=f89e33]:
+      - generic [ref=f89e34]:
+        - generic [ref=f89e35]:
+          - generic [ref=f89e36]:
+            - generic [ref=f89e37]:
+              - generic [ref=f89e38]: Teacher Workbench
+              - generic [ref=f89e39]: 2FA Protected Teacher Portal
+            - heading "Teacher Operations & Classroom Tools" [level=1] [ref=f89e40]
+            - paragraph [ref=f89e41]: Data entry, ranked teacher substitution, internal/external/lab scores, notices, student remarks, assignments, and attendance.
+          - generic [ref=f89e42]:
+            - link "Approval Inbox" [ref=f89e43] [cursor=pointer]:
+              - /url: /inbox
+            - link "Sign in as Teacher (Gmail + 2FA)" [ref=f89e44] [cursor=pointer]:
+              - /url: /login
+        - tablist "Teacher tools" [ref=f89e45]:
+          - tab "Data Entry" [selected] [ref=f89e46]
+          - tab "Teacher Substitution" [ref=f89e47]
+          - tab "Score" [ref=f89e48]
+          - tab "Notice" [ref=f89e49]
+          - tab "Remark" [ref=f89e50]
+          - tab "Assign" [ref=f89e51]
+          - tab "Attendance" [ref=f89e52]
+        - generic [ref=f89e53]:
+          - heading "Student Operational Data Entry" [level=2] [ref=f89e54]
+          - paragraph [ref=f89e55]: Add synthetic student daily records or batch attendance rows. Every addition writes an immutable audit event.
+          - generic [ref=f89e56]:
+            - generic [ref=f89e57]:
+              - generic [ref=f89e58]: Student Name (synthetic)
+              - textbox "Student Name (synthetic)" [ref=f89e59]:
+                - /placeholder: e.g., Kiran P.
+            - generic [ref=f89e60]:
+              - generic [ref=f89e61]: Class
+              - textbox "Class" [ref=f89e62]: Grade 8A
+            - generic [ref=f89e63]:
+              - generic [ref=f89e64]: Status
+              - combobox "Status" [ref=f89e65]:
+                - option "present" [selected]
+                - option "absent"
+                - option "late"
+                - option "excused"
+            - generic [ref=f89e66]:
+              - generic [ref=f89e67]: Operational Note
+              - textbox "Operational Note" [ref=f89e68]:
+                - /placeholder: Optional note
+            - button "Save Data Entry" [ref=f89e70]
+    - contentinfo [ref=f89e71]:
+      - generic [ref=f89e72]:
+        - paragraph [ref=f89e73]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f89e74]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f89e77]:
+    - generic [ref=f89e78]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f89e81]

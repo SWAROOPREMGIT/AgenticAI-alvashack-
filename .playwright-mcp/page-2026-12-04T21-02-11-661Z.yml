@@ -1,0 +1,106 @@
+- generic [active] [ref=f133e1]:
+  - generic [ref=f133e2]:
+    - link "Skip to main content" [ref=f133e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f133e4]:
+      - generic [ref=f133e5]:
+        - generic [ref=f133e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f133e7]
+          - link "SO School Ops Copilot" [ref=f133e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f133e10]: SO
+            - generic [ref=f133e11]: School Ops Copilot
+        - generic [ref=f133e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f133e15]
+          - button "Open profile menu" [ref=f133e21]
+    - main [ref=f133e26]:
+      - generic [ref=f133e27]:
+        - generic [ref=f133e28]:
+          - generic [ref=f133e29]:
+            - generic [ref=f133e30]: Schedule & Substitutions
+            - heading "Class Timetable" [level=1] [ref=f133e31]
+            - paragraph [ref=f133e32]: Shows scheduled lessons alongside uncovered periods and room clash alerts.
+          - link "View Clash Detector" [ref=f133e33] [cursor=pointer]:
+            - /url: /clashes
+        - generic [ref=f133e34]:
+          - generic [ref=f133e35]:
+            - generic [ref=f133e36]: Class
+            - combobox "Class" [ref=f133e37]:
+              - option "All classes" [selected]
+              - option "Grade 8A"
+              - option "Grade 9B"
+          - generic [ref=f133e38]:
+            - generic [ref=f133e39]: Day
+            - combobox "Day" [ref=f133e40]:
+              - option "All days" [selected]
+              - option "Monday"
+              - option "Tuesday"
+              - option "Wednesday"
+              - option "Thursday"
+              - option "Friday"
+        - table [ref=f133e42]:
+          - rowgroup [ref=f133e43]:
+            - row [ref=f133e44]:
+              - columnheader "Day & Time" [ref=f133e45]
+              - columnheader "Class" [ref=f133e46]
+              - columnheader "Subject" [ref=f133e47]
+              - columnheader "Teacher" [ref=f133e48]
+              - columnheader "Room" [ref=f133e49]
+              - columnheader "Status" [ref=f133e50]
+          - rowgroup [ref=f133e51]:
+            - row [ref=f133e52]:
+              - cell "Friday · 09:00–09:45" [ref=f133e53]
+              - cell "Grade 8A" [ref=f133e54]
+              - cell "English" [ref=f133e55]
+              - cell "Rekha Iyer" [ref=f133e56]
+              - cell "Room 204" [ref=f133e57]
+              - cell "scheduled" [ref=f133e58]
+            - row [ref=f133e60]:
+              - cell "Friday · 10:00–10:45" [ref=f133e61]
+              - cell "Grade 8A" [ref=f133e62]
+              - cell "Chemistry Lab" [ref=f133e63]
+              - cell "Arjun Kulkarni" [ref=f133e64]
+              - cell "Room 12 (Science Lab)" [ref=f133e65]
+              - cell "clash" [ref=f133e66]
+            - row [ref=f133e68]:
+              - cell "Friday · 10:15–11:00" [ref=f133e69]
+              - cell "Grade 9B" [ref=f133e70]
+              - cell "Physics Practical" [ref=f133e71]
+              - cell "Deepa Hegde" [ref=f133e72]
+              - cell "Room 12 (Science Lab)" [ref=f133e73]
+              - cell "clash" [ref=f133e74]
+            - row [ref=f133e76]:
+              - cell "Friday · 11:00–11:45" [ref=f133e77]
+              - cell "Grade 8A" [ref=f133e78]
+              - cell "Mathematics" [ref=f133e79]
+              - cell "Unassigned (Leave)" [ref=f133e80]
+              - cell "Room 204" [ref=f133e81]
+              - cell "needs cover" [ref=f133e82]
+            - row [ref=f133e84]:
+              - cell "Friday · 12:00–12:45" [ref=f133e85]
+              - cell "Grade 8A" [ref=f133e86]
+              - cell "Computer Science Lab" [ref=f133e87]
+              - cell "Kavitha Menon" [ref=f133e88]
+              - cell "CS Lab 1" [ref=f133e89]
+              - cell "scheduled" [ref=f133e90]
+            - row [ref=f133e92]:
+              - cell "Monday · 09:00–09:45" [ref=f133e93]
+              - cell "Grade 8A" [ref=f133e94]
+              - cell "Social Studies" [ref=f133e95]
+              - cell "Deepa Hegde" [ref=f133e96]
+              - cell "Room 204" [ref=f133e97]
+              - cell "scheduled" [ref=f133e98]
+            - row [ref=f133e100]:
+              - cell "Tuesday · 10:00–10:45" [ref=f133e101]
+              - cell "Grade 8A" [ref=f133e102]
+              - cell "Kannada" [ref=f133e103]
+              - cell "Rekha Iyer" [ref=f133e104]
+              - cell "Room 204" [ref=f133e105]
+              - cell "scheduled" [ref=f133e106]
+    - contentinfo [ref=f133e108]:
+      - generic [ref=f133e109]:
+        - paragraph [ref=f133e110]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f133e111]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f133e114]:
+    - generic [ref=f133e115]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f133e118]

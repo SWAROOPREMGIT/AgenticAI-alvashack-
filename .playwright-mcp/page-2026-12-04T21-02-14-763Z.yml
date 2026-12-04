@@ -1,0 +1,141 @@
+- generic [active] [ref=f135e1]:
+  - generic [ref=f135e2]:
+    - link "Skip to main content" [ref=f135e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f135e4]:
+      - generic [ref=f135e5]:
+        - generic [ref=f135e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f135e7]
+          - link "SO School Ops Copilot" [ref=f135e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f135e10]: SO
+            - generic [ref=f135e11]: School Ops Copilot
+        - generic [ref=f135e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f135e15]
+          - button "Open profile menu" [ref=f135e21]
+    - main [ref=f135e26]:
+      - generic [ref=f135e27]:
+        - generic [ref=f135e28]:
+          - generic [ref=f135e29]:
+            - generic [ref=f135e30]: Academic & Operations Schedule
+            - heading "New Calendar · December 2026" [level=1] [ref=f135e31]
+            - paragraph [ref=f135e32]: Track exams, lab practicals, assignments, parent-teacher meetings, and school holidays.
+          - generic [ref=f135e33]:
+            - button "All" [ref=f135e34]
+            - button "Exam" [ref=f135e35]
+            - button "Assignment" [ref=f135e36]
+            - button "Meeting" [ref=f135e37]
+            - button "Event" [ref=f135e38]
+            - button "Holiday" [ref=f135e39]
+        - generic [ref=f135e40]:
+          - generic [ref=f135e41]:
+            - generic [ref=f135e42]: Sun
+            - generic [ref=f135e43]: Mon
+            - generic [ref=f135e44]: Tue
+            - generic [ref=f135e45]: Wed
+            - generic [ref=f135e46]: Thu
+            - generic [ref=f135e47]: Fri
+            - generic [ref=f135e48]: Sat
+          - generic [ref=f135e49]:
+            - generic [ref=f135e52]: "1"
+            - generic [ref=f135e54]: "2"
+            - generic [ref=f135e56]: "3"
+            - generic [ref=f135e58]: "4"
+            - generic [ref=f135e60]: "5"
+            - generic [ref=f135e62]: "6"
+            - generic [ref=f135e64]:
+              - generic [ref=f135e65]: "7"
+              - paragraph [ref=f135e67]: Science Fair Prototype Checkpoint
+            - generic [ref=f135e68]: "8"
+            - generic [ref=f135e70]:
+              - generic [ref=f135e71]: "9"
+              - paragraph [ref=f135e73]: "Mathematics Assignment #4 Due"
+            - generic [ref=f135e74]: "10"
+            - generic [ref=f135e76]: "11"
+            - generic [ref=f135e78]:
+              - generic [ref=f135e79]: "12"
+              - paragraph [ref=f135e81]: Parent-Teacher Support Meeting (PTM)
+            - generic [ref=f135e82]: "13"
+            - generic [ref=f135e84]:
+              - generic [ref=f135e85]: "14"
+              - paragraph [ref=f135e87]: Term 2 Internal & External Papers
+            - generic [ref=f135e88]:
+              - generic [ref=f135e89]: "15"
+              - paragraph [ref=f135e91]: Term 2 Internal & External Papers
+            - generic [ref=f135e92]:
+              - generic [ref=f135e93]: "16"
+              - paragraph [ref=f135e95]: Term 2 Internal & External Papers
+            - generic [ref=f135e96]:
+              - generic [ref=f135e97]: "17"
+              - paragraph [ref=f135e99]: Term 2 Internal & External Papers
+            - generic [ref=f135e100]:
+              - generic [ref=f135e101]: "18"
+              - paragraph [ref=f135e103]: Term 2 Internal & External Papers
+            - generic [ref=f135e104]: "19"
+            - generic [ref=f135e106]: "20"
+            - generic [ref=f135e108]:
+              - generic [ref=f135e109]: "21"
+              - paragraph [ref=f135e111]: Lab Practical Examinations (Science & CS)
+            - generic [ref=f135e112]:
+              - generic [ref=f135e113]: "22"
+              - paragraph [ref=f135e115]: Lab Practical Examinations (Science & CS)
+            - generic [ref=f135e116]: "23"
+            - generic [ref=f135e118]:
+              - generic [ref=f135e119]: "24"
+              - paragraph [ref=f135e121]: Winter Break Begins
+            - generic [ref=f135e122]: "25"
+            - generic [ref=f135e124]: "26"
+            - generic [ref=f135e126]: "27"
+            - generic [ref=f135e128]: "28"
+            - generic [ref=f135e130]: "29"
+            - generic [ref=f135e132]: "30"
+            - generic [ref=f135e134]: "31"
+        - generic [ref=f135e136]:
+          - generic [ref=f135e137]:
+            - heading "Agenda List" [level=2] [ref=f135e138]
+            - generic [ref=f135e140]:
+              - generic [ref=f135e141]:
+                - generic [ref=f135e142]: Event
+                - generic [ref=f135e143]: 2026-12-07
+              - heading "Science Fair Prototype Checkpoint" [level=3] [ref=f135e144]
+              - paragraph [ref=f135e145]: Auditorium Hall · Grade 8 and Grade 9 teams submit working models and lab notebooks.
+            - generic [ref=f135e147]:
+              - generic [ref=f135e148]:
+                - generic [ref=f135e149]: Assignment
+                - generic [ref=f135e150]: 2026-12-09
+              - 'heading "Mathematics Assignment #4 Due" [level=3] [ref=f135e151]'
+              - paragraph [ref=f135e152]: Room 204 / Portal · Linear equations & graphing worksheet submission.
+            - generic [ref=f135e154]:
+              - generic [ref=f135e155]:
+                - generic [ref=f135e156]: Meeting
+                - generic [ref=f135e157]: 2026-12-12
+              - heading "Parent-Teacher Support Meeting (PTM)" [level=3] [ref=f135e158]
+              - paragraph [ref=f135e159]: Homeroom Blocks · Pre-booked 15-minute review slots with teachers and counselor.
+            - generic [ref=f135e161]:
+              - generic [ref=f135e162]:
+                - generic [ref=f135e163]: Exam
+                - generic [ref=f135e164]: 2026-12-14 → 2026-12-18
+              - heading "Term 2 Internal & External Papers" [level=3] [ref=f135e165]
+              - paragraph [ref=f135e166]: Main Exam Block · Morning external written papers; afternoon internal evaluations.
+            - generic [ref=f135e168]:
+              - generic [ref=f135e169]:
+                - generic [ref=f135e170]: Exam
+                - generic [ref=f135e171]: 2026-12-21 → 2026-12-22
+              - heading "Lab Practical Examinations (Science & CS)" [level=3] [ref=f135e172]
+              - paragraph [ref=f135e173]: Room 12 & CS Lab 1 · Hands-on lab exams with external rubric verification.
+            - generic [ref=f135e175]:
+              - generic [ref=f135e176]:
+                - generic [ref=f135e177]: Holiday
+                - generic [ref=f135e178]: 2026-12-24
+              - heading "Winter Break Begins" [level=3] [ref=f135e179]
+              - paragraph [ref=f135e180]: Campus Closed · School resumes 4 January 2027.
+          - generic [ref=f135e182]:
+            - heading "Add Calendar Event" [level=2] [ref=f135e183]
+            - paragraph [ref=f135e184]: Sign in as a Teacher, Coordinator, or Admin to publish new calendar events.
+    - contentinfo [ref=f135e185]:
+      - generic [ref=f135e186]:
+        - paragraph [ref=f135e187]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f135e188]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f135e191]:
+    - generic [ref=f135e192]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f135e195]

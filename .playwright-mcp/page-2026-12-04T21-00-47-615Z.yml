@@ -1,0 +1,103 @@
+- generic [active] [ref=f82e1]:
+  - generic [ref=f82e2]:
+    - link "Skip to main content" [ref=f82e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f82e4]:
+      - generic [ref=f82e5]:
+        - generic [ref=f82e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f82e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f82e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f82e10]: SO
+            - generic [ref=f82e11]:
+              - generic [ref=f82e12]: School Ops Copilot
+              - generic [ref=f82e13]: Human-in-the-Loop School Assistant
+        - navigation "Primary navigation" [ref=f82e14]:
+          - link "Get Started" [ref=f82e15] [cursor=pointer]:
+            - /url: /
+          - link "Sign In" [ref=f82e16] [cursor=pointer]:
+            - /url: /login
+        - generic [ref=f82e17]:
+          - generic [ref=f82e18]: Synthetic Demo
+          - button "More school modules and operations (three-dots menu)" [ref=f82e21]
+          - button "Open profile menu" [ref=f82e27]:
+            - generic [ref=f82e32]: Profile
+    - main [ref=f82e33]:
+      - generic [ref=f82e34]:
+        - generic [ref=f82e35]:
+          - generic [ref=f82e36]: Authentication & Two-Step Verification
+          - heading "Sign in to School Ops Copilot" [level=1] [ref=f82e37]
+          - paragraph [ref=f82e38]: Parent and Student portals use Gmail & password (with Two-Step Verification for Parents). Teacher and Staff accounts authenticate against the FastAPI backend (with TOTP 2FA when enabled) or fall back to synthetic demo mode when offline.
+        - generic [ref=f82e39]:
+          - generic [ref=f82e40]:
+            - paragraph [ref=f82e41]: 1. Choose your account portal
+            - tablist "Select user role" [ref=f82e42]:
+              - tab "Parent Gmail + 2FA" [ref=f82e43]:
+                - generic [ref=f82e44]: Parent
+                - generic [ref=f82e45]: Gmail + 2FA
+              - tab "Student Gmail" [ref=f82e46]:
+                - generic [ref=f82e47]: Student
+                - generic [ref=f82e48]: Gmail
+              - tab "Teacher 2FA / TOTP" [selected] [ref=f82e49]:
+                - generic [ref=f82e50]: Teacher
+                - generic [ref=f82e51]: 2FA / TOTP
+              - tab "Coordinator Staff Ops" [ref=f82e52]:
+                - generic [ref=f82e53]: Coordinator
+                - generic [ref=f82e54]: Staff Ops
+              - tab "Counselor Staff Ops" [ref=f82e55]:
+                - generic [ref=f82e56]: Counselor
+                - generic [ref=f82e57]: Staff Ops
+              - tab "Admin Staff Ops" [ref=f82e58]:
+                - generic [ref=f82e59]: Admin
+                - generic [ref=f82e60]: Staff Ops
+          - generic [ref=f82e61]:
+            - generic [ref=f82e62]:
+              - generic [ref=f82e63]: Email Address (Staff .edu or Gmail demo)
+              - textbox "Email Address (Staff .edu or Gmail demo)" [ref=f82e64]:
+                - /placeholder: name@example.edu or name@gmail.com
+                - text: teacher@example.edu
+            - generic [ref=f82e65]:
+              - generic [ref=f82e66]: Password
+              - textbox "Password" [ref=f82e67]:
+                - /placeholder: Enter password
+                - text: demo-password
+            - generic [ref=f82e68]: Two-Step Verification is enabled for teacher accounts. Teacher accounts using the live backend verify with TOTP.
+            - button "Continue to Two-Step Verification" [ref=f82e69]
+          - generic [ref=f82e70]:
+            - paragraph [ref=f82e71]: Seeded Backend & Demo Accounts (Click to pre-fill)
+            - generic [ref=f82e72]:
+              - button [ref=f82e73]:
+                - paragraph [ref=f82e74]: Demo Teacher (Live Backend + TOTP)
+                - paragraph [ref=f82e75]: teacher@example.edu
+                - paragraph [ref=f82e76]: Requires TOTP from seeded secret JBSWY3DPEHPK3PXP...
+              - button [ref=f82e77]:
+                - paragraph [ref=f82e78]: Meera Sharma (Parent)
+                - paragraph [ref=f82e79]: parent.meera.demo@gmail.com
+                - paragraph [ref=f82e80]: Parent Gmail login + 2-Step Verification + AI Teacher Comms
+              - button [ref=f82e81]:
+                - paragraph [ref=f82e82]: Aarav Sharma (Student)
+                - paragraph [ref=f82e83]: student.aarav.demo@gmail.com
+                - paragraph [ref=f82e84]: Student Gmail login + Profile + Internal/External/Lab Scores
+              - button [ref=f82e85]:
+                - paragraph [ref=f82e86]: Kavitha Menon (Teacher)
+                - paragraph [ref=f82e87]: teacher.kavitha.demo@gmail.com
+                - paragraph [ref=f82e88]: Teacher Gmail demo (+ 2FA 739204), or use teacher@example.edu for live backend TOTP
+              - button [ref=f82e89]:
+                - paragraph [ref=f82e90]: Raghavendra Rao (Coordinator)
+                - paragraph [ref=f82e91]: coordinator@example.edu
+                - paragraph [ref=f82e92]: "Operations Coordinator: Approval Inbox, Digest, Clashes, Substitutions"
+              - button [ref=f82e93]:
+                - paragraph [ref=f82e94]: Suresh Kulkarni (Counselor)
+                - paragraph [ref=f82e95]: counselor@example.edu
+                - paragraph [ref=f82e96]: "Student Counselor: Attendance Warnings, Parent Triage, Interventions"
+              - button [ref=f82e97]:
+                - paragraph [ref=f82e98]: Nandini Desai (Admin)
+                - paragraph [ref=f82e99]: admin@example.edu
+                - paragraph [ref=f82e100]: "School Admin: Full Approvals, Audit Log, Governance"
+    - contentinfo [ref=f82e101]:
+      - generic [ref=f82e102]:
+        - paragraph [ref=f82e103]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f82e104]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f82e107]:
+    - generic [ref=f82e108]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f82e111]

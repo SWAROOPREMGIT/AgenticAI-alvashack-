@@ -1,0 +1,57 @@
+- generic [active] [ref=f77e1]:
+  - generic [ref=f77e2]:
+    - link "Skip to main content" [ref=f77e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f77e4]:
+      - generic [ref=f77e5]:
+        - generic [ref=f77e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f77e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f77e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f77e10]: SO
+            - generic [ref=f77e11]:
+              - generic [ref=f77e12]: School Ops Copilot
+              - generic [ref=f77e13]: Human-in-the-Loop School Assistant
+        - generic [ref=f77e14]:
+          - generic [ref=f77e15]: Synthetic Demo
+          - button "More school modules and operations (three-dots menu)" [ref=f77e18]
+          - button "Open profile menu" [ref=f77e24]:
+            - generic [ref=f77e29]: Profile
+    - main [ref=f77e30]:
+      - generic [ref=f77e31]:
+        - generic [ref=f77e32]:
+          - generic [ref=f77e33]: Teacher & Counselor Feedback
+          - heading "Remarks" [level=1] [ref=f77e34]
+          - paragraph [ref=f77e35]: Factual, supportive academic, participation, and counselor check-in remarks.
+        - generic [ref=f77e36]:
+          - generic [ref=f77e37]:
+            - generic [ref=f77e38]:
+              - generic [ref=f77e39]:
+                - generic [ref=f77e40]: Academic
+                - generic [ref=f77e41]: Aarav Sharma (Grade 8A)
+              - generic [ref=f77e42]: 03 Dec, 07:50 pm
+            - paragraph [ref=f77e43]: Showed strong problem-solving in linear equations lab; recommended extra practice sheets to catch up on missed Tuesday session.
+            - paragraph [ref=f77e44]: Recorded by Kavitha Menon
+          - generic [ref=f77e45]:
+            - generic [ref=f77e46]:
+              - generic [ref=f77e47]:
+                - generic [ref=f77e48]: Support
+                - generic [ref=f77e49]: Aarav Sharma (Grade 8A)
+              - generic [ref=f77e50]: 02 Dec, 04:30 pm
+            - paragraph [ref=f77e51]: Peer study group pairing suggested with afternoon Math Lab.
+            - paragraph [ref=f77e52]: Recorded by Suresh Kulkarni
+          - generic [ref=f77e53]:
+            - generic [ref=f77e54]:
+              - generic [ref=f77e55]:
+                - generic [ref=f77e56]: Participation
+                - generic [ref=f77e57]: Diya Nair (Grade 9B)
+              - generic [ref=f77e58]: 01 Dec, 08:40 pm
+            - paragraph [ref=f77e59]: Led the Science Fair circuit prototype presentation with clear documentation.
+            - paragraph [ref=f77e60]: Recorded by Arjun Kulkarni
+    - contentinfo [ref=f77e61]:
+      - generic [ref=f77e62]:
+        - paragraph [ref=f77e63]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f77e64]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f77e67]:
+    - generic [ref=f77e68]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f77e71]

@@ -1,0 +1,158 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - link "Skip to main content" [ref=f13e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f13e4]:
+      - generic [ref=f13e5]:
+        - generic [ref=f13e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f13e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f13e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f13e10]: SO
+            - generic [ref=f13e11]:
+              - generic [ref=f13e12]: School Ops Copilot
+              - generic [ref=f13e13]: Human-in-the-Loop School Assistant
+        - navigation "Primary navigation" [ref=f13e14]:
+          - link "Approval Inbox3" [ref=f13e117] [cursor=pointer]:
+            - /url: /inbox
+          - link "Daily Digest" [ref=f13e118] [cursor=pointer]:
+            - /url: /digest
+          - link "Clashes" [ref=f13e119] [cursor=pointer]:
+            - /url: /clashes
+          - link "Attendance" [ref=f13e120] [cursor=pointer]:
+            - /url: /attendance
+          - link "Parent Comms" [ref=f13e121] [cursor=pointer]:
+            - /url: /parents
+          - link "Audit Log" [ref=f13e122] [cursor=pointer]:
+            - /url: /audit
+        - generic [ref=f13e17]:
+          - generic [ref=f13e18]:
+            - generic [ref=f13e19]: API Live
+            - button "Sync" [ref=f13e123]
+          - button "More school modules and operations (three-dots menu)" [ref=f13e21]
+          - button "Open profile menu" [ref=f13e27]:
+            - generic [ref=f13e32]: Demo Coordinator
+    - main [ref=f13e33]:
+      - generic [ref=f13e124]:
+        - generic [ref=f13e125]:
+          - generic [ref=f13e126]:
+            - generic [ref=f13e127]: Human Oversight Queue
+            - heading "Approval Inbox" [level=1] [ref=f13e128]
+            - paragraph [ref=f13e129]:
+              - text: Every AI-detected issue waits here in
+              - code [ref=f13e130]: pending
+              - text: until a staff member inspects the evidence and approves, edits, or rejects it.
+          - generic [ref=f13e131]: 3 matching items
+        - generic [ref=f13e133]:
+          - generic [ref=f13e134]:
+            - generic [ref=f13e135]: Search proposals
+            - searchbox "Search proposals" [ref=f13e136]
+          - generic [ref=f13e137]:
+            - generic [ref=f13e138]: Status
+            - combobox "Status" [ref=f13e139]:
+              - option "All statuses" [selected]
+              - option "Pending"
+              - option "Approved"
+              - option "Edited"
+              - option "Rejected"
+              - option "Executed"
+          - generic [ref=f13e140]:
+            - generic [ref=f13e141]: Proposal type
+            - combobox "Proposal type" [ref=f13e142]:
+              - option "All types" [selected]
+              - option "Attendance warning"
+              - option "Substitution"
+              - option "Resource clash"
+              - option "Parent message"
+              - option "Parent query triage"
+          - generic [ref=f13e143]:
+            - generic [ref=f13e144]: Priority
+            - combobox "Priority" [ref=f13e145]:
+              - option "All priorities" [selected]
+              - option "Critical"
+              - option "High"
+              - option "Medium"
+              - option "Low"
+        - generic [ref=f13e146]:
+          - generic [ref=f13e147]:
+            - 'button "medium pending attendance warning Attendance risk: Grade 8A - Student 08A-02 3 absences in the last 15 school days. Assigned: counselor 05 Dec, 02:04 am" [ref=f13e148]':
+              - generic [ref=f13e149]:
+                - generic [ref=f13e150]:
+                  - generic [ref=f13e151]: medium
+                  - generic [ref=f13e152]: pending
+                - generic [ref=f13e153]: attendance warning
+              - 'heading "Attendance risk: Grade 8A - Student 08A-02" [level=2] [ref=f13e154]'
+              - paragraph [ref=f13e155]: 3 absences in the last 15 school days.
+              - generic [ref=f13e156]:
+                - generic [ref=f13e157]: "Assigned: counselor"
+                - generic [ref=f13e158]: 05 Dec, 02:04 am
+            - 'button "medium pending parent message Parent message draft: Student 08A-01 Attendance follow-up message in English, Kannada, and Hindi. Assigned: counselor 05 Dec, 02:04 am" [ref=f13e159]':
+              - generic [ref=f13e160]:
+                - generic [ref=f13e161]:
+                  - generic [ref=f13e162]: medium
+                  - generic [ref=f13e163]: pending
+                - generic [ref=f13e164]: parent message
+              - 'heading "Parent message draft: Student 08A-01" [level=2] [ref=f13e165]'
+              - paragraph [ref=f13e166]: Attendance follow-up message in English, Kannada, and Hindi.
+              - generic [ref=f13e167]:
+                - generic [ref=f13e168]: "Assigned: counselor"
+                - generic [ref=f13e169]: 05 Dec, 02:04 am
+            - 'button "medium pending attendance warning Attendance risk: Grade 8A - Student 08A-01 5 absences in the last 15 school days. Assigned: counselor 05 Dec, 02:04 am" [ref=f13e170]':
+              - generic [ref=f13e171]:
+                - generic [ref=f13e172]:
+                  - generic [ref=f13e173]: medium
+                  - generic [ref=f13e174]: pending
+                - generic [ref=f13e175]: attendance warning
+              - 'heading "Attendance risk: Grade 8A - Student 08A-01" [level=2] [ref=f13e176]'
+              - paragraph [ref=f13e177]: 5 absences in the last 15 school days.
+              - generic [ref=f13e178]:
+                - generic [ref=f13e179]: "Assigned: counselor"
+                - generic [ref=f13e180]: 05 Dec, 02:04 am
+          - generic [ref=f13e182]:
+            - generic [ref=f13e183]:
+              - generic [ref=f13e184]:
+                - generic [ref=f13e185]:
+                  - generic [ref=f13e186]: PENDING
+                  - generic [ref=f13e187]: "Priority: medium"
+                  - generic [ref=f13e188]: Confidence 90%
+                  - generic [ref=f13e189]: PII Redacted (mock)
+                - 'heading "Attendance risk: Grade 8A - Student 08A-02" [level=2] [ref=f13e190]'
+                - paragraph [ref=f13e191]: 3 absences in the last 15 school days.
+              - generic [ref=f13e192]: sug_5f6112477afe41b19c2cfb5bf1f7ba3a · v1
+            - region "Why was this suggested" [ref=f13e193]:
+              - heading "Why was this suggested?" [level=3] [ref=f13e194]
+              - paragraph [ref=f13e195]: "Absent on 3 of 15 school days in the 15-day window (20%), against a review threshold of 25%. Current consecutive absences: 1. This is a signal for staff review, not a conclusion about the cause."
+            - region "Structured evidence" [ref=f13e196]:
+              - heading "Evidence & Signals" [level=3] [ref=f13e197]
+              - generic [ref=f13e198]: "{ \"window_days\": 15, \"scheduled_days\": 15, \"absent_days\": 3, \"excused_days\": 0, \"unexcused_days\": 3, \"late_days\": 1, \"absence_rate\": 0.2, \"threshold\": 0.25, \"current_consecutive\": 1, \"recent_rate\": 0.2, \"prior_rate\": 0.2, \"signals\": [] }"
+            - region "Proposed action payload" [ref=f13e199]:
+              - heading "Proposed Action" [level=3] [ref=f13e200]
+              - generic [ref=f13e201]: "{\"summary\":\"3 absences in the last 15 school days.\"}"
+            - generic [ref=f13e202]:
+              - generic [ref=f13e203]:
+                - generic [ref=f13e204]:
+                  - generic [ref=f13e205]: Staff approval / edit note (optional)
+                  - textbox "Staff approval / edit note (optional)" [ref=f13e206]:
+                    - /placeholder: e.g., Confirmed room capacity
+                - generic [ref=f13e207]:
+                  - generic [ref=f13e208]: Rejection reason (required if rejecting)
+                  - textbox "Rejection reason (required if rejecting)" [ref=f13e209]:
+                    - /placeholder: e.g., Guardian already contacted
+              - generic [ref=f13e210]:
+                - button "Approve" [ref=f13e211]
+                - button "Edit & Approve" [ref=f13e212]
+                - button "Reject" [ref=f13e213]
+            - generic [ref=f13e214]:
+              - generic [ref=f13e215]:
+                - heading "Item Audit Context (0)" [level=3] [ref=f13e216]
+                - link "Full audit log →" [ref=f13e217] [cursor=pointer]:
+                  - /url: /audit
+              - paragraph [ref=f13e218]: No decision audit events recorded for this item yet.
+    - contentinfo [ref=f13e101]:
+      - generic [ref=f13e102]:
+        - paragraph [ref=f13e103]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f13e104]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f13e107]:
+    - generic [ref=f13e108]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f13e111]
+  - alert [ref=f13e115]: Approval Inbox

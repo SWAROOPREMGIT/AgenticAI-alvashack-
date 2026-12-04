@@ -1,0 +1,24 @@
+- generic [active] [ref=f158e1]:
+  - generic [ref=f158e2]:
+    - link "Skip to main content" [ref=f158e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f158e4]:
+      - generic [ref=f158e5]:
+        - generic [ref=f158e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f158e7]
+          - link "SO School Ops Copilot" [ref=f158e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f158e10]: SO
+            - generic [ref=f158e11]: School Ops Copilot
+        - generic [ref=f158e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f158e15]
+          - button "Open profile menu" [ref=f158e21]
+    - main [ref=f158e26]:
+      - generic "Loading content" [ref=f158e27]
+    - contentinfo [ref=f158e32]:
+      - generic [ref=f158e33]:
+        - paragraph [ref=f158e34]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f158e35]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f158e38]:
+    - generic [ref=f158e39]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f158e42]

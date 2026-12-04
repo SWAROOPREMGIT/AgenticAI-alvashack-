@@ -1,0 +1,136 @@
+- generic [active] [ref=f67e1]:
+  - generic [ref=f67e2]:
+    - link "Skip to main content" [ref=f67e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f67e4]:
+      - generic [ref=f67e5]:
+        - generic [ref=f67e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f67e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f67e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f67e10]: SO
+            - generic [ref=f67e11]:
+              - generic [ref=f67e12]: School Ops Copilot
+              - generic [ref=f67e13]: Human-in-the-Loop School Assistant
+        - generic [ref=f67e14]:
+          - generic [ref=f67e15]: Synthetic Demo
+          - button "More school modules and operations (three-dots menu)" [ref=f67e18]
+          - button "Open profile menu" [ref=f67e24]:
+            - generic [ref=f67e29]: Profile
+    - main [ref=f67e30]:
+      - generic [ref=f67e31]:
+        - generic [ref=f67e32]:
+          - generic [ref=f67e33]:
+            - generic [ref=f67e34]: Early Warning & Daily Register
+            - heading "Attendance Dashboard" [level=1] [ref=f67e35]
+            - paragraph [ref=f67e36]: Deterministic 15-school-day risk scoring paired with counselor interventions and the daily class register.
+          - link "Review Warnings in Inbox" [ref=f67e37] [cursor=pointer]:
+            - /url: /inbox
+        - generic [ref=f67e38]:
+          - heading "Attendance Early Warnings" [level=2] [ref=f67e39]
+          - generic [ref=f67e40]:
+            - generic [ref=f67e41]:
+              - generic [ref=f67e42]:
+                - generic [ref=f67e43]:
+                  - generic [ref=f67e44]: "Risk: ELEVATED (58/100)"
+                  - heading "Aarav Sharma · Grade 8A" [level=3] [ref=f67e46]
+                - link "Inbox (sug_att_01)" [ref=f67e47] [cursor=pointer]:
+                  - /url: /inbox
+              - paragraph [ref=f67e48]: "Explanation: Absent on 4 of 15 school days (26.7%) with 2 consecutive absences; elevated threshold is 25%."
+              - generic [ref=f67e49]:
+                - generic [ref=f67e50]:
+                  - paragraph [ref=f67e51]: Absence Rate
+                  - paragraph [ref=f67e52]: 27%
+                - generic [ref=f67e53]:
+                  - paragraph [ref=f67e54]: Consecutive
+                  - paragraph [ref=f67e55]: 2 days
+                - generic [ref=f67e56]:
+                  - paragraph [ref=f67e57]: Excused
+                  - paragraph [ref=f67e58]: 0 days
+                - generic [ref=f67e59]:
+                  - paragraph [ref=f67e60]: Trend Delta
+                  - paragraph [ref=f67e61]: +20%
+              - generic [ref=f67e62]:
+                - paragraph [ref=f67e63]: Suggested Interventions
+                - generic [ref=f67e64]:
+                  - generic [ref=f67e65]:
+                    - generic [ref=f67e66]: Counselor review within 1 school day
+                    - generic [ref=f67e67]: "Owner: counselor"
+                  - paragraph [ref=f67e68]: 26.7% absence rate exceeds the 25% elevated threshold with +20% worsening trend.
+                - generic [ref=f67e69]:
+                  - generic [ref=f67e70]:
+                    - generic [ref=f67e71]: Prepare supportive Kannada parent outreach draft
+                    - generic [ref=f67e72]: "Owner: counselor"
+                  - paragraph [ref=f67e73]: Guardian prefers Kannada; draft requires staff review before mock send.
+            - generic [ref=f67e74]:
+              - generic [ref=f67e75]:
+                - generic [ref=f67e76]:
+                  - generic [ref=f67e77]:
+                    - generic [ref=f67e78]: "Risk: WATCH (26/100)"
+                    - generic [ref=f67e79]: Parent contact suppressed (medical_leave)
+                  - heading "Diya Nair · Grade 9B" [level=3] [ref=f67e80]
+                - link "Inbox (sug_att_02)" [ref=f67e81] [cursor=pointer]:
+                  - /url: /inbox
+              - paragraph [ref=f67e82]: "Explanation: Absent 3 of 15 school days (20%), all excused. Capped at watch; parent outreach suppressed."
+              - generic [ref=f67e83]:
+                - generic [ref=f67e84]:
+                  - paragraph [ref=f67e85]: Absence Rate
+                  - paragraph [ref=f67e86]: 20%
+                - generic [ref=f67e87]:
+                  - paragraph [ref=f67e88]: Consecutive
+                  - paragraph [ref=f67e89]: 0 days
+                - generic [ref=f67e90]:
+                  - paragraph [ref=f67e91]: Excused
+                  - paragraph [ref=f67e92]: 3 days
+                - generic [ref=f67e93]:
+                  - paragraph [ref=f67e94]: Trend Delta
+                  - paragraph [ref=f67e95]: +0%
+              - generic [ref=f67e96]:
+                - paragraph [ref=f67e97]: Suggested Interventions
+                - generic [ref=f67e98]:
+                  - generic [ref=f67e99]:
+                    - generic [ref=f67e100]: Homeroom teacher check-in within 2 school days
+                    - generic [ref=f67e101]: "Owner: teacher"
+                  - paragraph [ref=f67e102]: All 3 absences are excused medical leave; level capped at watch.
+        - generic [ref=f67e103]:
+          - heading "Recent Attendance Register" [level=2] [ref=f67e104]
+          - table [ref=f67e106]:
+            - rowgroup [ref=f67e107]:
+              - row [ref=f67e108]:
+                - columnheader "Student" [ref=f67e109]
+                - columnheader "Class" [ref=f67e110]
+                - columnheader "Date" [ref=f67e111]
+                - columnheader "Status" [ref=f67e112]
+                - columnheader "Note" [ref=f67e113]
+            - rowgroup [ref=f67e114]:
+              - row [ref=f67e115]:
+                - cell "Aarav Sharma" [ref=f67e116]
+                - cell "Grade 8A" [ref=f67e117]
+                - cell "2026-12-04" [ref=f67e118]
+                - cell "absent" [ref=f67e119]
+                - cell "2nd consecutive absence; follow-up flagged" [ref=f67e121]
+              - row [ref=f67e122]:
+                - cell "Rohan Verma" [ref=f67e123]
+                - cell "Grade 8A" [ref=f67e124]
+                - cell "2026-12-04" [ref=f67e125]
+                - cell "present" [ref=f67e126]
+                - cell "—" [ref=f67e128]
+              - row [ref=f67e129]:
+                - cell "Ananya Rao" [ref=f67e130]
+                - cell "Grade 8A" [ref=f67e131]
+                - cell "2026-12-04" [ref=f67e132]
+                - cell "late" [ref=f67e133]
+                - 'cell "Bus Route #4 delayed by 15 min" [ref=f67e135]'
+              - row [ref=f67e136]:
+                - cell "Diya Nair" [ref=f67e137]
+                - cell "Grade 9B" [ref=f67e138]
+                - cell "2026-12-04" [ref=f67e139]
+                - cell "present" [ref=f67e140]
+                - cell "Returned from medical leave" [ref=f67e142]
+    - contentinfo [ref=f67e143]:
+      - generic [ref=f67e144]:
+        - paragraph [ref=f67e145]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f67e146]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f67e149]:
+    - generic [ref=f67e150]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f67e153]

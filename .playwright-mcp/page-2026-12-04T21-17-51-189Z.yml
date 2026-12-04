@@ -1,0 +1,87 @@
+- generic [active] [ref=f155e1]:
+  - generic [ref=f155e2]:
+    - link "Skip to main content" [ref=f155e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f155e4]:
+      - generic [ref=f155e5]:
+        - generic [ref=f155e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f155e7]
+          - link "SO School Ops Copilot" [ref=f155e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f155e10]: SO
+            - generic [ref=f155e11]: School Ops Copilot
+        - generic [ref=f155e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f155e15]
+          - button "Open profile menu" [ref=f155e21]
+    - main [ref=f155e26]:
+      - generic [ref=f155e27]:
+        - generic [ref=f155e28]:
+          - generic [ref=f155e29]:
+            - generic [ref=f155e30]: Timetable Conflict Detector
+            - heading "Room & Resource Clashes" [level=1] [ref=f155e31]
+            - paragraph [ref=f155e32]: Detects overlapping room, equipment, and staff bookings. Resolutions are always routed to the Approval Inbox for coordinator confirmation.
+          - link "Go to Approval Inbox" [ref=f155e33] [cursor=pointer]:
+            - /url: /inbox
+        - generic [ref=f155e34]:
+          - generic [ref=f155e35]:
+            - generic [ref=f155e36]:
+              - generic [ref=f155e37]:
+                - generic [ref=f155e38]:
+                  - generic [ref=f155e39]: CRITICAL
+                  - generic [ref=f155e40]: room clash
+                  - generic [ref=f155e41]: 62 students affected
+                - heading "Room 12 (Science Lab) · 2026-12-04 (10:00–11:00)" [level=2] [ref=f155e42]
+                - paragraph [ref=f155e43]: Starts within 2 hours and affects two lab classes.
+              - link "Open Linked Proposal (sug_clash_01)" [ref=f155e44] [cursor=pointer]:
+                - /url: /inbox
+            - generic [ref=f155e45]:
+              - paragraph [ref=f155e46]: Overlapping Classes
+              - generic [ref=f155e47]:
+                - generic [ref=f155e48]: Grade 8A (Chemistry Lab)
+                - generic [ref=f155e49]: Grade 9B (Physics Practical)
+            - generic [ref=f155e50]:
+              - paragraph [ref=f155e51]: Ranked Resolution Options
+              - generic [ref=f155e52]:
+                - generic [ref=f155e53]:
+                  - generic [ref=f155e54]:
+                    - generic [ref=f155e55]: Move Grade 9B Physics Practical to Lab Annex B
+                    - generic [ref=f155e56]: Recommended
+                  - paragraph [ref=f155e57]: Lab Annex B is free 10:15–11:00 and seats 36 students.
+                  - paragraph [ref=f155e58]: "Impact: Zero lost minutes; Grade 9B moves one floor down; staff unchanged. · Requires: Coordinator approval"
+                - button "Send to Approval Inbox" [ref=f155e59]
+              - generic [ref=f155e60]:
+                - generic [ref=f155e61]:
+                  - generic [ref=f155e62]: Reschedule Grade 9B Physics Practical to Period 5 (13:30)
+                  - paragraph [ref=f155e64]: Room 12 is unoccupied at 13:30–14:15.
+                  - paragraph [ref=f155e65]: "Impact: Swaps Grade 9B Period 5 study hall; notifies 1 teacher. · Requires: Coordinator + teacher approval"
+                - button "Send to Approval Inbox" [ref=f155e66]
+          - generic [ref=f155e67]:
+            - generic [ref=f155e69]:
+              - generic [ref=f155e70]:
+                - generic [ref=f155e71]: HIGH
+                - generic [ref=f155e72]: resource clash
+                - generic [ref=f155e73]: 58 students affected
+              - 'heading "Projector Cart #2 · 2026-12-05 (09:00–09:45)" [level=2] [ref=f155e74]'
+              - paragraph [ref=f155e75]: Booked for tomorrow morning across two humanities classes.
+            - generic [ref=f155e76]:
+              - paragraph [ref=f155e77]: Overlapping Classes
+              - generic [ref=f155e78]:
+                - generic [ref=f155e79]: Grade 7A (History)
+                - generic [ref=f155e80]: Grade 8B (Geography)
+            - generic [ref=f155e81]:
+              - paragraph [ref=f155e82]: Ranked Resolution Options
+              - generic [ref=f155e83]:
+                - generic [ref=f155e84]:
+                  - generic [ref=f155e85]:
+                    - generic [ref=f155e86]: "Assign spare Projector Cart #3 to Grade 8B"
+                    - generic [ref=f155e87]: Recommended
+                  - paragraph [ref=f155e88]: "Projector Cart #3 is available in Media Room during Period 1."
+                  - paragraph [ref=f155e89]: "Impact: Both classes keep AV support; zero schedule change. · Requires: Coordinator approval"
+                - button "Send to Approval Inbox" [ref=f155e90]
+    - contentinfo [ref=f155e91]:
+      - generic [ref=f155e92]:
+        - paragraph [ref=f155e93]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f155e94]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f155e97]:
+    - generic [ref=f155e98]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f155e101]

@@ -1,0 +1,32 @@
+- generic [active] [ref=f54e1]:
+  - generic [ref=f54e2]:
+    - link "Skip to main content" [ref=f54e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f54e4]:
+      - generic [ref=f54e5]:
+        - generic [ref=f54e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f54e7]
+          - link "SO School Ops Copilot" [ref=f54e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f54e10]: SO
+            - generic [ref=f54e11]: School Ops Copilot
+        - generic [ref=f54e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f54e15]
+          - button "Open profile menu" [ref=f54e21]
+    - main [ref=f54e26]:
+      - generic [ref=f54e27]:
+        - generic [ref=f54e28]:
+          - generic [ref=f54e29]: Account & School Profile
+          - heading "Profile" [level=1] [ref=f54e30]
+        - generic [ref=f54e31]:
+          - heading "You are currently browsing as Guest" [level=2] [ref=f54e32]
+          - paragraph [ref=f54e33]: Sign in with Gmail & password for Parent (with 2FA), Student, or Teacher (with 2FA), or use an Operations Staff account.
+          - link "Sign In" [ref=f54e34] [cursor=pointer]:
+            - /url: /login
+    - contentinfo [ref=f54e35]:
+      - generic [ref=f54e36]:
+        - paragraph [ref=f54e37]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f54e38]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f54e41]:
+    - generic [ref=f54e42]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f54e45]

@@ -1,0 +1,92 @@
+- generic [active] [ref=f126e1]:
+  - generic [ref=f126e2]:
+    - link "Skip to main content" [ref=f126e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f126e4]:
+      - generic [ref=f126e5]:
+        - generic [ref=f126e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f126e7]
+          - link "SO School Ops Copilot" [ref=f126e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f126e10]: SO
+            - generic [ref=f126e11]: School Ops Copilot
+        - generic [ref=f126e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f126e15]
+          - button "Open profile menu" [ref=f126e21]
+    - main [ref=f126e26]:
+      - generic [ref=f126e27]:
+        - generic [ref=f126e28]:
+          - generic [ref=f126e29]:
+            - generic [ref=f126e30]: Append-Only · Read-Only
+            - heading "Audit Log" [level=1] [ref=f126e31]
+            - paragraph [ref=f126e32]: Every create, edit, approve, reject, mock send, and login event is recorded permanently. Audit rows cannot be edited or deleted.
+          - generic [ref=f126e33]: 3 events shown
+        - generic [ref=f126e34]:
+          - generic [ref=f126e35]:
+            - generic [ref=f126e36]: Actor / role
+            - searchbox "Actor / role" [ref=f126e37]
+          - generic [ref=f126e38]:
+            - generic [ref=f126e39]: Action
+            - combobox "Action" [ref=f126e40]:
+              - option "All actions" [selected]
+              - option "created"
+              - option "approved"
+              - option "executed"
+          - generic [ref=f126e41]:
+            - generic [ref=f126e42]: Entity type
+            - combobox "Entity type" [ref=f126e43]:
+              - option "All entities" [selected]
+              - option "suggestion"
+          - generic [ref=f126e44]:
+            - generic [ref=f126e45]: Date (UTC)
+            - textbox "Date (UTC)" [ref=f126e46]
+        - table [ref=f126e48]:
+          - rowgroup [ref=f126e49]:
+            - row [ref=f126e50]:
+              - columnheader "Timestamp" [ref=f126e51]
+              - columnheader "Actor" [ref=f126e52]
+              - columnheader "Entity" [ref=f126e53]
+              - columnheader "Action" [ref=f126e54]
+              - columnheader "Before / After Snapshot" [ref=f126e55]
+          - rowgroup [ref=f126e56]:
+            - row [ref=f126e57]:
+              - cell "04 Dec, 01:45 pm" [ref=f126e58]
+              - cell [ref=f126e59]:
+                - paragraph [ref=f126e60]: Attendance Scorer
+                - paragraph [ref=f126e61]: system
+              - cell [ref=f126e62]:
+                - paragraph [ref=f126e63]: suggestion
+                - paragraph [ref=f126e64]: sug_att_01
+              - cell "created" [ref=f126e65]
+              - 'cell "after: {\"status\":\"pending\",\"priority\":\"high\",\"risk_score\":58}" [ref=f126e67]'
+            - row [ref=f126e69]:
+              - cell "03 Dec, 06:50 pm" [ref=f126e70]
+              - cell [ref=f126e71]:
+                - paragraph [ref=f126e72]: Suresh Kulkarni
+                - paragraph [ref=f126e73]: counselor
+              - cell [ref=f126e74]:
+                - paragraph [ref=f126e75]: suggestion
+                - paragraph [ref=f126e76]: sug_att_02
+              - cell "approved" [ref=f126e77]
+              - 'cell "before: {\"status\":\"pending\"} after: {\"status\":\"approved\",\"note\":\"Approved teacher check-in after medical return.\"}" [ref=f126e79]':
+                - generic [ref=f126e80]: "before: {\"status\":\"pending\"}"
+                - generic [ref=f126e81]: "after: {\"status\":\"approved\",\"note\":\"Approved teacher check-in after medical return.\"}"
+            - row [ref=f126e82]:
+              - cell "03 Dec, 06:51 pm" [ref=f126e83]
+              - cell [ref=f126e84]:
+                - paragraph [ref=f126e85]: Suresh Kulkarni
+                - paragraph [ref=f126e86]: counselor
+              - cell [ref=f126e87]:
+                - paragraph [ref=f126e88]: suggestion
+                - paragraph [ref=f126e89]: sug_att_02
+              - cell "executed" [ref=f126e90]
+              - 'cell "before: {\"status\":\"approved\"} after: {\"status\":\"executed\",\"channel\":\"mock_internal_task\"}" [ref=f126e92]':
+                - generic [ref=f126e93]: "before: {\"status\":\"approved\"}"
+                - generic [ref=f126e94]: "after: {\"status\":\"executed\",\"channel\":\"mock_internal_task\"}"
+    - contentinfo [ref=f126e95]:
+      - generic [ref=f126e96]:
+        - paragraph [ref=f126e97]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f126e98]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f126e101]:
+    - generic [ref=f126e102]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f126e105]

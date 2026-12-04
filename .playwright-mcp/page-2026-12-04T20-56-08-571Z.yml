@@ -1,0 +1,79 @@
+- generic [active] [ref=f27e1]:
+  - generic [ref=f27e2]:
+    - link "Skip to main content" [ref=f27e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f27e4]:
+      - generic [ref=f27e5]:
+        - generic [ref=f27e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f27e7]
+          - link "SO School Ops Copilot" [ref=f27e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f27e10]: SO
+            - generic [ref=f27e11]: School Ops Copilot
+        - generic [ref=f27e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f27e15]
+          - button "Open profile menu" [ref=f27e21]
+    - main [ref=f27e26]:
+      - generic [ref=f27e27]:
+        - generic [ref=f27e28]:
+          - generic [ref=f27e29]: EN · KN · HI Parent Communication & Triage
+          - heading "Parent Communication & Query Triage" [level=1] [ref=f27e30]
+          - paragraph [ref=f27e31]: Drafts are PII-redacted before model generation, checked against tone & length guardrails, and sent strictly via the mock channel after staff review.
+        - generic [ref=f27e32]:
+          - generic [ref=f27e33]:
+            - heading "Trilingual Parent Drafts" [level=2] [ref=f27e34]
+            - group "Draft language" [ref=f27e35]:
+              - button "English (EN)" [ref=f27e36]
+              - button "Kannada (KN)" [ref=f27e37]
+              - button "Hindi (HI)" [ref=f27e38]
+          - generic [ref=f27e40]:
+            - generic [ref=f27e41]:
+              - generic [ref=f27e42]:
+                - generic [ref=f27e43]:
+                  - generic [ref=f27e44]: Kannada (KN)
+                  - generic [ref=f27e45]: "Translation: draft"
+                  - generic [ref=f27e46]: PII Redacted (person_name, student_id, phone)
+                  - generic [ref=f27e47]: draft
+                - heading "Aarav Sharma (Grade 8A) · ಹಾಜರಾತಿ ಬೆಂಬಲದ ಕುರಿತು ಚಿಕ್ಕ ಮಾತುಕತೆ" [level=3] [ref=f27e48]
+              - generic [ref=f27e49]: 327 / 900 chars (Over 320-char SMS limit)
+            - generic [ref=f27e50]:
+              - text: "Unreviewed translation notice: Kannada/Hindi drafts carry"
+              - code [ref=f27e51]: "translation_status: draft"
+              - text: until native-speaker sign-off.
+            - generic [ref=f27e52]: ನಮಸ್ಕಾರ, Meera Sharma ಅವರೇ, ಕಳೆದ 15 ಶಾಲಾ ದಿನಗಳಲ್ಲಿ ನಿಮ್ಮ ಮಗ Aarav 4 ದಿನಗಳು ತರಗತಿಗೆ ಗೈರುಹಾಜರಾಗಿದ್ದಾರೆ ಎಂದು ನಮ್ಮ ಗಮನಕ್ಕೆ ಬಂದಿದೆ. ನಿಯಮಿತ ಹಾಜರಾತಿಗೆ ನಾವು ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು ಎಂದು ತಿಳಿಯಲು ಬಯಸುತ್ತೇವೆ. ದಯವಿಟ್ಟು ನಿಮಗೆ ಅನುಕೂಲವಾದ ಸಮಯದಲ್ಲಿ ಶಾಲೆಯ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ, ಚಿಕ್ಕ ಮಾತುಕತೆಗೆ ಸಮಯವನ್ನು ನಿಗದಿಪಡಿಸಿ. ಧನ್ಯವಾದಗಳು, ವಿದ್ಯಾರ್ಥಿ ಬೆಂಬಲ ತಂಡ
+            - generic [ref=f27e53]:
+              - button "Edit Draft" [ref=f27e54]
+              - button "Approve & Mock Send" [ref=f27e55]
+        - generic [ref=f27e56]:
+          - heading "Incoming Parent Query Triage Queue" [level=2] [ref=f27e57]
+          - generic [ref=f27e58]:
+            - generic [ref=f27e59]:
+              - generic [ref=f27e60]:
+                - generic [ref=f27e61]:
+                  - generic [ref=f27e62]: P1
+                  - generic [ref=f27e63]: TRANSPORT
+                - generic [ref=f27e64]: 04 Dec, 01:40 pm
+              - generic [ref=f27e65]:
+                - paragraph [ref=f27e66]: "Aarav Sharma (Grade 8A) · Channel: APP · Owner: coordinator"
+                - paragraph [ref=f27e67]: "Bus route #4 did not arrive at [ADDRESS_1] at 7:45 AM today. Can pickup timing be confirmed?"
+              - paragraph [ref=f27e68]: "Rationale: Matched transport keywords ('bus', 'pickup'); same-day schedule urgency. (Confidence: 91%)"
+              - generic [ref=f27e69]: "Suggested Reply Draft: Thank you for alerting us about Bus Route #4. Our transport coordinator is checking today's schedule and will confirm the updated pickup timing shortly."
+            - generic [ref=f27e70]:
+              - generic [ref=f27e71]:
+                - generic [ref=f27e72]:
+                  - generic [ref=f27e73]: P0
+                  - generic [ref=f27e74]: BEHAVIOUR
+                  - generic [ref=f27e75]: Human Escalation Required
+                - generic [ref=f27e76]: 04 Dec, 02:00 pm
+              - generic [ref=f27e77]:
+                - paragraph [ref=f27e78]: "Rohan V. (Grade 8A) · Channel: SMS · Owner: counselor"
+                - paragraph [ref=f27e79]: ಬಸ್ನಲ್ಲಿ ದೊಡ್ಡ ಹುಡುಗ [PERSON_1] ಅವರನ್ನು ತಳ್ಳಿದನು, ಅವರಿಗೆ ಭಯವಾಗಿದೆ. ದಯವಿಟ್ಟು ತಕ್ಷಣ ನೋಡಿ.
+              - paragraph [ref=f27e80]: "Rationale: Safety/peer intimidation signal detected; P0 escalation and human review forced. (Confidence: 88%)"
+              - generic [ref=f27e81]: "Escalate to ADMIN: Safety concern requires immediate counselor + admin review; no auto-drafted reply."
+    - contentinfo [ref=f27e82]:
+      - generic [ref=f27e83]:
+        - paragraph [ref=f27e84]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f27e85]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f27e88]:
+    - generic [ref=f27e89]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f27e92]

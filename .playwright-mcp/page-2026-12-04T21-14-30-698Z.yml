@@ -1,0 +1,108 @@
+- generic [ref=f150e1]:
+  - generic [ref=f150e2]:
+    - link "Skip to main content" [ref=f150e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f150e4]:
+      - generic [ref=f150e5]:
+        - generic [ref=f150e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f150e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f150e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f150e10]: SO
+            - generic [ref=f150e11]:
+              - generic [ref=f150e12]: School Ops Copilot
+              - generic [ref=f150e13]: Human-in-the-Loop School Assistant
+        - navigation "Primary navigation" [ref=f150e14]:
+          - link "Approval Inbox3" [ref=f150e287] [cursor=pointer]:
+            - /url: /inbox
+          - link "Daily Digest" [ref=f150e54] [cursor=pointer]:
+            - /url: /digest
+          - link "Clashes" [ref=f150e55] [cursor=pointer]:
+            - /url: /clashes
+          - link "Attendance" [ref=f150e56] [cursor=pointer]:
+            - /url: /attendance
+          - link "Parent Comms" [ref=f150e57] [cursor=pointer]:
+            - /url: /parents
+          - link "Audit Log" [ref=f150e58] [cursor=pointer]:
+            - /url: /audit
+        - generic [ref=f150e17]:
+          - generic [ref=f150e18]:
+            - generic [ref=f150e19]: API Live
+            - button "Sync" [ref=f150e59]
+          - button "More school modules and operations (three-dots menu)" [ref=f150e21]
+          - button "Open profile menu" [ref=f150e27]:
+            - generic [ref=f150e32]: Demo Counselor
+    - main [ref=f150e33]:
+      - generic [ref=f150e223]:
+        - generic [ref=f150e224]:
+          - generic [ref=f150e225]:
+            - generic [ref=f150e226]: Timetable Conflict Detector
+            - heading "Room & Resource Clashes" [level=1] [ref=f150e227]
+            - paragraph [ref=f150e228]: Detects overlapping room, equipment, and staff bookings. Resolutions are always routed to the Approval Inbox for coordinator confirmation.
+          - link "Go to Approval Inbox" [ref=f150e229] [cursor=pointer]:
+            - /url: /inbox
+        - generic [ref=f150e288]: Created pending proposal in Approval Inbox for "Move Grade 9B Physics Practical to Lab Annex B".
+        - generic [ref=f150e230]:
+          - generic [ref=f150e231]:
+            - generic [ref=f150e232]:
+              - generic [ref=f150e233]:
+                - generic [ref=f150e234]:
+                  - generic [ref=f150e235]: CRITICAL
+                  - generic [ref=f150e236]: room clash
+                  - generic [ref=f150e237]: 62 students affected
+                - heading "Room 12 (Science Lab) · 2026-12-04 (10:00–11:00)" [level=2] [ref=f150e238]
+                - paragraph [ref=f150e239]: Starts within 2 hours and affects two lab classes.
+              - link "Open Linked Proposal (sug_clash_01)" [ref=f150e240] [cursor=pointer]:
+                - /url: /inbox
+            - generic [ref=f150e241]:
+              - paragraph [ref=f150e242]: Overlapping Classes
+              - generic [ref=f150e243]:
+                - generic [ref=f150e244]: Grade 8A (Chemistry Lab)
+                - generic [ref=f150e245]: Grade 9B (Physics Practical)
+            - generic [ref=f150e246]:
+              - paragraph [ref=f150e247]: Ranked Resolution Options
+              - generic [ref=f150e248]:
+                - generic [ref=f150e249]:
+                  - generic [ref=f150e250]:
+                    - generic [ref=f150e251]: Move Grade 9B Physics Practical to Lab Annex B
+                    - generic [ref=f150e252]: Recommended
+                  - paragraph [ref=f150e253]: Lab Annex B is free 10:15–11:00 and seats 36 students.
+                  - paragraph [ref=f150e254]: "Impact: Zero lost minutes; Grade 9B moves one floor down; staff unchanged. · Requires: Coordinator approval"
+                - button "Send to Approval Inbox" [active] [ref=f150e255]
+              - generic [ref=f150e256]:
+                - generic [ref=f150e257]:
+                  - generic [ref=f150e258]: Reschedule Grade 9B Physics Practical to Period 5 (13:30)
+                  - paragraph [ref=f150e260]: Room 12 is unoccupied at 13:30–14:15.
+                  - paragraph [ref=f150e261]: "Impact: Swaps Grade 9B Period 5 study hall; notifies 1 teacher. · Requires: Coordinator + teacher approval"
+                - button "Send to Approval Inbox" [ref=f150e262]
+          - generic [ref=f150e263]:
+            - generic [ref=f150e265]:
+              - generic [ref=f150e266]:
+                - generic [ref=f150e267]: HIGH
+                - generic [ref=f150e268]: resource clash
+                - generic [ref=f150e269]: 58 students affected
+              - 'heading "Projector Cart #2 · 2026-12-05 (09:00–09:45)" [level=2] [ref=f150e270]'
+              - paragraph [ref=f150e271]: Booked for tomorrow morning across two humanities classes.
+            - generic [ref=f150e272]:
+              - paragraph [ref=f150e273]: Overlapping Classes
+              - generic [ref=f150e274]:
+                - generic [ref=f150e275]: Grade 7A (History)
+                - generic [ref=f150e276]: Grade 8B (Geography)
+            - generic [ref=f150e277]:
+              - paragraph [ref=f150e278]: Ranked Resolution Options
+              - generic [ref=f150e279]:
+                - generic [ref=f150e280]:
+                  - generic [ref=f150e281]:
+                    - generic [ref=f150e282]: "Assign spare Projector Cart #3 to Grade 8B"
+                    - generic [ref=f150e283]: Recommended
+                  - paragraph [ref=f150e284]: "Projector Cart #3 is available in Media Room during Period 1."
+                  - paragraph [ref=f150e285]: "Impact: Both classes keep AV support; zero schedule change. · Requires: Coordinator approval"
+                - button "Send to Approval Inbox" [ref=f150e286]
+    - contentinfo [ref=f150e39]:
+      - generic [ref=f150e40]:
+        - paragraph [ref=f150e41]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f150e42]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f150e45]:
+    - generic [ref=f150e46]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f150e49]
+  - alert [ref=f150e146]: Room & Resource Clashes

@@ -1,0 +1,67 @@
+- generic [active] [ref=f34e1]:
+  - generic [ref=f34e2]:
+    - link "Skip to main content" [ref=f34e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f34e4]:
+      - generic [ref=f34e5]:
+        - generic [ref=f34e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f34e7]
+          - link "SO School Ops Copilot" [ref=f34e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f34e10]: SO
+            - generic [ref=f34e11]: School Ops Copilot
+        - generic [ref=f34e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f34e15]
+          - button "Open profile menu" [ref=f34e21]
+    - main [ref=f34e26]:
+      - generic [ref=f34e27]:
+        - generic [ref=f34e28]:
+          - generic [ref=f34e29]:
+            - generic [ref=f34e30]: School Announcements
+            - heading "Notice Board" [level=1] [ref=f34e31]
+            - paragraph [ref=f34e32]: Official school, exam, PTM, and operational notices.
+          - generic [ref=f34e33]:
+            - button "All" [ref=f34e34]
+            - button "Parents" [ref=f34e35]
+            - button "Students" [ref=f34e36]
+            - button "Teachers" [ref=f34e37]
+        - generic [ref=f34e38]:
+          - generic [ref=f34e39]:
+            - generic [ref=f34e40]:
+              - generic [ref=f34e41]:
+                - generic [ref=f34e42]: Pinned
+                - generic [ref=f34e43]: Exam
+                - generic [ref=f34e44]: "Audience: All"
+                - generic [ref=f34e45]: approved
+              - generic [ref=f34e46]: 04 Dec, 01:00 pm
+            - heading "Term 2 Unit Assessment & Lab Practical Schedule" [level=2] [ref=f34e47]
+            - paragraph [ref=f34e48]: Internal assessments run 14–18 December, followed by Science & Computer Lab practicals on 21–22 December. External paper timetables are published in the Calendar.
+            - paragraph [ref=f34e49]: Posted by Kavitha Menon
+          - generic [ref=f34e50]:
+            - generic [ref=f34e51]:
+              - generic [ref=f34e52]:
+                - generic [ref=f34e53]: Operations
+                - generic [ref=f34e54]: "Audience: Teachers"
+                - generic [ref=f34e55]: pending
+              - generic [ref=f34e56]: 04 Dec, 01:30 pm
+            - heading "Room 12 Maintenance & Annex B Reallocation Notice" [level=2] [ref=f34e57]
+            - paragraph [ref=f34e58]: "Pending coordinator approval: Grade 9B Physics Practical at 10:15 moves to Lab Annex B to resolve the Room 12 overlap."
+            - paragraph [ref=f34e59]: Posted by Raghavendra Rao
+          - generic [ref=f34e60]:
+            - generic [ref=f34e61]:
+              - generic [ref=f34e62]:
+                - generic [ref=f34e63]: Pinned
+                - generic [ref=f34e64]: Events
+                - generic [ref=f34e65]: "Audience: Parents"
+                - generic [ref=f34e66]: approved
+              - generic [ref=f34e67]: 03 Dec, 03:30 pm
+            - heading "Parent-Teacher Support Meeting (PTM) Window" [level=2] [ref=f34e68]
+            - paragraph [ref=f34e69]: Parents may request 15-minute slots for Saturday 12 December via the Parent AI Communication desk. All slots are confirmed by class teachers.
+            - paragraph [ref=f34e70]: Posted by School Office
+    - contentinfo [ref=f34e71]:
+      - generic [ref=f34e72]:
+        - paragraph [ref=f34e73]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f34e74]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f34e77]:
+    - generic [ref=f34e78]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f34e81]

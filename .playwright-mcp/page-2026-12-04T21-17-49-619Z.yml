@@ -1,0 +1,94 @@
+- generic [active] [ref=f154e1]:
+  - generic [ref=f154e2]:
+    - link "Skip to main content" [ref=f154e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f154e4]:
+      - generic [ref=f154e5]:
+        - generic [ref=f154e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f154e7]
+          - link "SO School Ops Copilot" [ref=f154e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f154e10]: SO
+            - generic [ref=f154e11]: School Ops Copilot
+        - generic [ref=f154e13]:
+          - button "More school modules and operations (three-dots menu)" [ref=f154e15]
+          - button "Open profile menu" [ref=f154e21]
+    - main [ref=f154e26]:
+      - generic [ref=f154e27]:
+        - generic [ref=f154e28]:
+          - generic [ref=f154e29]: Authentication & Two-Step Verification
+          - heading "Sign in to School Ops Copilot" [level=1] [ref=f154e30]
+          - paragraph [ref=f154e31]: Parent and Student portals use Gmail & password (with Two-Step Verification for Parents). Teacher and Staff accounts authenticate against the FastAPI backend (with TOTP 2FA when enabled) or fall back to synthetic demo mode when offline.
+        - generic [ref=f154e32]:
+          - generic [ref=f154e33]:
+            - paragraph [ref=f154e34]: 1. Choose your account portal
+            - tablist "Select user role" [ref=f154e35]:
+              - tab "Parent Gmail + 2FA" [ref=f154e36]:
+                - generic [ref=f154e37]: Parent
+                - generic [ref=f154e38]: Gmail + 2FA
+              - tab "Student Gmail" [ref=f154e39]:
+                - generic [ref=f154e40]: Student
+                - generic [ref=f154e41]: Gmail
+              - tab "Teacher 2FA / TOTP" [selected] [ref=f154e42]:
+                - generic [ref=f154e43]: Teacher
+                - generic [ref=f154e44]: 2FA / TOTP
+              - tab "Coordinator Staff Ops" [ref=f154e45]:
+                - generic [ref=f154e46]: Coordinator
+                - generic [ref=f154e47]: Staff Ops
+              - tab "Counselor Staff Ops" [ref=f154e48]:
+                - generic [ref=f154e49]: Counselor
+                - generic [ref=f154e50]: Staff Ops
+              - tab "Admin Staff Ops" [ref=f154e51]:
+                - generic [ref=f154e52]: Admin
+                - generic [ref=f154e53]: Staff Ops
+          - generic [ref=f154e54]:
+            - generic [ref=f154e55]:
+              - generic [ref=f154e56]: Email Address (Staff .edu or Gmail demo)
+              - textbox "Email Address (Staff .edu or Gmail demo)" [ref=f154e57]:
+                - /placeholder: name@example.edu or name@gmail.com
+                - text: teacher@example.edu
+            - generic [ref=f154e58]:
+              - generic [ref=f154e59]: Password
+              - textbox "Password" [ref=f154e60]:
+                - /placeholder: Enter password
+                - text: demo-password
+            - generic [ref=f154e61]: Two-Step Verification is enabled for teacher accounts. Teacher accounts using the live backend verify with TOTP.
+            - button "Continue to Two-Step Verification" [ref=f154e62]
+          - generic [ref=f154e63]:
+            - paragraph [ref=f154e64]: Seeded Backend & Demo Accounts (Click to pre-fill)
+            - generic [ref=f154e65]:
+              - button [ref=f154e66]:
+                - paragraph [ref=f154e67]: Demo Teacher (Live Backend + TOTP)
+                - paragraph [ref=f154e68]: teacher@example.edu
+                - paragraph [ref=f154e69]: Requires TOTP from seeded secret JBSWY3DPEHPK3PXP...
+              - button [ref=f154e70]:
+                - paragraph [ref=f154e71]: Meera Sharma (Parent)
+                - paragraph [ref=f154e72]: parent.meera.demo@gmail.com
+                - paragraph [ref=f154e73]: Parent Gmail login + 2-Step Verification + AI Teacher Comms
+              - button [ref=f154e74]:
+                - paragraph [ref=f154e75]: Aarav Sharma (Student)
+                - paragraph [ref=f154e76]: student.aarav.demo@gmail.com
+                - paragraph [ref=f154e77]: Student Gmail login + Profile + Internal/External/Lab Scores
+              - button [ref=f154e78]:
+                - paragraph [ref=f154e79]: Kavitha Menon (Teacher)
+                - paragraph [ref=f154e80]: teacher.kavitha.demo@gmail.com
+                - paragraph [ref=f154e81]: Teacher Gmail demo (+ 2FA 739204), or use teacher@example.edu for live backend TOTP
+              - button [ref=f154e82]:
+                - paragraph [ref=f154e83]: Raghavendra Rao (Coordinator)
+                - paragraph [ref=f154e84]: coordinator@example.edu
+                - paragraph [ref=f154e85]: "Operations Coordinator: Approval Inbox, Digest, Clashes, Substitutions"
+              - button [ref=f154e86]:
+                - paragraph [ref=f154e87]: Suresh Kulkarni (Counselor)
+                - paragraph [ref=f154e88]: counselor@example.edu
+                - paragraph [ref=f154e89]: "Student Counselor: Attendance Warnings, Parent Triage, Interventions"
+              - button [ref=f154e90]:
+                - paragraph [ref=f154e91]: Nandini Desai (Admin)
+                - paragraph [ref=f154e92]: admin@example.edu
+                - paragraph [ref=f154e93]: "School Admin: Full Approvals, Audit Log, Governance"
+    - contentinfo [ref=f154e94]:
+      - generic [ref=f154e95]:
+        - paragraph [ref=f154e96]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f154e97]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f154e100]:
+    - generic [ref=f154e101]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f154e104]

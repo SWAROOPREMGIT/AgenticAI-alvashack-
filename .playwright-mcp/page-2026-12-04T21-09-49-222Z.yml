@@ -1,0 +1,80 @@
+- generic [active] [ref=f143e1]:
+  - generic [ref=f143e2]:
+    - link "Skip to main content" [ref=f143e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f143e4]:
+      - generic [ref=f143e5]:
+        - generic [ref=f143e6]:
+          - button "Open school sections menu (three-bar menu)" [ref=f143e7]
+          - link "SO School Ops Copilot Human-in-the-Loop School Assistant" [ref=f143e9] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f143e10]: SO
+            - generic [ref=f143e11]:
+              - generic [ref=f143e12]: School Ops Copilot
+              - generic [ref=f143e13]: Human-in-the-Loop School Assistant
+        - navigation "Primary navigation" [ref=f143e14]:
+          - link "Teacher Workbench" [ref=f143e212] [cursor=pointer]:
+            - /url: /teacher
+          - link "Approval Inbox5" [ref=f143e213] [cursor=pointer]:
+            - /url: /inbox
+          - link "Daily Digest" [ref=f143e214] [cursor=pointer]:
+            - /url: /digest
+          - link "Attendance" [ref=f143e215] [cursor=pointer]:
+            - /url: /attendance
+          - link "Parent Comms" [ref=f143e216] [cursor=pointer]:
+            - /url: /parents
+        - generic [ref=f143e17]:
+          - generic [ref=f143e18]: Synthetic Demo
+          - button "More school modules and operations (three-dots menu)" [ref=f143e21]
+          - button "Open profile menu" [ref=f143e27]:
+            - generic [ref=f143e32]: Kavitha Menon
+    - main [ref=f143e33]:
+      - generic [ref=f143e217]:
+        - generic [ref=f143e218]:
+          - generic [ref=f143e219]:
+            - generic [ref=f143e220]:
+              - generic [ref=f143e221]: Teacher Workbench
+              - generic [ref=f143e222]: 2-Step Verification Verified
+            - heading "Teacher Operations & Classroom Tools" [level=1] [ref=f143e223]
+            - paragraph [ref=f143e224]: Data entry, ranked teacher substitution, internal/external/lab scores, notices, student remarks, assignments, and attendance.
+          - link "Approval Inbox" [ref=f143e226] [cursor=pointer]:
+            - /url: /inbox
+        - tablist "Teacher tools" [ref=f143e227]:
+          - tab "Data Entry" [selected] [ref=f143e228]
+          - tab "Teacher Substitution" [ref=f143e229]
+          - tab "Score" [ref=f143e230]
+          - tab "Notice" [ref=f143e231]
+          - tab "Remark" [ref=f143e232]
+          - tab "Assign" [ref=f143e233]
+          - tab "Attendance" [ref=f143e234]
+        - generic [ref=f143e235]:
+          - heading "Student Operational Data Entry" [level=2] [ref=f143e236]
+          - paragraph [ref=f143e237]: Add synthetic student daily records or batch attendance rows. Every addition writes an immutable audit event.
+          - generic [ref=f143e238]:
+            - generic [ref=f143e239]:
+              - generic [ref=f143e240]: Student Name (synthetic)
+              - textbox "Student Name (synthetic)" [ref=f143e241]:
+                - /placeholder: e.g., Kiran P.
+            - generic [ref=f143e242]:
+              - generic [ref=f143e243]: Class
+              - textbox "Class" [ref=f143e244]: Grade 8A
+            - generic [ref=f143e245]:
+              - generic [ref=f143e246]: Status
+              - combobox "Status" [ref=f143e247]:
+                - option "present" [selected]
+                - option "absent"
+                - option "late"
+                - option "excused"
+            - generic [ref=f143e248]:
+              - generic [ref=f143e249]: Operational Note
+              - textbox "Operational Note" [ref=f143e250]:
+                - /placeholder: Optional note
+            - button "Save Data Entry" [ref=f143e252]
+    - contentinfo [ref=f143e101]:
+      - generic [ref=f143e102]:
+        - paragraph [ref=f143e103]: School Ops Copilot · Synthetic demo data only · Every action requires human approval and writes an append-only audit event.
+        - paragraph [ref=f143e104]: PII Redaction Active · Mock Send Channel
+  - generic [ref=f143e107]:
+    - generic [ref=f143e108]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f143e111]
+  - alert [ref=f143e115]: Teacher Operations & Classroom Tools
