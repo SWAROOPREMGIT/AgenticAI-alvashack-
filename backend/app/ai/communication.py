@@ -83,9 +83,7 @@ def draft_parent_message(
         "Use respectful, factual, supportive tone. No diagnosis, no threats."
     )
     redacted_prompt = pipeline.redact(prompt, known_names=known_names)
-    redacted_context_result = pipeline.redact(
-        str(safe_context), known_names=known_names
-    )
+    redacted_context_result = pipeline.redact(str(safe_context), known_names=known_names)
 
     body: str
     used_fallback = False
@@ -142,14 +140,10 @@ def draft_parent_message(
         "translation_status": review_status,
         "send_channel": "mock",
         "linked_suggestion_id": context.get("linked_suggestion_id"),
-        "context": {
-            k: v for k, v in context.items() if k in {"absences", "window_days", "date"}
-        },
+        "context": {k: v for k, v in context.items() if k in {"absences", "window_days", "date"}},
         "redaction": {
             "applied": (
-                redacted_prompt.applied
-                or redacted_context_result.applied
-                or bool(known_names)
+                redacted_prompt.applied or redacted_context_result.applied or bool(known_names)
             ),
             "categories": sorted(
                 set(redacted_prompt.categories)

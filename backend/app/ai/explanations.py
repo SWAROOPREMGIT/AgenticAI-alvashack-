@@ -1,4 +1,4 @@
-﻿"""Explanation builder for suggestion payloads.
+"""Explanation builder for suggestion payloads.
 
 Produces a human-readable "why" string and structured evidence summary.
 Every suggestion must include non-empty evidence and explanation.
@@ -47,9 +47,7 @@ def _attendance_explanation(evidence: dict[str, Any]) -> str:
         limit = t.get("threshold")
         level = t.get("level", "watch")
         if isinstance(observed, (int, float)) and isinstance(limit, (int, float)):
-            threshold_note = (
-                f"; the {level} threshold is {limit * 100:.0f}%"
-            )
+            threshold_note = f"; the {level} threshold is {limit * 100:.0f}%"
         elif level:
             threshold_note = f"; {level} threshold crossed"
     signals = evidence.get("signals", [])
@@ -64,7 +62,9 @@ def _attendance_explanation(evidence: dict[str, Any]) -> str:
 def _substitution_explanation(evidence: dict[str, Any]) -> str:
     recommended = evidence.get("recommended") or {}
     slot = evidence.get("slot", {})
-    name = recommended.get("staff_name") or recommended.get("staff_ref") or "The recommended teacher"  # noqa: E501
+    name = (
+        recommended.get("staff_name") or recommended.get("staff_ref") or "The recommended teacher"
+    )  # noqa: E501
     components = recommended.get("components", {})
     projected = recommended.get("projected_weekly_periods")
     cap = recommended.get("max_weekly_periods", 30)
@@ -139,7 +139,9 @@ def _digest_explanation(evidence: dict[str, Any]) -> str:
         return str(reasons[0])
     linked = evidence.get("linked_type", "item")
     score = evidence.get("score", "?")
-    return f"Prioritized {linked} with score {score} based on urgency, impact, and time sensitivity."  # noqa: E501
+    return (
+        f"Prioritized {linked} with score {score} based on urgency, impact, and time sensitivity."  # noqa: E501
+    )
 
 
 def _generic_explanation(suggestion_type: str, evidence: dict[str, Any]) -> str:

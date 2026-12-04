@@ -126,7 +126,9 @@ def build_substitution_suggestion(
         "status": "pending",
         "title": f"Substitution needed for {slot.get('subject', 'class')}",
         "summary": (
-            f"Recommended substitute: {recommended['staff_ref']}" if recommended else "No eligible substitute found."  # noqa: E501
+            f"Recommended substitute: {recommended['staff_ref']}"
+            if recommended
+            else "No eligible substitute found."  # noqa: E501
         ),
         "explanation": explanation,
         "evidence": evidence,
@@ -159,7 +161,19 @@ def build_parent_teacher_communication(
     message. No message is sent automatically.
     """
     triage = triage_parent_query(text=message_text, language=language, known_names=known_names)
-    safe_intent = intent if intent in {"meeting_request", "general_update", "academic_progress", "attendance_follow_up", "behaviour_discussion", "health_follow_up"} else "general_update"  # noqa: E501
+    safe_intent = (
+        intent
+        if intent
+        in {
+            "meeting_request",
+            "general_update",
+            "academic_progress",
+            "attendance_follow_up",
+            "behaviour_discussion",
+            "health_follow_up",
+        }
+        else "general_update"
+    )  # noqa: E501
     draft = draft_parent_message(
         intent=safe_intent,
         language=language,

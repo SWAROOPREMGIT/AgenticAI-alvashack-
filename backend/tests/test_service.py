@@ -1,4 +1,4 @@
-﻿"""Tests for AI service builder helpers."""
+"""Tests for AI service builder helpers."""
 
 from app.ai.service import (
     build_attendance_warning_suggestion,

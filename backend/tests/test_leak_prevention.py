@@ -29,7 +29,10 @@ def test_redaction_removes_raw_pii_before_provider_call() -> None:
     )
 
     redacted = pipeline.redact(raw, known_names=known_names)
-    outbound_payload = {"prompt": redacted.redacted_text, "context": {"note": redacted.redacted_text}}  # noqa: E501
+    outbound_payload = {
+        "prompt": redacted.redacted_text,
+        "context": {"note": redacted.redacted_text},
+    }  # noqa: E501
 
     # Simulated outbound payload must not contain raw PII.
     serialized = str(outbound_payload)

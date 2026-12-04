@@ -128,9 +128,7 @@ def list_attendance_warnings(
     page_size: Annotated[int, Query(ge=1, le=100)] = 25,
 ) -> SuggestionList:
     """List attendance warning suggestions with their approval status."""
-    statement = select(Suggestion).where(
-        Suggestion.type == SuggestionType.ATTENDANCE_WARNING.value
-    )
+    statement = select(Suggestion).where(Suggestion.type == SuggestionType.ATTENDANCE_WARNING.value)
     if status_filter:
         statement = statement.where(Suggestion.status == status_filter.value)
     statement = statement.order_by(Suggestion.created_at.desc())
@@ -690,9 +688,7 @@ def get_daily_digest(
     tomorrow_weekday = _next_school_weekday(target_date)
 
     pending_suggestions = list(
-        db.scalars(
-            select(Suggestion).where(Suggestion.status == SuggestionStatus.PENDING.value)
-        )
+        db.scalars(select(Suggestion).where(Suggestion.status == SuggestionStatus.PENDING.value))
     )
     digest_inputs: list[dict[str, Any]] = [
         _suggestion_to_digest_item(item, scope="today") for item in pending_suggestions

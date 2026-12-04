@@ -473,8 +473,7 @@ def parent_teacher_communicate_and_create(
         title="Parent-teacher message draft",
         summary="Draft reply created for staff review (no auto-send).",
         explanation=(
-            "AI-assisted draft generated from redacted context. "
-            "Staff review required before send."
+            "AI-assisted draft generated from redacted context. Staff review required before send."
         ),
         evidence={
             "source": "parent_teacher_communication",

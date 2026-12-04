@@ -1,4 +1,4 @@
-﻿"""Tests for mock send channel and effort metrics."""
+"""Tests for mock send channel and effort metrics."""
 
 from app.ai.metrics import estimate_effort
 from app.ai.mock_channel import MockSendChannel

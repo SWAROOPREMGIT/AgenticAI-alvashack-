@@ -1,4 +1,4 @@
-﻿"""LLM provider interface and implementations.
+"""LLM provider interface and implementations.
 
 Default is a deterministic offline mock provider (no network, no key).
 An optional OpenAI-compatible provider is available when configured.
@@ -154,8 +154,8 @@ class OpenAICompatibleProvider:
             "temperature": 0.2,
         }
         if context:
-            payload["messages"][0]["content"] += (
-                "\nContext (redacted JSON): " + json.dumps(context, ensure_ascii=False)
+            payload["messages"][0]["content"] += "\nContext (redacted JSON): " + json.dumps(
+                context, ensure_ascii=False
             )
 
         url = self.base_url.rstrip("/") + "/chat/completions"
@@ -187,9 +187,7 @@ class CachedProvider:
 
     def generate(self, prompt: str, *, context: dict[str, Any] | None = None) -> str:
         key = hashlib.sha256(
-            json.dumps({"prompt": prompt, "context": context or {}}, sort_keys=True).encode(
-                "utf-8"
-            )
+            json.dumps({"prompt": prompt, "context": context or {}}, sort_keys=True).encode("utf-8")
         ).hexdigest()
         if key in self._cache:
             return self._cache[key]

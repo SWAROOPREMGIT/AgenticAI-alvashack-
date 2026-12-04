@@ -1,4 +1,4 @@
-﻿"""Administrative effort metrics.
+"""Administrative effort metrics.
 
 Baselines are planning assumptions from product docs, not measured facts.
 """

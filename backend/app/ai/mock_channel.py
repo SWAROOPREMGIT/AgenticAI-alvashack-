@@ -1,4 +1,4 @@
-﻿"""Mock send channel for outbound messages.
+"""Mock send channel for outbound messages.
 
 Records messages locally; performs no real email/SMS/WhatsApp delivery.
 """

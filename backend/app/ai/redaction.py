@@ -17,9 +17,7 @@ _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     # Common IDs like STU-001, STF_12, USR123, CLS-8A (prefix + digits/letters)
     (
         "ID",
-        re.compile(
-            r"\b(?:STU|STF|USR|CLS|ADM|TCH|stu|stf|usr|cls|adm|tch)[-_]?[A-Za-z0-9]+\b"
-        ),
+        re.compile(r"\b(?:STU|STF|USR|CLS|ADM|TCH|stu|stf|usr|cls|adm|tch)[-_]?[A-Za-z0-9]+\b"),
     ),
     # Simple address-like fragments (number + street word) - conservative
     (
@@ -107,6 +105,7 @@ class RedactionPipeline:
 
         # 3) Pattern-based PII.
         for category, pattern in _PATTERNS:
+
             def _repl(match: re.Match[str], cat: str = category) -> str:
                 return _token(cat, match.group(0))
 

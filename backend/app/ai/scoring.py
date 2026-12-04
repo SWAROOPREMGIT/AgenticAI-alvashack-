@@ -18,6 +18,7 @@ def round_score(value: float) -> int:
 # Attendance risk scoring (rules-and-thresholds.md)
 # ---------------------------------------------------------------------------
 
+
 @dataclass(frozen=True)
 class AttendanceThresholds:
     window_school_days: int = 15
@@ -162,23 +163,11 @@ def score_attendance_risk(
         signals.append("high_unexcused_rate")
 
     level = "none"
-    if (
-        score >= thresholds.watch_score
-        or current_consecutive >= 3
-        or absence_rate >= 0.15
-    ):
+    if score >= thresholds.watch_score or current_consecutive >= 3 or absence_rate >= 0.15:
         level = "watch"
-    if (
-        score >= thresholds.elevated_score
-        or current_consecutive >= 5
-        or unexcused_rate >= 0.20
-    ):
+    if score >= thresholds.elevated_score or current_consecutive >= 5 or unexcused_rate >= 0.20:
         level = "elevated"
-    if (
-        score >= thresholds.critical_score
-        or current_consecutive >= 10
-        or unexcused_rate >= 0.30
-    ):
+    if score >= thresholds.critical_score or current_consecutive >= 10 or unexcused_rate >= 0.30:
         level = "critical"
 
     all_excused = absent_days > 0 and excused_days == absent_days
@@ -284,6 +273,7 @@ def suggest_attendance_interventions(level: str) -> list[dict[str, Any]]:
 # Substitution ranking (rules-and-thresholds.md)
 # ---------------------------------------------------------------------------
 
+
 @dataclass(frozen=True)
 class SubstitutionWeights:
     free_period: float = 0.40
@@ -368,9 +358,7 @@ def rank_substitution_candidates(
             )
             continue
 
-        subject_match = _subject_match_score(
-            list(candidate.get("subjects", [])), target_subject
-        )
+        subject_match = _subject_match_score(list(candidate.get("subjects", [])), target_subject)
         # If explicitly qualified but subjects list omitted, treat as exact/related via flag.
         if qualified and subject_match == 0.3 and candidate.get("subjects") is None:
             subject_match = 1.0
@@ -521,8 +509,7 @@ def _build_clash_resolutions(
             "rank": len(options) + 1,
             "action": "move_to_free_period",
             "title": (
-                f"Reschedule {target_slot.get('class_name', 'lesson')} "
-                f"to a free period on {day}"
+                f"Reschedule {target_slot.get('class_name', 'lesson')} to a free period on {day}"
             ),
             "target_slot_id": target_slot.get("id"),
             "impact": "Avoids room/staff overlap by shifting one class period on the same day.",

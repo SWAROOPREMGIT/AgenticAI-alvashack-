@@ -1,4 +1,4 @@
-﻿"""Tests for explanation builder."""
+"""Tests for explanation builder."""
 
 from app.ai.explanations import build_explanation
 
@@ -14,7 +14,14 @@ def test_attendance_explanation_contains_evidence() -> None:
                 "absence_rate": 0.2667,
                 "current_consecutive": 2,
             },
-            "thresholds": [{"metric": "absence_rate", "observed": 0.2667, "threshold": 0.25, "level": "elevated"}],  # noqa: E501
+            "thresholds": [
+                {
+                    "metric": "absence_rate",
+                    "observed": 0.2667,
+                    "threshold": 0.25,
+                    "level": "elevated",
+                }
+            ],  # noqa: E501
             "signals": ["declining_trend", "elevated_absence_rate"],
         },
     )

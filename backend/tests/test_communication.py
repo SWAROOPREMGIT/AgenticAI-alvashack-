@@ -69,8 +69,12 @@ def test_draft_parent_message_fallback_when_provider_fails() -> None:
 
 
 def test_draft_supports_kannada_and_hindi() -> None:
-    kn = draft_parent_message(intent="attendance_follow_up", language="kn", context={"absences": 3, "window_days": 10})  # noqa: E501
-    hi = draft_parent_message(intent="attendance_follow_up", language="hi", context={"absences": 3, "window_days": 10})  # noqa: E501
+    kn = draft_parent_message(
+        intent="attendance_follow_up", language="kn", context={"absences": 3, "window_days": 10}
+    )  # noqa: E501
+    hi = draft_parent_message(
+        intent="attendance_follow_up", language="hi", context={"absences": 3, "window_days": 10}
+    )  # noqa: E501
     assert kn["subject"]
     assert hi["subject"]
     assert kn["body"] != hi["body"]

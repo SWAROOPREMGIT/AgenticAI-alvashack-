@@ -15,9 +15,7 @@ def test_attendance_warnings_list_and_detail_contract(
     tokens: dict[str, dict[str, str]],
 ) -> None:
     assert client.get("/api/v1/attendance/warnings").status_code == 401
-    assert (
-        client.get("/api/v1/attendance/warnings", headers=tokens["teacher"]).status_code == 403
-    )
+    assert client.get("/api/v1/attendance/warnings", headers=tokens["teacher"]).status_code == 403
 
     listed = client.get("/api/v1/attendance/warnings", headers=tokens["counselor"])
     assert listed.status_code == 200, listed.text
@@ -86,9 +84,7 @@ def test_resource_clashes_detect_seeded_overlap_and_create_suggestion(
     client: TestClient,
     tokens: dict[str, dict[str, str]],
 ) -> None:
-    assert (
-        client.get("/api/v1/resources/clashes", headers=tokens["counselor"]).status_code == 403
-    )
+    assert client.get("/api/v1/resources/clashes", headers=tokens["counselor"]).status_code == 403
 
     clashes = client.get("/api/v1/resources/clashes", headers=tokens["coordinator"])
     assert clashes.status_code == 200, clashes.text
@@ -266,9 +262,15 @@ def test_ai_suggestion_edit_and_reject_approval_flows_and_404_paths(
     )
 
     # RBAC and 404 negative paths across contract endpoints.
-    assert client.get(f"/api/v1/parents/drafts/{d2['id']}", headers=tokens["teacher"]).status_code == 403  # noqa: E501
+    assert (
+        client.get(f"/api/v1/parents/drafts/{d2['id']}", headers=tokens["teacher"]).status_code
+        == 403
+    )  # noqa: E501
     assert client.get("/api/v1/parents/queries", headers=tokens["teacher"]).status_code == 403
-    assert client.get("/api/v1/parents/drafts/drf_missing", headers=tokens["counselor"]).status_code == 404  # noqa: E501
+    assert (
+        client.get("/api/v1/parents/drafts/drf_missing", headers=tokens["counselor"]).status_code
+        == 404
+    )  # noqa: E501
     assert (
         client.get(
             f"/api/v1/attendance/warnings/{d2['suggestion_id']}",
@@ -277,7 +279,9 @@ def test_ai_suggestion_edit_and_reject_approval_flows_and_404_paths(
         == 404
     )
     assert (
-        client.get("/api/v1/substitutions/slot_missing/candidates", headers=tokens["coordinator"]).status_code  # noqa: E501
+        client.get(
+            "/api/v1/substitutions/slot_missing/candidates", headers=tokens["coordinator"]
+        ).status_code  # noqa: E501
         == 404
     )
     assert (
@@ -326,3 +330,64 @@ def test_staff_double_booking_clash_is_detected_and_suggested(
     )
     assert sug.status_code == 201, sug.text
     assert sug.json()["type"] == "resource_clash"
+
+
+def test_end_to_end_clash_to_approval_execute_and_audit_flow(
+    client: TestClient,
+    tokens: dict[str, dict[str, str]],
+) -> None:
+    # 2026-12-04 is Friday, so Monday's seeded RM-08A clash appears in next-school-day preview.
+    friday_digest = client.get("/api/v1/digest?date=2026-12-04", headers=tokens["coordinator"])
+    assert friday_digest.status_code == 200
+    assert any(item["type"] == "resource_clash" for item in friday_digest.json()["preview"])
+
+    # On Monday 2026-12-07, the same clash appears in today's ranked digest.
+    monday_digest = client.get("/api/v1/digest?date=2026-12-07", headers=tokens["coordinator"])
+    assert monday_digest.status_code == 200
+    assert any(item["type"] == "resource_clash" for item in monday_digest.json()["today"])
+
+    clashes = client.get("/api/v1/resources/clashes", headers=tokens["coordinator"])
+    assert clashes.status_code == 200
+    clash_id = clashes.json()["items"][0]["id"]
+
+    created = client.post(
+        f"/api/v1/resources/clashes/{clash_id}/suggest",
+        headers=tokens["coordinator"],
+    )
+    assert created.status_code == 201
+    suggestion_id = created.json()["id"]
+
+    detail = client.get(f"/api/v1/approvals/{suggestion_id}", headers=tokens["coordinator"])
+    assert detail.status_code == 200
+    assert detail.json()["evidence"]["clash_id"] == clash_id
+    assert detail.json()["explanation"]
+
+    approved = client.post(
+        f"/api/v1/approvals/{suggestion_id}/approve",
+        headers=tokens["coordinator"],
+        json={"note": "Move Grade 8B to suggested free room."},
+    )
+    assert approved.status_code == 200
+    assert approved.json()["status"] == "approved"
+
+    executed = client.post(
+        f"/api/v1/approvals/{suggestion_id}/execute",
+        headers=tokens["coordinator"],
+    )
+    assert executed.status_code == 200
+    assert executed.json()["suggestion"]["status"] == "executed"
+
+    audit_resp = client.get(
+        f"/api/v1/audit?entity_id={suggestion_id}",
+        headers=tokens["coordinator"],
+    )
+    assert audit_resp.status_code == 200
+    actions = [event["action"] for event in audit_resp.json()["items"]]
+    assert {"created", "approved", "executed"}.issubset(set(actions))
+
+    digest_after = client.get("/api/v1/digest?date=2026-12-04", headers=tokens["coordinator"])
+    assert digest_after.status_code == 200
+    assert all(
+        item["linked_id"] != suggestion_id
+        for item in digest_after.json()["today"] + digest_after.json()["preview"]
+    )
