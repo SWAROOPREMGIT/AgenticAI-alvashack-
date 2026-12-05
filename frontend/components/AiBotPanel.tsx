@@ -44,12 +44,49 @@ export function AiBotPanel({
   const clashedSlots = timetable.filter((t) => t.status === "clash");
   const uncoveredSlots = timetable.filter((t) => t.status === "uncovered");
 
+  function buildProposalSnapshot(p: Proposal) {
+    const payload = p.edited_payload ?? p.original_payload;
+    let details = "";
+    if (payload.kind === "resource_clash") {
+      const rec = payload.resolution_options.find(
+        (o) => o.code === payload.recommended_option,
+      );
+      details = `Room: ${payload.room_label} (${payload.room_ref}), ${payload.start}-${payload.end}, affected=${payload.affected_students} students. Recommended: ${rec ? rec.title : payload.recommended_option}.`;
+    } else if (payload.kind === "substitution") {
+      const candList = payload.candidates
+        .map(
+          (c) =>
+            `#${c.rank} ${c.staff_label} (score ${c.score}/100, load ${c.projected_weekly_periods}/${c.max_weekly_periods}, subject=${Math.round(c.components.subject_match * 100)}%, fairness=${Math.round(c.components.workload_fairness * 100)}%)`,
+        )
+        .join("; ");
+      details = `${payload.slot.class_label} ${payload.slot.subject} Period ${payload.slot.period} (${payload.slot.start}-${payload.slot.end}), absent: ${payload.absent_staff_label}. Candidates: ${candList}.`;
+    } else if (payload.kind === "attendance_warning") {
+      details = `${payload.student_label} (${payload.class_label}): ${payload.metrics.absent_days}/${payload.metrics.scheduled_days} absent (${Math.round(payload.metrics.absence_rate * 1000) / 10}%), ${payload.metrics.current_consecutive} consecutive unexcused. Interventions: ${payload.suggested_interventions.map((i) => i.title).join("; ")}.`;
+    } else if (payload.kind === "parent_message") {
+      details = `Language: ${payload.language.toUpperCase()}, channel: ${payload.send_channel}, template: ${payload.template_id}, status: ${payload.translation_status}.`;
+    } else if (payload.kind === "parent_query_triage") {
+      details = `Query ${payload.query_ref} (${payload.language.toUpperCase()}), category: ${payload.category}, priority: ${payload.priority_code}, owner: ${formatRole(payload.suggested_owner_role)}.`;
+    }
+
+    return {
+      id: p.id,
+      type: p.type,
+      status: p.status,
+      priority: p.priority,
+      assigned_role: p.assigned_role,
+      title: p.title,
+      summary: p.summary,
+      explanation: p.explanation,
+      details,
+    };
+  }
+
   function buildRedactedContext(): string {
     const lines = [
-      `Pending proposals (${pendingProposals.length}):`,
+      `Pending proposals (${pendingProposals.length} of ${proposals.length} total):`,
       ...pendingProposals.map(
         (p) =>
-          `- ${p.id} [${p.type}, ${p.priority} priority, owner=${p.assigned_role}]: ${p.redaction.redacted_preview}`,
+          `- ${p.id} [${p.type}, ${p.priority} priority, owner=${p.assigned_role}]: ${p.title} — ${p.summary}`,
       ),
       `Open timetable issues: ${clashedSlots.length} clashed slots, ${uncoveredSlots.length} uncovered slots.`,
     ];
@@ -83,6 +120,19 @@ export function AiBotPanel({
             .slice(-6)
             .map((m) => ({ role: m.role, text: m.text })),
           contextSummary: buildRedactedContext(),
+          proposalsContext: proposals.map(buildProposalSnapshot),
+          timetableIssues: [...clashedSlots, ...uncoveredSlots].map((t) => ({
+            id: t.id,
+            period: t.period,
+            time: t.time,
+            class_label: t.class_label,
+            subject: t.subject,
+            room_label: t.room_label,
+            staff_label: t.staff_label,
+            status: t.status,
+            note: t.note ?? "",
+            linked_proposal_id: t.linked_proposal_id ?? null,
+          })),
           staffRole: formatRole(currentUser.role),
         }),
       });
@@ -139,11 +189,11 @@ export function AiBotPanel({
   }, [messages, isSending]);
 
   useEffect(() => {
-    if (
-      initialPrompt &&
-      initialPrompt !== consumedRef.current &&
-      !isSending
-    ) {
+    if (!initialPrompt) {
+      consumedRef.current = null;
+      return;
+    }
+    if (initialPrompt !== consumedRef.current && !isSending) {
       consumedRef.current = initialPrompt;
       onConsumeInitialPrompt?.();
       void sendMessage(initialPrompt);

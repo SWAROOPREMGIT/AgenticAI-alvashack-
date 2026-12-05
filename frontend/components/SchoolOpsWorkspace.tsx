@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type {
   AuditEvent,
   BotMessage,
@@ -64,7 +64,18 @@ export function SchoolOpsWorkspace() {
   const [queuedBotPrompt, setQueuedBotPrompt] = useState<string | null>(null);
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+  const isDark = useSyncExternalStore(
+    (onStoreChange) => {
+      window.addEventListener("school-ops-theme-change", onStoreChange);
+      window.addEventListener("storage", onStoreChange);
+      return () => {
+        window.removeEventListener("school-ops-theme-change", onStoreChange);
+        window.removeEventListener("storage", onStoreChange);
+      };
+    },
+    () => window.localStorage.getItem("school-ops-theme") !== "light",
+    () => true,
+  );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,11 +83,9 @@ export function SchoolOpsWorkspace() {
   }, [isDark]);
 
   function toggleTheme() {
-    setIsDark((prev) => {
-      const next = !prev;
-      window.localStorage.setItem("school-ops-theme", next ? "dark" : "light");
-      return next;
-    });
+    const next = !isDark;
+    window.localStorage.setItem("school-ops-theme", next ? "dark" : "light");
+    window.dispatchEvent(new Event("school-ops-theme-change"));
   }
 
   function showNotice(msg: string) {
