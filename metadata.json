@@ -1,0 +1,8 @@
+{
+  "name": "School Ops Copilot",
+  "description": "Human-in-the-loop school operations assistant for attendance, timetables, resources, and parent communication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
